@@ -1,19 +1,51 @@
 # InfraTwin Compute Lab
 
-Isolated compute architecture laboratory, canonical contract specification, cross-language QA/oracle test harness, and comparative benchmark suite for **InfraTwin Studio**.
+Isolated empirical architecture laboratory, canonical contract specifications, independent reference oracles, and reproducible comparative benchmark suites for **InfraTwin Studio**.
 
-This repository empirically evaluates four compute architecture variants - **Variant A (Initial PoC Python prototype, `sim_engine`)**, **Variant B (Refined Python candidate + optional NumPy)**, **Variant C (Hybrid Python + C#/.NET 10 Release Core)**, and **Variant D (Full .NET - reference only)** - before making production architecture decisions.
-
-> **PoC Baseline vs. Refined Candidate:** `Variant A` (`infratwin-studio@828f2b6`) is an **early Proof-of-Concept (PoC) prototype** built for rapid domain and semantic validation prior to performance engineering. To ensure a fair, apples-to-apples language comparison rather than benchmarking an unoptimized PoC against compiled C#, **Variant B** establishes the refined, algorithmically engineered Python candidate that is evaluated head-to-head against **Variant C (.NET 10)**.
-
-> **Strict Isolation:** This lab never modifies `infratwin-studio`. When evaluating the Variant A initial PoC baseline, `infratwin-studio/backend` is mounted strictly read-only (`:ro`).
+> **Strict Isolation:** This laboratory never modifies `infratwin-studio`. Baseline comparisons mount `infratwin-studio/backend` strictly read-only (`:ro`), and all messaging benchmarks run inside an isolated Docker Compose network with zero exposed host ports.
 
 ---
 
-## Executive Summary of Findings
+## Experiments Index
 
-Full evidence-backed ADR: [`docs/ADR-COMPUTE-ARCHITECTURE.md`](docs/ADR-COMPUTE-ARCHITECTURE.md)
+| # | Experiment | Git Milestone Tag | Scope & Variants | Key Result & Proposed Decision | Primary Artifacts |
+|---|---|---|---|---|---|
+| **01** | **Compute Engine Architecture** *(Python vs .NET 10)* | `exp-01-compute-engine` | 4 variants: Initial PoC Python (`A`), Refined Python Candidate (`B`), Hybrid Python + .NET 10 (`C`), Full .NET (`D` ref) | **Variant B (`4.353`) won 100% of 10k Monte Carlo perturbations** (`13.9×-90.9×` gain from initial PoC to refined Python; IPC/JSON erased .NET gains E2E on 5/7 cases). **Proposed:** Adopt refined Python core first. | [Report](results/BENCHMARK_REPORT.md) · [ADR](docs/ADR-COMPUTE-ARCHITECTURE.md) · [Criteria](docs/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](results/benchmark_results.json) |
+| **02** | **Local-First Message Broker & Task Execution** *(Variants A-G)* | `exp-02-messaging-brokers` | 7 stacks + `A_split` control + `G1`/`G2`/`G3`: Redis+Dramatiq (`A`), Redis+RQ (`B`), Redis Streams+Taskiq (`C`), RabbitMQ+Dramatiq (`D`), NATS JetStream+Taskiq (`E`), PostgreSQL+Procrastinate (`F`), Hybrid Redis+Dramatiq+Taskiq (`G`) | **Statistical tie at top:** `E` (`4.208`) ≈ `A` (`4.183`, #1 Minimal Desktop `+0.147`, `-90 MiB` RAM, #1 CPU & Cache) ≈ `C` (`4.167`). `G2` (`3.839`, 0% MC wins) lost to single-framework `A` & `A_split` (`3.951`). `B` & `F` failed cancel gate `G-06`. **Proposed (`PROPOSED`):** Retain hardened **Variant A** (BSD-3-Clause Redis 7.2 / Valkey 8 + Dramatiq); keep **Variant E** as P2/P3 Shared Workspace / `.NET` path. | [Guide](messaging/README.md) · [Report](messaging/BENCHMARK_REPORT.md) · [ADR](messaging/ADR-MESSAGING-ARCHITECTURE.md) · [Criteria](messaging/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](messaging/results/benchmark_results.json) |
+
+---
+
+## Experiment 02 - Local-First Message Broker & Task Execution (`messaging/`)
+
+Full documentation & reproduction guide: [`messaging/README.md`](messaging/README.md)  
+Full empirical report (Level 1 / Level 2 / Fault Injection / Level 3 E2E / Sensitivity): [`messaging/BENCHMARK_REPORT.md`](messaging/BENCHMARK_REPORT.md)  
+Proposed ADR (Status: `PROPOSED`): [`messaging/ADR-MESSAGING-ARCHITECTURE.md`](messaging/ADR-MESSAGING-ARCHITECTURE.md)
+
+| Variant | Broker & Task Stack | Hard Gates (G-01..G-09) | Pre-Registered Score | Idle Queue RAM | Burst 1,000 (jobs/s) | 100 Cached Sims (Hit%) | Fault Pass Rate |
+|---|---|---|---:|---:|---:|---:|---:|
+| **Variant E** | NATS `2.11` JetStream + Taskiq `0.13` | **PASS (9/9)** | **4.2080** | 211.5 MiB | 97.5 | 2.01 s (100%) | 10 / 10 |
+| **Variant A** | Redis `7.2` + Dramatiq `2.2` | **PASS (9/9)** | **4.1834** | **121.6 MiB** | 141.2 | **0.81 s (100%)** | 10 / 10 |
+| **Variant C** | Redis `7.2` Streams + Taskiq `0.13` | **PASS (9/9)** | **4.1674** | 148.4 MiB | 116.0 | 1.49 s (100%) | 10 / 10 |
+| *Control `A_split`* | Redis `7.2` + Dramatiq (Split CPU/IO) | *Control* | *3.9505* | 189.1 MiB | 135.3 | 1.35 s (100%) | *(inherits A)* |
+| **Variant F** | PostgreSQL `17.11` + Procrastinate `3.12` | **FAIL (G-06)** | 3.9122 | **43.9 MiB** | 74.1 | 1.92 s (100%) | 9 / 10 |
+| **Variant G2** | Redis `7.2` + Dramatiq (CPU) + Taskiq (I/O) | **PASS (9/9)** | 3.8389 | 209.7 MiB | **146.1** | 1.05 s (100%) | 13 / 13 |
+| **Variant B** | Redis `7.2` + RQ `3.0` (`JSONSerializer`) | **FAIL (G-06)** | 3.8220 | 105.2 MiB | 19.9 | 8.61 s (**0%**) | 9 / 10 |
+| **Variant D** | RabbitMQ `3.13.6` + Dramatiq `2.2` | **PASS (9/9)** | 3.7095 | 299.5 MiB | 79.9 | 0.96 s (100%) | 10 / 10 |
+
+![Experiment 02 Decision Matrix and Stakeholder Sensitivity](messaging/reports/charts/06_decision_matrix_and_sensitivity.png)
+
+*Additional charts in [`messaging/reports/charts/`](messaging/reports/charts/): Level 1 durability, local-first RAM breakdown, throughput & Prepared Model Cache scaling, 7-profile mixed workload matrix, and Level 3 E2E API/PostgreSQL WAL impact.*
+
+---
+
+## Experiment 01 - Compute Engine Architecture (`Python` vs `C#/.NET 10`)
+
+Full evidence-backed ADR: [`docs/ADR-COMPUTE-ARCHITECTURE.md`](docs/ADR-COMPUTE-ARCHITECTURE.md)  
 Full benchmark report: [`results/BENCHMARK_REPORT.md`](results/BENCHMARK_REPORT.md)
+
+This benchmark empirically evaluated four compute architecture variants - **Variant A (Initial PoC Python prototype, `sim_engine`)**, **Variant B (Refined Python candidate + optional NumPy)**, **Variant C (Hybrid Python + C#/.NET 10 Release Core)**, and **Variant D (Full .NET - reference only)** - before making production architecture decisions.
+
+> **PoC Baseline vs. Refined Candidate:** `Variant A` (`infratwin-studio@828f2b6`) is an **early Proof-of-Concept (PoC) prototype** built for rapid domain and semantic validation prior to performance engineering. To ensure a fair, apples-to-apples language evaluation rather than benchmarking an unoptimized PoC against compiled C#, **Variant B** establishes the refined, algorithmically engineered Python candidate that is compared head-to-head against **Variant C (.NET 10)**.
 
 | Architectural Finding | Measured Evidence |
 |---|---|
@@ -29,43 +61,35 @@ Full benchmark report: [`results/BENCHMARK_REPORT.md`](results/BENCHMARK_REPORT.
 
 ```text
 infratwin-compute-lab/
-├── Dockerfile.bench                      # Reproducible Linux container (.NET 10 SDK + Python 3.12)
-├── contracts/
-│   ├── schemas/
-│   │   └── compute_envelope.schema.json  # Canonical Draft 2020-12 JSON Schema (19 compute domains, 8 data states)
-│   ├── generate_types.py                 # Single-source codegen for Python, TypeScript, and C#
-│   └── generated/
-│       ├── contracts.py                  # Auto-generated Python contract bindings
-│       └── contracts.d.ts                # Auto-generated TypeScript contract bindings
-├── dotnet/
-│   ├── NuGet.Config                      # Offline zero-dependency NuGet config
-│   ├── InfraTwin.Poc.Core/               # Minimal pure-BCL .NET 10 core (9 algorithms, Xoshiro256**, exact decimal)
-│   └── InfraTwin.Poc.Runner/             # Cross-platform CLI (--file, --stdin, --worker, --bench, --prng-check)
-├── python/poc/
-│   ├── engine_variant_a.py               # Variant A adapter (optional read-only import of initial PoC sim_engine)
-│   ├── engine_variant_b.py               # Variant B (Refined Python candidate: CSR adjacency, Zobrist hash, compiled safe AST)
-│   ├── adapter.py                        # Secure Python <-> .NET ExecutionAdapter (schema, caps, scrubbed env, kill tree)
-│   ├── generators.py                     # Deterministic synthetic workload generators (100..100k graphs, 10k..1M DES, 10M pop)
-│   ├── prng.py                           # Cross-language bit-exact SplitMix64 + Xoshiro256** PRNG
-│   ├── run_benchmarks.py                 # Full 8-suite comparative + E2E IPC + local-first resource benchmark runner
-│   └── sensitivity_analysis.py           # Pre-registered 12-criteria weighted matrix + ±20% Monte Carlo sensitivity check
-├── tests/
-│   ├── test_contracts.py                 # Schema compliance, 0-drift codegen, 8-state roundtrip, cross-language PRNG
-│   ├── test_oracles_and_differential.py  # 13 independent reference oracles, 3-way differential, Hypothesis permutation tests
-│   └── test_concurrency_and_security.py  # Multithread/multiprocess isolation, cancellation, injection/traversal/limits/env scrub
-├── docs/
-│   ├── PRE_REGISTERED_CRITERIA.md        # Audit taxonomy, 6 hypotheses (H1-H6), and frozen 12-criteria weights
-│   ├── DETERMINISM_SPEC.md               # Canonical ordering, 8 data states, ROUND_HALF_EVEN Decimal, PRNG & versioning spec
-│   └── ADR-COMPUTE-ARCHITECTURE.md       # Evidence-backed ADR & proposed Decision B (with future P2/P3 re-evaluation triggers)
-└── results/
-    ├── BENCHMARK_REPORT.md               # Human-readable comparative benchmark report
-    ├── benchmark_results.json            # Full raw JSON benchmark telemetry & cProfile captures
-    └── sensitivity_analysis.json         # Decision matrix & 10,000-iteration ±20% sensitivity output
+├── Dockerfile.bench                      # Experiment 01: Linux container (.NET 10 SDK + Python 3.12)
+├── contracts/                            # Experiment 01: Draft 2020-12 JSON Schema & Python/TS/C# codegen
+├── dotnet/                               # Experiment 01: Pure-BCL .NET 10 compute core & CLI runner
+├── python/poc/                           # Experiment 01: Variant A/B engines, adapters, generators, benchmarks
+├── tests/                                # Experiment 01: 38 contract, oracle, differential & security tests
+├── docs/                                 # Experiment 01: Pre-registered criteria, determinism spec & ADR
+├── results/                              # Experiment 01: Benchmark report, raw JSON & sensitivity output
+└── messaging/                            # Experiment 02: Local-first Message Broker & Task Execution Lab (A-G)
+    ├── adapters/                         # Pluggable adapters A-G + A_split + shared execution kernel
+    ├── brokers/                          # Level 1 raw broker benchmark (Redis, RabbitMQ, NATS JS, PostgreSQL)
+    ├── contracts/                        # Broker-independent JobEnvelope (13 fields), JobResult, 9 statuses
+    ├── job_manager/                      # PostgreSQL Job Manager + idempotent results + static Job Router
+    ├── workloads/                        # 14 workloads + PreparedModelCache + offline synthetic HTTP API
+    ├── benchmarks/                       # Level 2, Level 3 E2E, sensitivity analysis & matplotlib charts
+    ├── fault_injection/                  # In-network & Docker container-level chaos & recovery suites
+    ├── oracles/                          # Independent reference oracles reusing Compute Lab Variant B
+    ├── tests/                            # Contract, security boundary (pickle/secrets/ports), router & cache tests
+    ├── deploy/                           # Dockerfile.worker, pinned requirements.txt & broker configs
+    ├── results/                          # Raw JSON, CSV exports & sensitivity_analysis.json
+    ├── reports/charts/                   # 6 PNG benchmark & sensitivity charts
+    ├── compose.yaml                      # Single-stack-at-a-time isolated Compose (0 host ports)
+    ├── PRE_REGISTERED_CRITERIA.md        # Frozen hard gates, 10-criteria weights & rubrics
+    ├── BENCHMARK_REPORT.md               # Full empirical report across Variants A-G
+    └── ADR-MESSAGING-ARCHITECTURE.md     # Proposed ADR (Status: PROPOSED)
 ```
 
 ---
 
-## Quickstart: Reproducing QA Tests & Benchmarks
+## Quickstart: Reproducing Experiment 01 (Compute Engine)
 
 The recommended and fully reproducible way to run both the `.NET 10` Release binary and `Python 3.12` on the exact same OS/kernel/allocator is via `Dockerfile.bench`.
 
@@ -119,19 +143,20 @@ python3 python/poc/sensitivity_analysis.py
 
 ---
 
-## Security & Determinism Guarantees Tested
+## Quickstart: Reproducing Experiment 02 (Message Brokers A-G)
 
-- **Zero arbitrary code execution:** Strict declarative AST/DSL (`max_depth <= 12`, allowlisted operators only) - no `eval`, `exec`, or Roslyn Scripting.
-- **Process boundary hardening (`python/poc/adapter.py`):** `shell=False` always, safe `task_id` allowlist, path-traversal guards, input/output byte caps, JSON depth caps, scrubbed minimal subprocess environment (zero host secrets leaked), isolated per-job temp directories with `finally` cleanup, and full process-tree termination on cancel/timeout.
-- **Bit-exact cross-language determinism:** Canonical 8-tuple event ordering, `ROUND_HALF_EVEN` exact `Decimal` arithmetic, lossless preservation of all 8 special data states (`zero`, `null`, `unknown`, `not_applicable`, `not_calculated`, `disabled`, `incomplete`, `limit_reached`), and bit-exact `SplitMix64 + Xoshiro256**` PRNG streams across Python and .NET 10.
+See [`messaging/README.md`](messaging/README.md) for complete instructions:
+
+```bash
+docker build -t infratwin-msg-bench-worker:latest -f messaging/deploy/Dockerfile.worker .
+docker run --rm -v "$(pwd):/app" infratwin-msg-bench-worker:latest pytest -o cache_dir=/tmp/pytest_cache -v /app/messaging/tests/
+python messaging/run_orchestrator.py --phase all
+```
 
 ---
 
-## Local-First Message Broker & Task Execution Lab (`messaging/`)
+## Security & Determinism Guarantees Tested
 
-In addition to the Python vs C#/.NET compute core benchmark, this repository hosts a full reproducible benchmark suite under [`messaging/`](messaging/README.md) evaluating **7 message broker & task execution stacks (Variants A-G)** plus a single-framework split-pool control (`A_split`) and hybrid sizing profiles (`G1`-`G3`):
-
-- **Variants Evaluated:** Redis + Dramatiq (`A` & `A_split`), Redis + RQ (`B`), Redis Streams + Taskiq (`C`), RabbitMQ + Dramatiq (`D`), NATS JetStream + Taskiq (`E`), PostgreSQL + Procrastinate (`F`), and Redis + Dramatiq + Taskiq (`G1`/`G2`/`G3`).
-- **Pre-Registered Criteria:** [`messaging/PRE_REGISTERED_CRITERIA.md`](messaging/PRE_REGISTERED_CRITERIA.md)
-- **Full Benchmark Report (Level 1 / Level 2 / Fault Injection / Level 3 E2E / Sensitivity):** [`messaging/BENCHMARK_REPORT.md`](messaging/BENCHMARK_REPORT.md)
-- **Proposed ADR (Status: `PROPOSED`):** [`messaging/ADR-MESSAGING-ARCHITECTURE.md`](messaging/ADR-MESSAGING-ARCHITECTURE.md)
+- **Zero arbitrary code execution:** Strict declarative AST/DSL (`max_depth <= 12`, allowlisted operators only) - no `eval`, `exec`, `pickle`, or Roslyn Scripting.
+- **Process & network boundary hardening:** `shell=False`, safe identifier allowlists, path-traversal guards, input/output byte caps (`256 KiB` message cap), JSON depth caps, scrubbed minimal subprocess environment, isolated Docker bridge network with zero exposed host ports, and full process-tree termination on cancel/timeout.
+- **Bit-exact cross-language determinism:** Canonical 8-tuple event ordering, `ROUND_HALF_EVEN` exact `Decimal` arithmetic, lossless preservation of all 8 special data states (`zero`, `null`, `unknown`, `not_applicable`, `not_calculated`, `disabled`, `incomplete`, `limit_reached`), and bit-exact `SplitMix64 + Xoshiro256**` PRNG streams across Python and .NET 10.
