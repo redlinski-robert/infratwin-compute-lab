@@ -1,0 +1,344 @@
+{
+  "variant": "V1",
+  "autonomous_local": false,
+  "real_independent_local_runtimes": 1,
+  "emulation_disclosure": "Single-host benchmark: 1 real containerized local runtime stack(s); multi-user scaling (1..100 users) and 22-user/1320-job concurrency are explicitly labeled as single-host emulation.",
+  "seven_local_remote_profiles": {
+    "local_only_100_0": {
+      "local_jobs": 40,
+      "remote_jobs": 0,
+      "completed": 40,
+      "total_s": 2.485,
+      "throughput_jobs_per_s": 16.1,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 415.12
+    },
+    "local_first_90_10": {
+      "local_jobs": 36,
+      "remote_jobs": 4,
+      "completed": 40,
+      "total_s": 2.28,
+      "throughput_jobs_per_s": 17.54,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 402.38
+    },
+    "local_dominant_75_25": {
+      "local_jobs": 30,
+      "remote_jobs": 10,
+      "completed": 40,
+      "total_s": 1.841,
+      "throughput_jobs_per_s": 21.72,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 406.44
+    },
+    "balanced_50_50": {
+      "local_jobs": 20,
+      "remote_jobs": 20,
+      "completed": 40,
+      "total_s": 1.087,
+      "throughput_jobs_per_s": 36.78,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 460.2
+    },
+    "remote_dominant_25_75": {
+      "local_jobs": 10,
+      "remote_jobs": 30,
+      "completed": 40,
+      "total_s": 0.798,
+      "throughput_jobs_per_s": 50.1,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 408.2
+    },
+    "remote_intensive_10_90": {
+      "local_jobs": 4,
+      "remote_jobs": 36,
+      "completed": 40,
+      "total_s": 0.751,
+      "throughput_jobs_per_s": 53.27,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 404.68
+    },
+    "remote_only_0_100": {
+      "local_jobs": 0,
+      "remote_jobs": 40,
+      "completed": 40,
+      "total_s": 0.979,
+      "throughput_jobs_per_s": 40.85,
+      "central_broker_messages": 40,
+      "central_pg_wal_delta_kb": 394.09
+    }
+  },
+  "user_scaling": [
+    {
+      "emulated_users": 1,
+      "real_local_containers": 1,
+      "submitted": 1,
+      "completed": 1,
+      "total_s": 0.148,
+      "throughput_jobs_per_s": 6.75,
+      "gateway_submit_latency": {
+        "n": 1,
+        "p50_ms": 96.736,
+        "p95_ms": 96.736,
+        "p99_ms": 96.736,
+        "max_ms": 96.736,
+        "mean_ms": 96.736,
+        "stdev_ms": 0.0,
+        "iqr_ms": 0.0,
+        "cv_pct": 0.0,
+        "ci95_median": [
+          96.736,
+          96.736
+        ],
+        "ci95_p95": [
+          96.736,
+          96.736
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    {
+      "emulated_users": 2,
+      "real_local_containers": 1,
+      "submitted": 2,
+      "completed": 2,
+      "total_s": 0.087,
+      "throughput_jobs_per_s": 23.07,
+      "gateway_submit_latency": {
+        "n": 2,
+        "p50_ms": 41.697,
+        "p95_ms": 76.716,
+        "p99_ms": 76.716,
+        "max_ms": 76.716,
+        "mean_ms": 59.206,
+        "stdev_ms": 24.762,
+        "iqr_ms": 35.019,
+        "cv_pct": 41.82,
+        "ci95_median": [
+          41.697,
+          76.716
+        ],
+        "ci95_p95": [
+          41.697,
+          76.716
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    {
+      "emulated_users": 5,
+      "real_local_containers": 1,
+      "submitted": 5,
+      "completed": 5,
+      "total_s": 0.294,
+      "throughput_jobs_per_s": 16.98,
+      "gateway_submit_latency": {
+        "n": 5,
+        "p50_ms": 228.888,
+        "p95_ms": 235.663,
+        "p99_ms": 235.663,
+        "max_ms": 235.663,
+        "mean_ms": 217.655,
+        "stdev_ms": 29.214,
+        "iqr_ms": 7.793,
+        "cv_pct": 13.42,
+        "ci95_median": [
+          165.892,
+          235.663
+        ],
+        "ci95_p95": [
+          228.888,
+          235.663
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          165.892
+        ]
+      }
+    },
+    {
+      "emulated_users": 10,
+      "real_local_containers": 1,
+      "submitted": 10,
+      "completed": 10,
+      "total_s": 0.507,
+      "throughput_jobs_per_s": 19.74,
+      "gateway_submit_latency": {
+        "n": 10,
+        "p50_ms": 397.524,
+        "p95_ms": 405.909,
+        "p99_ms": 405.909,
+        "max_ms": 405.909,
+        "mean_ms": 395.172,
+        "stdev_ms": 9.978,
+        "iqr_ms": 16.737,
+        "cv_pct": 2.52,
+        "ci95_median": [
+          386.873,
+          403.61
+        ],
+        "ci95_p95": [
+          401.12,
+          405.909
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    {
+      "emulated_users": 20,
+      "real_local_containers": 1,
+      "submitted": 20,
+      "completed": 20,
+      "total_s": 0.637,
+      "throughput_jobs_per_s": 31.41,
+      "gateway_submit_latency": {
+        "n": 20,
+        "p50_ms": 449.215,
+        "p95_ms": 491.184,
+        "p99_ms": 537.823,
+        "max_ms": 537.823,
+        "mean_ms": 445.959,
+        "stdev_ms": 41.401,
+        "iqr_ms": 38.972,
+        "cv_pct": 9.28,
+        "ci95_median": [
+          431.406,
+          469.218
+        ],
+        "ci95_p95": [
+          475.993,
+          537.823
+        ],
+        "outlier_count": 2,
+        "outlier_values": [
+          339.0,
+          537.823
+        ]
+      }
+    },
+    {
+      "emulated_users": 50,
+      "real_local_containers": 1,
+      "submitted": 50,
+      "completed": 50,
+      "total_s": 1.805,
+      "throughput_jobs_per_s": 27.7,
+      "gateway_submit_latency": {
+        "n": 50,
+        "p50_ms": 665.212,
+        "p95_ms": 909.87,
+        "p99_ms": 972.755,
+        "max_ms": 972.755,
+        "mean_ms": 635.359,
+        "stdev_ms": 194.397,
+        "iqr_ms": 181.104,
+        "cv_pct": 30.6,
+        "ci95_median": [
+          609.62,
+          711.209
+        ],
+        "ci95_p95": [
+          815.109,
+          972.755
+        ],
+        "outlier_count": 7,
+        "outlier_values": [
+          112.629,
+          281.448,
+          300.313,
+          308.034,
+          315.506,
+          320.28,
+          323.044
+        ]
+      }
+    },
+    {
+      "emulated_users": 100,
+      "real_local_containers": 1,
+      "submitted": 100,
+      "completed": 100,
+      "total_s": 2.75,
+      "throughput_jobs_per_s": 36.36,
+      "gateway_submit_latency": {
+        "n": 100,
+        "p50_ms": 468.978,
+        "p95_ms": 764.3,
+        "p99_ms": 789.013,
+        "max_ms": 796.243,
+        "mean_ms": 505.848,
+        "stdev_ms": 151.963,
+        "iqr_ms": 279.062,
+        "cv_pct": 30.04,
+        "ci95_median": [
+          429.995,
+          503.697
+        ],
+        "ci95_p95": [
+          713.448,
+          780.762
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    }
+  ],
+  "complex_22u_1320j": {
+    "total_users": 22,
+    "remote_entitled_users": 10,
+    "remote_entitled_pct": 45.45,
+    "dual_local_and_remote_users": 10,
+    "total_jobs": 1320,
+    "cpu_heavy_jobs": 660,
+    "cpu_heavy_pct": 50.0,
+    "actual_remote_jobs_submitted": 270,
+    "actual_local_jobs_submitted": 1050,
+    "central_broker_messages": 1320,
+    "completed": 1320,
+    "publish_s": 16.376,
+    "total_s": 16.717,
+    "throughput_jobs_per_s": 78.96,
+    "jains_fairness_index_completion": 1.0,
+    "central_pg_wal_delta_mb": 13.021,
+    "sample_200_sync_ms": 0.0
+  },
+  "noisy_neighbor_fairness": {
+    "noisy_jobs_completed": 18,
+    "noisy_jobs_total": 18,
+    "normal_interactive_completed": 20,
+    "normal_interactive_total": 20,
+    "starvation_rate_pct": 0.0,
+    "normal_interactive_e2e": {
+      "n": 20,
+      "p50_ms": 87.399,
+      "p95_ms": 132.759,
+      "p99_ms": 174.656,
+      "max_ms": 174.656,
+      "mean_ms": 82.585,
+      "stdev_ms": 41.223,
+      "iqr_ms": 58.271,
+      "cv_pct": 49.92,
+      "ci95_median": [
+        50.082,
+        104.354
+      ],
+      "ci95_p95": [
+        119.619,
+        174.656
+      ],
+      "outlier_count": 0,
+      "outlier_values": []
+    },
+    "jains_fairness_index_interactive_users": 0.8979,
+    "per_user_mean_e2e_ms": {
+      "user-quiet-1": 49.8,
+      "user-quiet-2": 56.02,
+      "user-quiet-3": 87.28,
+      "user-quiet-4": 91.22,
+      "user-quiet-5": 128.61
+    }
+  }
+}

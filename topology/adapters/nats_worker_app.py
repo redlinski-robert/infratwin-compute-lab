@@ -45,7 +45,7 @@ def build_topo_nats_broker(
         storage=StorageType.FILE,
         retention=RetentionPolicy.WORK_QUEUE,
         max_msgs=100_000,
-        max_bytes=128 * 1024 * 1024,
+        max_bytes=64 * 1024 * 1024,
     )
     consumer_cfg = ConsumerConfig(
         durable_name=durable,
@@ -111,11 +111,12 @@ async def _run_lane_loop(
                 )
                 await msg.ack()
             except TopoRetrySignal:
-                # Explicit NACK with delay so JetStream redelivers
-                try:
-                    await msg.nak(delay=0.3)
-                except Exception:
-                    await msg.ack()
+                # taskiq-nats 0.7.0 AckableMessage omits .nak(); leave un-ACKed so JetStream redelivers after ack_wait (5s)
+                if hasattr(msg, "nak"):
+                    try:
+                        await msg.nak(delay=0.3)  # type: ignore[attr-defined]
+                    except Exception:
+                        pass
             except Exception:
                 await msg.ack()
     finally:

@@ -52,6 +52,21 @@ def _should_retry(retries_so_far: int, exc: BaseException) -> bool:
     return isinstance(exc, TopoRetrySignal)
 
 
+class TunablePollRedisBroker(RedisBroker):
+    """RedisBroker allowing explicit cap on `_RedisConsumer` empty-queue polling backoff (ms).
+
+    When `TOPO_REDIS_MAX_POLL_MS` is 0/unset, behaves identically to stock Dramatiq 2.2.1
+    (`max_backoff=worker_timeout=1000ms`). When set (e.g. 25 ms on dedicated `interactive`
+    workers), caps idle poll sleep without affecting `cpu.heavy` or `io` pools.
+    """
+
+    def consume(self, queue_name: str, prefetch: int = 1, timeout: int = 5000):  # type: ignore[override]
+        cap_ms = int(os.environ.get("TOPO_REDIS_MAX_POLL_MS", "0"))
+        if cap_ms > 0:
+            timeout = min(timeout, cap_ms)
+        return super().consume(queue_name, prefetch=prefetch, timeout=timeout)
+
+
 def build_topo_dramatiq_broker(
     *,
     broker_type: str = BROKER_TYPE,
@@ -79,7 +94,7 @@ def build_topo_dramatiq_broker(
             max_priority=10,
             middleware=mw,
         )
-    return RedisBroker(
+    return TunablePollRedisBroker(
         url=broker_url,
         namespace=namespace,
         maintenance_chance=maintenance_chance,

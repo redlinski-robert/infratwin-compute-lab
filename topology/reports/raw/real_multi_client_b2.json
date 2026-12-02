@@ -1,0 +1,224 @@
+[
+  {
+    "real_local_clients": 1,
+    "startup_s": 22.789,
+    "total_client_idle_ram_mib": 192.2,
+    "per_client_avg_ram_mib": 192.2,
+    "central_core_idle_ram_mib": 164.28,
+    "remote_compute_idle_ram_mib": 264.03,
+    "per_service_idle": {
+      "worker-local1-heavy": {
+        "ram_mib": 77.31,
+        "cpu_pct": 0.55
+      },
+      "local1-sync": {
+        "ram_mib": 40.34,
+        "cpu_pct": 0.7
+      },
+      "gateway": {
+        "ram_mib": 111.55,
+        "cpu_pct": 35.89
+      },
+      "worker-local1-int": {
+        "ram_mib": 69.78,
+        "cpu_pct": 6.78
+      },
+      "worker-remote-io": {
+        "ram_mib": 69.93,
+        "cpu_pct": 0.39
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 116.95,
+        "cpu_pct": 0.4
+      },
+      "worker-remote-int": {
+        "ram_mib": 70.88,
+        "cpu_pct": 6.55
+      },
+      "runner": {
+        "ram_mib": 0.45,
+        "cpu_pct": 0.0
+      },
+      "redis-local-1": {
+        "ram_mib": 4.77,
+        "cpu_pct": 6.83
+      },
+      "synth-api": {
+        "ram_mib": 40.77,
+        "cpu_pct": 27.89
+      },
+      "postgres": {
+        "ram_mib": 52.73,
+        "cpu_pct": 3.96
+      },
+      "redis-central": {
+        "ram_mib": 6.27,
+        "cpu_pct": 7.31
+      },
+      "net-proxy": {
+        "ram_mib": 38.61,
+        "cpu_pct": 9.95
+      }
+    }
+  },
+  {
+    "real_local_clients": 2,
+    "startup_s": 24.256,
+    "total_client_idle_ram_mib": 307.05,
+    "per_client_avg_ram_mib": 153.53,
+    "central_core_idle_ram_mib": 156.09,
+    "remote_compute_idle_ram_mib": 261.69,
+    "per_service_idle": {
+      "local1-sync": {
+        "ram_mib": 40.37,
+        "cpu_pct": 0.61
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 116.9,
+        "cpu_pct": 0.43
+      },
+      "local2-sync": {
+        "ram_mib": 40.25,
+        "cpu_pct": 0.66
+      },
+      "gateway": {
+        "ram_mib": 117.25,
+        "cpu_pct": 22.86
+      },
+      "worker-remote-io": {
+        "ram_mib": 69.41,
+        "cpu_pct": 0.4
+      },
+      "worker-local2": {
+        "ram_mib": 73.22,
+        "cpu_pct": 0.69
+      },
+      "worker-local1-heavy": {
+        "ram_mib": 71.27,
+        "cpu_pct": 0.52
+      },
+      "worker-local1-int": {
+        "ram_mib": 69.78,
+        "cpu_pct": 6.22
+      },
+      "worker-remote-int": {
+        "ram_mib": 70.28,
+        "cpu_pct": 6.2
+      },
+      "runner": {
+        "ram_mib": 0.55,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 38.84,
+        "cpu_pct": 4.2
+      },
+      "redis-central": {
+        "ram_mib": 5.1,
+        "cpu_pct": 6.37
+      },
+      "redis-local-2": {
+        "ram_mib": 6.12,
+        "cpu_pct": 3.81
+      },
+      "redis-local-1": {
+        "ram_mib": 6.04,
+        "cpu_pct": 6.01
+      },
+      "synth-api": {
+        "ram_mib": 38.55,
+        "cpu_pct": 17.02
+      },
+      "net-proxy": {
+        "ram_mib": 45.12,
+        "cpu_pct": 21.84
+      }
+    }
+  },
+  {
+    "real_local_clients": 3,
+    "startup_s": 31.187,
+    "total_client_idle_ram_mib": 430.44,
+    "per_client_avg_ram_mib": 143.48,
+    "central_core_idle_ram_mib": 166.9,
+    "remote_compute_idle_ram_mib": 273.27,
+    "per_service_idle": {
+      "local2-sync": {
+        "ram_mib": 40.34,
+        "cpu_pct": 0.68
+      },
+      "gateway": {
+        "ram_mib": 130.95,
+        "cpu_pct": 35.59
+      },
+      "worker-local1-int": {
+        "ram_mib": 69.94,
+        "cpu_pct": 7.53
+      },
+      "worker-remote-io": {
+        "ram_mib": 69.53,
+        "cpu_pct": 0.51
+      },
+      "worker-local3": {
+        "ram_mib": 70.44,
+        "cpu_pct": 0.8
+      },
+      "worker-remote-int": {
+        "ram_mib": 79.11,
+        "cpu_pct": 7.65
+      },
+      "local3-sync": {
+        "ram_mib": 41.64,
+        "cpu_pct": 1.19
+      },
+      "worker-local2": {
+        "ram_mib": 75.73,
+        "cpu_pct": 0.9
+      },
+      "worker-local1-heavy": {
+        "ram_mib": 69.4,
+        "cpu_pct": 0.7
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 117.2,
+        "cpu_pct": 0.67
+      },
+      "local1-sync": {
+        "ram_mib": 40.97,
+        "cpu_pct": 0.83
+      },
+      "runner": {
+        "ram_mib": 0.46,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 35.95,
+        "cpu_pct": 6.78
+      },
+      "redis-central": {
+        "ram_mib": 7.43,
+        "cpu_pct": 14.76
+      },
+      "redis-local-1": {
+        "ram_mib": 7.62,
+        "cpu_pct": 12.14
+      },
+      "redis-local-3": {
+        "ram_mib": 9.3,
+        "cpu_pct": 7.04
+      },
+      "redis-local-2": {
+        "ram_mib": 5.06,
+        "cpu_pct": 8.25
+      },
+      "net-proxy": {
+        "ram_mib": 45.66,
+        "cpu_pct": 30.31
+      },
+      "synth-api": {
+        "ram_mib": 45.55,
+        "cpu_pct": 34.59
+      }
+    }
+  }
+]

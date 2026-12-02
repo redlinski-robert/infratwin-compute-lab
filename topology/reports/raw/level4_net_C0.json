@@ -1,0 +1,905 @@
+{
+  "variant": "C0",
+  "autonomous_local": false,
+  "profiles": {
+    "loopback": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 5.371,
+          "p95_ms": 11.013,
+          "p99_ms": 11.013,
+          "max_ms": 11.013,
+          "mean_ms": 6.167,
+          "stdev_ms": 2.605,
+          "iqr_ms": 2.009,
+          "cv_pct": 42.24,
+          "ci95_median": [
+            4.01,
+            8.566
+          ],
+          "ci95_p95": [
+            6.12,
+            11.013
+          ],
+          "outlier_count": 1,
+          "outlier_values": [
+            11.013
+          ]
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "loopback",
+          "rtt_ms": 0.0,
+          "jitter_ms": 0.0,
+          "packet_loss_pct": 0.0,
+          "bandwidth_mbps": 0.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 70271,
+        "chunks_forwarded": 172,
+        "simulated_retransmits": 0,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 0.0,
+        "injected_one_way_p95_ms": 0.0,
+        "injected_samples": 0
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 143.207,
+        "p95_ms": 171.651,
+        "p99_ms": 171.651,
+        "max_ms": 171.651,
+        "mean_ms": 146.891,
+        "stdev_ms": 14.445,
+        "iqr_ms": 6.781,
+        "cv_pct": 9.83,
+        "ci95_median": [
+          134.904,
+          171.651
+        ],
+        "ci95_p95": [
+          143.207,
+          171.651
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          171.651
+        ]
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 105.551,
+        "p95_ms": 139.254,
+        "p99_ms": 139.254,
+        "max_ms": 139.254,
+        "mean_ms": 104.754,
+        "stdev_ms": 26.241,
+        "iqr_ms": 25.975,
+        "cv_pct": 25.05,
+        "ci95_median": [
+          69.737,
+          139.254
+        ],
+        "ci95_p95": [
+          105.551,
+          139.254
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "lan": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 4.586,
+          "p95_ms": 56.98,
+          "p99_ms": 56.98,
+          "max_ms": 56.98,
+          "mean_ms": 14.278,
+          "stdev_ms": 21.034,
+          "iqr_ms": 5.588,
+          "cv_pct": 147.31,
+          "ci95_median": [
+            4.089,
+            31.523
+          ],
+          "ci95_p95": [
+            6.065,
+            56.98
+          ],
+          "outlier_count": 1,
+          "outlier_values": [
+            56.98
+          ]
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "lan",
+          "rtt_ms": 1.0,
+          "jitter_ms": 0.1,
+          "packet_loss_pct": 0.0,
+          "bandwidth_mbps": 1000.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 66539,
+        "chunks_forwarded": 153,
+        "simulated_retransmits": 0,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 0.498,
+        "injected_one_way_p95_ms": 0.545,
+        "injected_samples": 153
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 90.431,
+        "p95_ms": 165.793,
+        "p99_ms": 165.793,
+        "max_ms": 165.793,
+        "mean_ms": 105.284,
+        "stdev_ms": 33.97,
+        "iqr_ms": 6.677,
+        "cv_pct": 32.26,
+        "ci95_median": [
+          86.731,
+          165.793
+        ],
+        "ci95_p95": [
+          90.431,
+          165.793
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          165.793
+        ]
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 82.798,
+        "p95_ms": 111.23,
+        "p99_ms": 111.23,
+        "max_ms": 111.23,
+        "mean_ms": 89.261,
+        "stdev_ms": 20.013,
+        "iqr_ms": 33.799,
+        "cv_pct": 22.42,
+        "ci95_median": [
+          67.232,
+          111.23
+        ],
+        "ci95_p95": [
+          82.798,
+          111.23
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "fast_wan": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 24.752,
+          "p95_ms": 37.284,
+          "p99_ms": 37.284,
+          "max_ms": 37.284,
+          "mean_ms": 27.005,
+          "stdev_ms": 5.18,
+          "iqr_ms": 3.079,
+          "cv_pct": 19.18,
+          "ci95_median": [
+            23.929,
+            31.099
+          ],
+          "ci95_p95": [
+            24.914,
+            37.284
+          ],
+          "outlier_count": 1,
+          "outlier_values": [
+            37.284
+          ]
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "fast_wan",
+          "rtt_ms": 20.0,
+          "jitter_ms": 1.5,
+          "packet_loss_pct": 0.0,
+          "bandwidth_mbps": 300.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 54618,
+        "chunks_forwarded": 111,
+        "simulated_retransmits": 0,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 9.92,
+        "injected_one_way_p95_ms": 10.669,
+        "injected_samples": 111
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 132.088,
+        "p95_ms": 164.416,
+        "p99_ms": 164.416,
+        "max_ms": 164.416,
+        "mean_ms": 138.05,
+        "stdev_ms": 18.908,
+        "iqr_ms": 20.262,
+        "cv_pct": 13.7,
+        "ci95_median": [
+          115.859,
+          164.416
+        ],
+        "ci95_p95": [
+          132.088,
+          164.416
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 100.986,
+        "p95_ms": 118.502,
+        "p99_ms": 118.502,
+        "max_ms": 118.502,
+        "mean_ms": 99.317,
+        "stdev_ms": 18.206,
+        "iqr_ms": 14.922,
+        "cv_pct": 18.33,
+        "ci95_median": [
+          70.784,
+          118.502
+        ],
+        "ci95_p95": [
+          100.986,
+          118.502
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          70.784
+        ]
+      }
+    },
+    "standard_wan": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 75.495,
+          "p95_ms": 89.307,
+          "p99_ms": 89.307,
+          "max_ms": 89.307,
+          "mean_ms": 72.732,
+          "stdev_ms": 14.015,
+          "iqr_ms": 25.35,
+          "cv_pct": 19.27,
+          "ci95_median": [
+            55.76,
+            83.409
+          ],
+          "ci95_p95": [
+            77.511,
+            89.307
+          ],
+          "outlier_count": 0,
+          "outlier_values": []
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "standard_wan",
+          "rtt_ms": 50.0,
+          "jitter_ms": 5.0,
+          "packet_loss_pct": 0.1,
+          "bandwidth_mbps": 100.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 57592,
+        "chunks_forwarded": 132,
+        "simulated_retransmits": 1,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 25.044,
+        "injected_one_way_p95_ms": 27.214,
+        "injected_samples": 132
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 213.788,
+        "p95_ms": 290.598,
+        "p99_ms": 290.598,
+        "max_ms": 290.598,
+        "mean_ms": 228.658,
+        "stdev_ms": 50.168,
+        "iqr_ms": 55.342,
+        "cv_pct": 21.94,
+        "ci95_median": [
+          163.035,
+          290.598
+        ],
+        "ci95_p95": [
+          213.788,
+          290.598
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 183.891,
+        "p95_ms": 210.588,
+        "p99_ms": 210.588,
+        "max_ms": 210.588,
+        "mean_ms": 184.383,
+        "stdev_ms": 19.657,
+        "iqr_ms": 30.525,
+        "cv_pct": 10.66,
+        "ci95_median": [
+          165.092,
+          210.588
+        ],
+        "ci95_p95": [
+          183.891,
+          210.588
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "slow_wan": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 141.696,
+          "p95_ms": 249.576,
+          "p99_ms": 249.576,
+          "max_ms": 249.576,
+          "mean_ms": 153.409,
+          "stdev_ms": 52.767,
+          "iqr_ms": 54.766,
+          "cv_pct": 34.4,
+          "ci95_median": [
+            106.196,
+            202.168
+          ],
+          "ci95_p95": [
+            154.76,
+            249.576
+          ],
+          "outlier_count": 1,
+          "outlier_values": [
+            249.576
+          ]
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "slow_wan",
+          "rtt_ms": 100.0,
+          "jitter_ms": 12.0,
+          "packet_loss_pct": 1.0,
+          "bandwidth_mbps": 20.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 53813,
+        "chunks_forwarded": 117,
+        "simulated_retransmits": 2,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 49.845,
+        "injected_one_way_p95_ms": 55.42,
+        "injected_samples": 117
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 376.762,
+        "p95_ms": 438.913,
+        "p99_ms": 438.913,
+        "max_ms": 438.913,
+        "mean_ms": 371.11,
+        "stdev_ms": 78.354,
+        "iqr_ms": 63.846,
+        "cv_pct": 21.11,
+        "ci95_median": [
+          243.05,
+          438.913
+        ],
+        "ci95_p95": [
+          376.762,
+          438.913
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          243.05
+        ]
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 278.596,
+        "p95_ms": 311.08,
+        "p99_ms": 311.08,
+        "max_ms": 311.08,
+        "mean_ms": 270.048,
+        "stdev_ms": 38.286,
+        "iqr_ms": 64.218,
+        "cv_pct": 14.18,
+        "ci95_median": [
+          224.94,
+          311.08
+        ],
+        "ci95_p95": [
+          278.596,
+          311.08
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "unstable_wan": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 6,
+          "p50_ms": 250.637,
+          "p95_ms": 390.532,
+          "p99_ms": 390.532,
+          "max_ms": 390.532,
+          "mean_ms": 271.845,
+          "stdev_ms": 59.736,
+          "iqr_ms": 23.81,
+          "cv_pct": 21.97,
+          "ci95_median": [
+            233.071,
+            325.29
+          ],
+          "ci95_p95": [
+            260.047,
+            390.532
+          ],
+          "outlier_count": 1,
+          "outlier_values": [
+            390.532
+          ]
+        },
+        "probe_errors": 0,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "unstable_wan",
+          "rtt_ms": 250.0,
+          "jitter_ms": 40.0,
+          "packet_loss_pct": 3.0,
+          "bandwidth_mbps": 5.0,
+          "offline": false
+        },
+        "active_connections": 1,
+        "bytes_forwarded": 51143,
+        "chunks_forwarded": 108,
+        "simulated_retransmits": 4,
+        "rejected_offline": 0,
+        "injected_one_way_p50_ms": 127.849,
+        "injected_one_way_p95_ms": 144.116,
+        "injected_samples": 108
+      },
+      "local_completed": 5,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 5,
+        "p50_ms": 726.202,
+        "p95_ms": 1520.848,
+        "p99_ms": 1520.848,
+        "max_ms": 1520.848,
+        "mean_ms": 860.009,
+        "stdev_ms": 383.746,
+        "iqr_ms": 114.407,
+        "cv_pct": 44.62,
+        "ci95_median": [
+          530.927,
+          1520.848
+        ],
+        "ci95_p95": [
+          726.202,
+          1520.848
+        ],
+        "outlier_count": 2,
+        "outlier_values": [
+          530.927,
+          1520.848
+        ]
+      },
+      "remote_completed": 5,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 5,
+        "p50_ms": 699.163,
+        "p95_ms": 1064.344,
+        "p99_ms": 1064.344,
+        "max_ms": 1064.344,
+        "mean_ms": 722.356,
+        "stdev_ms": 205.756,
+        "iqr_ms": 137.422,
+        "cv_pct": 28.48,
+        "ci95_median": [
+          540.689,
+          1064.344
+        ],
+        "ci95_p95": [
+          699.163,
+          1064.344
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          1064.344
+        ]
+      }
+    },
+    "offline": {
+      "calibration": {
+        "achieved_http_rtt": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "max_ms": null,
+          "mean_ms": null,
+          "iqr_ms": null,
+          "cv_pct": null,
+          "ci95_median": null,
+          "ci95_p95": null,
+          "outlier_count": 0,
+          "outlier_values": []
+        },
+        "probe_errors": 3,
+        "synthetic_disclosure": "Measured through deterministic local TCP impairment proxy (net-proxy), not physical WAN."
+      },
+      "proxy_stats": {
+        "profile": {
+          "name": "offline",
+          "rtt_ms": 0.0,
+          "jitter_ms": 0.0,
+          "packet_loss_pct": 100.0,
+          "bandwidth_mbps": 0.0,
+          "offline": true
+        },
+        "active_connections": 0,
+        "bytes_forwarded": 0,
+        "chunks_forwarded": 0,
+        "simulated_retransmits": 0,
+        "rejected_offline": 15,
+        "injected_one_way_p50_ms": 141.354,
+        "injected_one_way_p95_ms": 141.354,
+        "injected_samples": 1
+      },
+      "local_completed": 0,
+      "local_expected": 5,
+      "local_interactive_latency": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null,
+        "mean_ms": null,
+        "iqr_ms": null,
+        "cv_pct": null,
+        "ci95_median": null,
+        "ci95_p95": null,
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "remote_completed": 0,
+      "remote_expected": 5,
+      "remote_interactive_latency": {
+        "n": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "max_ms": null,
+        "mean_ms": null,
+        "iqr_ms": null,
+        "cv_pct": null,
+        "ci95_median": null,
+        "ci95_p95": null,
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    }
+  },
+  "artifact_sync_by_size": {
+    "loopback": {
+      "4KB": {
+        "n": 3,
+        "p50_ms": 31.875,
+        "p95_ms": 32.601,
+        "p99_ms": 32.601,
+        "max_ms": 32.601,
+        "mean_ms": 30.514,
+        "stdev_ms": 3.008,
+        "iqr_ms": 5.534,
+        "cv_pct": 9.86,
+        "ci95_median": [
+          27.067,
+          32.601
+        ],
+        "ci95_p95": [
+          27.067,
+          32.601
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "64KB": {
+        "n": 3,
+        "p50_ms": 64.248,
+        "p95_ms": 85.476,
+        "p99_ms": 85.476,
+        "max_ms": 85.476,
+        "mean_ms": 58.997,
+        "stdev_ms": 29.457,
+        "iqr_ms": 58.208,
+        "cv_pct": 49.93,
+        "ci95_median": [
+          27.268,
+          85.476
+        ],
+        "ci95_p95": [
+          27.268,
+          85.476
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "256KB": {
+        "n": 3,
+        "p50_ms": 90.233,
+        "p95_ms": 104.89,
+        "p99_ms": 104.89,
+        "max_ms": 104.89,
+        "mean_ms": 76.059,
+        "stdev_ms": 37.957,
+        "iqr_ms": 71.836,
+        "cv_pct": 49.91,
+        "ci95_median": [
+          33.054,
+          104.89
+        ],
+        "ci95_p95": [
+          33.054,
+          104.89
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "1MB": {
+        "n": 3,
+        "p50_ms": 45.828,
+        "p95_ms": 66.759,
+        "p99_ms": 66.759,
+        "max_ms": 66.759,
+        "mean_ms": 52.226,
+        "stdev_ms": 12.616,
+        "iqr_ms": 22.668,
+        "cv_pct": 24.16,
+        "ci95_median": [
+          44.091,
+          66.759
+        ],
+        "ci95_p95": [
+          44.091,
+          66.759
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "standard_wan": {
+      "4KB": {
+        "n": 3,
+        "p50_ms": 76.468,
+        "p95_ms": 114.297,
+        "p99_ms": 114.297,
+        "max_ms": 114.297,
+        "mean_ms": 88.287,
+        "stdev_ms": 22.557,
+        "iqr_ms": 40.202,
+        "cv_pct": 25.55,
+        "ci95_median": [
+          74.095,
+          114.297
+        ],
+        "ci95_p95": [
+          74.095,
+          114.297
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "64KB": {
+        "n": 3,
+        "p50_ms": 215.894,
+        "p95_ms": 286.847,
+        "p99_ms": 286.847,
+        "max_ms": 286.847,
+        "mean_ms": 235.592,
+        "stdev_ms": 44.782,
+        "iqr_ms": 82.812,
+        "cv_pct": 19.01,
+        "ci95_median": [
+          204.034,
+          286.847
+        ],
+        "ci95_p95": [
+          204.034,
+          286.847
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "256KB": {
+        "n": 3,
+        "p50_ms": 641.841,
+        "p95_ms": 716.386,
+        "p99_ms": 716.386,
+        "max_ms": 716.386,
+        "mean_ms": 663.26,
+        "stdev_ms": 46.295,
+        "iqr_ms": 84.832,
+        "cv_pct": 6.98,
+        "ci95_median": [
+          631.553,
+          716.386
+        ],
+        "ci95_p95": [
+          631.553,
+          716.386
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "1MB": {
+        "n": 3,
+        "p50_ms": 2462.702,
+        "p95_ms": 2620.588,
+        "p99_ms": 2620.588,
+        "max_ms": 2620.588,
+        "mean_ms": 2500.425,
+        "stdev_ms": 106.438,
+        "iqr_ms": 202.602,
+        "cv_pct": 4.26,
+        "ci95_median": [
+          2417.986,
+          2620.588
+        ],
+        "ci95_p95": [
+          2417.986,
+          2620.588
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "slow_wan": {
+      "4KB": {
+        "n": 3,
+        "p50_ms": 179.264,
+        "p95_ms": 188.07,
+        "p99_ms": 188.07,
+        "max_ms": 188.07,
+        "mean_ms": 169.662,
+        "stdev_ms": 24.653,
+        "iqr_ms": 46.417,
+        "cv_pct": 14.53,
+        "ci95_median": [
+          141.653,
+          188.07
+        ],
+        "ci95_p95": [
+          141.653,
+          188.07
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "64KB": {
+        "n": 3,
+        "p50_ms": 485.027,
+        "p95_ms": 505.387,
+        "p99_ms": 505.387,
+        "max_ms": 505.387,
+        "mean_ms": 471.112,
+        "stdev_ms": 42.958,
+        "iqr_ms": 82.466,
+        "cv_pct": 9.12,
+        "ci95_median": [
+          422.92,
+          505.387
+        ],
+        "ci95_p95": [
+          422.92,
+          505.387
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "256KB": {
+        "n": 3,
+        "p50_ms": 1470.423,
+        "p95_ms": 1492.699,
+        "p99_ms": 1492.699,
+        "max_ms": 1492.699,
+        "mean_ms": 1433.406,
+        "stdev_ms": 84.148,
+        "iqr_ms": 155.604,
+        "cv_pct": 5.87,
+        "ci95_median": [
+          1337.095,
+          1492.699
+        ],
+        "ci95_p95": [
+          1337.095,
+          1492.699
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "1MB": {
+        "n": 3,
+        "p50_ms": 5142.268,
+        "p95_ms": 5398.969,
+        "p99_ms": 5398.969,
+        "max_ms": 5398.969,
+        "mean_ms": 5226.216,
+        "stdev_ms": 149.628,
+        "iqr_ms": 261.558,
+        "cv_pct": 2.86,
+        "ci95_median": [
+          5137.41,
+          5398.969
+        ],
+        "ci95_p95": [
+          5137.41,
+          5398.969
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    }
+  }
+}

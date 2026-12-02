@@ -1,0 +1,277 @@
+{
+  "variant": "B1",
+  "autonomous_local": false,
+  "remote_broker_type": "redis",
+  "local_broker_type": "central_gateway_lease",
+  "reps": 5,
+  "pg_before": {
+    "total_connections": 6,
+    "wal_lsn": "0/19951E0",
+    "wal_bytes": 26825184
+  },
+  "benchmarks": {
+    "local_remote_parity_oracles": {
+      "sync_batch_ms": 0.0,
+      "compute_parity": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "device_binding": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "artifact_integrity": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "no_unauthorized_fallback": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "state_machine": {
+        "passed": true,
+        "checks_passed": 48,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "idempotency": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "sync": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_failed": 0,
+        "note": "central_inline_sync"
+      }
+    },
+    "mixed_local_remote": {
+      "local_interactive_latency": {
+        "n": 30,
+        "p50_ms": 61.527,
+        "p95_ms": 204.355,
+        "p99_ms": 266.043,
+        "max_ms": 266.043,
+        "mean_ms": 87.73,
+        "stdev_ms": 56.146,
+        "iqr_ms": 40.766,
+        "cv_pct": 64.0,
+        "ci95_median": [
+          57.147,
+          76.301
+        ],
+        "ci95_p95": [
+          115.735,
+          266.043
+        ],
+        "outlier_count": 4,
+        "outlier_values": [
+          199.126,
+          199.428,
+          204.355,
+          266.043
+        ]
+      },
+      "remote_interactive_latency": {
+        "n": 30,
+        "p50_ms": 38.701,
+        "p95_ms": 52.939,
+        "p99_ms": 59.542,
+        "max_ms": 59.542,
+        "mean_ms": 37.207,
+        "stdev_ms": 9.748,
+        "iqr_ms": 16.818,
+        "cv_pct": 26.2,
+        "ci95_median": [
+          32.655,
+          40.842
+        ],
+        "ci95_p95": [
+          44.5,
+          59.542
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "throughput_jobs_per_s": {
+        "n": 5,
+        "p50_ms": 22.641,
+        "p95_ms": 24.484,
+        "p99_ms": 24.484,
+        "max_ms": 24.484,
+        "mean_ms": 22.787,
+        "stdev_ms": 1.035,
+        "iqr_ms": 0.859,
+        "cv_pct": 4.54,
+        "ci95_median": [
+          21.891,
+          24.484
+        ],
+        "ci95_p95": [
+          22.641,
+          24.484
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          24.484
+        ]
+      },
+      "sync_batch_latency": null
+    },
+    "redis_device_queue_scaling": [
+      {
+        "device_count": 1,
+        "queues_created": 3,
+        "setup_ms": 1.75,
+        "poll_sweep_ms": 0.31,
+        "redis_used_memory_mib": 1.528
+      },
+      {
+        "device_count": 5,
+        "queues_created": 15,
+        "setup_ms": 0.58,
+        "poll_sweep_ms": 0.23,
+        "redis_used_memory_mib": 1.555
+      },
+      {
+        "device_count": 10,
+        "queues_created": 30,
+        "setup_ms": 0.7,
+        "poll_sweep_ms": 0.22,
+        "redis_used_memory_mib": 1.555
+      },
+      {
+        "device_count": 20,
+        "queues_created": 60,
+        "setup_ms": 1.29,
+        "poll_sweep_ms": 0.38,
+        "redis_used_memory_mib": 1.564
+      },
+      {
+        "device_count": 50,
+        "queues_created": 150,
+        "setup_ms": 8.19,
+        "poll_sweep_ms": 0.65,
+        "redis_used_memory_mib": 1.597
+      },
+      {
+        "device_count": 100,
+        "queues_created": 300,
+        "setup_ms": 4.68,
+        "poll_sweep_ms": 0.79,
+        "redis_used_memory_mib": 1.647
+      }
+    ]
+  },
+  "pg_after": {
+    "total_connections": 16,
+    "wal_lsn": "0/1B224C8",
+    "wal_bytes": 28452040
+  },
+  "pg_wal_delta_bytes": 1626856,
+  "resources": {
+    "startup_s": 15.648,
+    "shutdown_s": 5.608,
+    "idle_stats": {
+      "local-agent-1": {
+        "ram_mib": 42.44,
+        "cpu_pct": 5.56
+      },
+      "gateway": {
+        "ram_mib": 111.4,
+        "cpu_pct": 28.12
+      },
+      "worker-remote-io": {
+        "ram_mib": 69.93,
+        "cpu_pct": 0.34
+      },
+      "worker-remote-int": {
+        "ram_mib": 69.17,
+        "cpu_pct": 5.25
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 117.7,
+        "cpu_pct": 0.34
+      },
+      "runner": {
+        "ram_mib": 0.45,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 40.11,
+        "cpu_pct": 5.98
+      },
+      "synth-api": {
+        "ram_mib": 42.35,
+        "cpu_pct": 21.38
+      },
+      "redis-central": {
+        "ram_mib": 9.33,
+        "cpu_pct": 6.48
+      },
+      "net-proxy": {
+        "ram_mib": 43.08,
+        "cpu_pct": 8.71
+      }
+    },
+    "peak_stats": {
+      "sample_count": 22,
+      "peak_ram_mib": {
+        "local-agent-1": 53.89,
+        "gateway": 127.4,
+        "worker-remote-io": 86.41,
+        "worker-remote-int": 71.25,
+        "worker-remote-heavy": 146.5,
+        "runner": 119.4,
+        "postgres": 119.4,
+        "synth-api": 49.94,
+        "redis-central": 9.88,
+        "net-proxy": 51.43
+      },
+      "avg_cpu_pct": {
+        "local-agent-1": 5.85,
+        "gateway": 34.32,
+        "worker-remote-io": 3.79,
+        "worker-remote-int": 9.85,
+        "worker-remote-heavy": 19.06,
+        "runner": 18.04,
+        "postgres": 21.01,
+        "synth-api": 19.7,
+        "redis-central": 7.18,
+        "net-proxy": 21.75
+      },
+      "peak_cpu_pct": {
+        "local-agent-1": 35.87,
+        "gateway": 83.02,
+        "worker-remote-io": 27.07,
+        "worker-remote-int": 30.14,
+        "worker-remote-heavy": 92.28,
+        "runner": 69.94,
+        "postgres": 84.83,
+        "synth-api": 41.11,
+        "redis-central": 15.36,
+        "net-proxy": 45.61
+      }
+    },
+    "real_deployment_budget": {
+      "client_idle_ram_mib": 42.44,
+      "client_peak_ram_mib": 53.89,
+      "client_idle_cpu_pct": 5.56,
+      "central_idle_ram_mib": 160.84,
+      "central_peak_ram_mib": 256.68,
+      "remote_idle_ram_mib": 256.8,
+      "remote_peak_ram_mib": 304.16,
+      "remote_avg_cpu_pct": 32.7
+    }
+  }
+}

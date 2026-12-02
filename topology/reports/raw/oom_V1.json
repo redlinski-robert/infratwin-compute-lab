@@ -1,0 +1,66 @@
+{
+  "kind": "valkey_acl",
+  "FI-08": {
+    "id": "FI-08",
+    "name": "Broker RAM limit exhaustion (noeviction)",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "shared_instance_oom_blocked_sibling",
+    "auto_reconciled": true,
+    "detail": {
+      "oom_triggered": true,
+      "sibling_blocked_by_oom": true,
+      "oom_error": "command not allowed when used memory > 'maxmemory'.",
+      "sibling_error": "command not allowed when used memory > 'maxmemory'."
+    }
+  },
+  "FI-09": {
+    "id": "FI-09",
+    "name": "Broker disk/AOF persistence limit check",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "shared_aof_disk_domain",
+    "auto_reconciled": true,
+    "detail": {
+      "mode": "safe_bounded_aof_verification",
+      "independent_volume": false
+    }
+  },
+  "FI-26": {
+    "id": "FI-26",
+    "name": "Single namespace/partition overload",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "sibling_p95_ms=1.05_vs_base_0.25",
+    "auto_reconciled": true,
+    "detail": {
+      "base_p95_ms": 0.25,
+      "under_flood_p95_ms": 1.051,
+      "ratio": 4.2
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "variant": "C1",
+  "autonomous_local": false,
+  "remote_broker_type": "rabbitmq",
+  "local_broker_type": "central_gateway_lease",
+  "reps": 5,
+  "pg_before": {
+    "total_connections": 6,
+    "wal_lsn": "0/19952F0",
+    "wal_bytes": 26825456
+  },
+  "benchmarks": {
+    "local_remote_parity_oracles": {
+      "sync_batch_ms": 0.0,
+      "compute_parity": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "device_binding": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "artifact_integrity": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "no_unauthorized_fallback": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "state_machine": {
+        "passed": true,
+        "checks_passed": 43,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "idempotency": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "sync": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_failed": 0,
+        "note": "central_inline_sync"
+      }
+    },
+    "mixed_local_remote": {
+      "local_interactive_latency": {
+        "n": 30,
+        "p50_ms": 60.283,
+        "p95_ms": 232.203,
+        "p99_ms": 233.876,
+        "max_ms": 233.876,
+        "mean_ms": 84.641,
+        "stdev_ms": 61.886,
+        "iqr_ms": 38.169,
+        "cv_pct": 73.12,
+        "ci95_median": [
+          44.475,
+          71.494
+        ],
+        "ci95_p95": [
+          175.304,
+          233.876
+        ],
+        "outlier_count": 6,
+        "outlier_values": [
+          175.304,
+          184.706,
+          188.845,
+          196.377,
+          232.203,
+          233.876
+        ]
+      },
+      "remote_interactive_latency": {
+        "n": 30,
+        "p50_ms": 27.147,
+        "p95_ms": 57.654,
+        "p99_ms": 58.889,
+        "max_ms": 58.889,
+        "mean_ms": 30.37,
+        "stdev_ms": 8.702,
+        "iqr_ms": 5.656,
+        "cv_pct": 28.65,
+        "ci95_median": [
+          26.492,
+          30.106
+        ],
+        "ci95_p95": [
+          33.239,
+          58.889
+        ],
+        "outlier_count": 3,
+        "outlier_values": [
+          41.893,
+          57.654,
+          58.889
+        ]
+      },
+      "throughput_jobs_per_s": {
+        "n": 5,
+        "p50_ms": 23.813,
+        "p95_ms": 24.375,
+        "p99_ms": 24.375,
+        "max_ms": 24.375,
+        "mean_ms": 22.216,
+        "stdev_ms": 2.684,
+        "iqr_ms": 4.686,
+        "cv_pct": 12.08,
+        "ci95_median": [
+          18.976,
+          24.375
+        ],
+        "ci95_p95": [
+          23.813,
+          24.375
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "sync_batch_latency": null
+    },
+    "rabbitmq_vhost_scaling": [
+      {
+        "vhost_count": 1,
+        "queues_created": 3,
+        "provision_ms": 166.44,
+        "mgmt_api_ms": 14.31,
+        "erlang_mem_mib": 171.74,
+        "erlang_procs": 796,
+        "fd_used": 82,
+        "total_queues_reported": 21
+      },
+      {
+        "vhost_count": 5,
+        "queues_created": 15,
+        "provision_ms": 854.32,
+        "mgmt_api_ms": 10.32,
+        "erlang_mem_mib": 171.74,
+        "erlang_procs": 796,
+        "fd_used": 82,
+        "total_queues_reported": 33
+      },
+      {
+        "vhost_count": 10,
+        "queues_created": 30,
+        "provision_ms": 1485.18,
+        "mgmt_api_ms": 6.53,
+        "erlang_mem_mib": 171.74,
+        "erlang_procs": 796,
+        "fd_used": 82,
+        "total_queues_reported": 48
+      },
+      {
+        "vhost_count": 20,
+        "queues_created": 60,
+        "provision_ms": 1031.35,
+        "mgmt_api_ms": 7.13,
+        "erlang_mem_mib": 171.74,
+        "erlang_procs": 796,
+        "fd_used": 82,
+        "total_queues_reported": 78
+      },
+      {
+        "vhost_count": 50,
+        "queues_created": 150,
+        "provision_ms": 5278.19,
+        "mgmt_api_ms": 13.5,
+        "erlang_mem_mib": 169.61,
+        "erlang_procs": 796,
+        "fd_used": 85,
+        "total_queues_reported": 168
+      }
+    ]
+  },
+  "pg_after": {
+    "total_connections": 15,
+    "wal_lsn": "0/1B2FC78",
+    "wal_bytes": 28507256
+  },
+  "pg_wal_delta_bytes": 1681800,
+  "resources": {
+    "startup_s": 34.106,
+    "shutdown_s": 5.046,
+    "idle_stats": {
+      "local-agent-1": {
+        "ram_mib": 42.57,
+        "cpu_pct": 6.15
+      },
+      "worker-remote-int": {
+        "ram_mib": 68.7,
+        "cpu_pct": 0.08
+      },
+      "worker-remote-io": {
+        "ram_mib": 69.73,
+        "cpu_pct": 0.15
+      },
+      "gateway": {
+        "ram_mib": 105.35,
+        "cpu_pct": 25.66
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 117.2,
+        "cpu_pct": 0.15
+      },
+      "runner": {
+        "ram_mib": 0.91,
+        "cpu_pct": 0.0
+      },
+      "synth-api": {
+        "ram_mib": 45.51,
+        "cpu_pct": 15.31
+      },
+      "postgres": {
+        "ram_mib": 41.75,
+        "cpu_pct": 6.39
+      },
+      "rabbitmq-central": {
+        "ram_mib": 193.15,
+        "cpu_pct": 44.1
+      },
+      "net-proxy": {
+        "ram_mib": 37.6,
+        "cpu_pct": 15.33
+      }
+    },
+    "peak_stats": {
+      "sample_count": 28,
+      "peak_ram_mib": {
+        "local-agent-1": 55.39,
+        "worker-remote-int": 70.7,
+        "worker-remote-io": 82.97,
+        "gateway": 126.8,
+        "worker-remote-heavy": 145.8,
+        "runner": 116.5,
+        "synth-api": 51.32,
+        "postgres": 118.5,
+        "rabbitmq-central": 229.9,
+        "net-proxy": 52.36
+      },
+      "avg_cpu_pct": {
+        "local-agent-1": 5.62,
+        "worker-remote-int": 3.53,
+        "worker-remote-io": 1.94,
+        "gateway": 35.35,
+        "worker-remote-heavy": 10.85,
+        "runner": 17.66,
+        "synth-api": 18.2,
+        "postgres": 18.63,
+        "rabbitmq-central": 46.74,
+        "net-proxy": 22.35
+      },
+      "peak_cpu_pct": {
+        "local-agent-1": 37.78,
+        "worker-remote-int": 18.15,
+        "worker-remote-io": 15.26,
+        "gateway": 92.32,
+        "worker-remote-heavy": 67.88,
+        "runner": 73.24,
+        "synth-api": 36.24,
+        "postgres": 60.12,
+        "rabbitmq-central": 101.41,
+        "net-proxy": 44.71
+      }
+    },
+    "real_deployment_budget": {
+      "client_idle_ram_mib": 42.57,
+      "client_peak_ram_mib": 55.39,
+      "client_idle_cpu_pct": 6.15,
+      "central_idle_ram_mib": 340.25,
+      "central_peak_ram_mib": 475.2,
+      "remote_idle_ram_mib": 255.63,
+      "remote_peak_ram_mib": 299.47,
+      "remote_avg_cpu_pct": 16.32
+    }
+  }
+}

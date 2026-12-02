@@ -1,0 +1,427 @@
+{
+  "variant": "E1",
+  "in_network_scenarios": {
+    "FI-03": {
+      "id": "FI-03",
+      "name": "Client-server disconnect (Offline)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.05,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "zero_local_impact_remote_blocked_no_fallback",
+      "auto_reconciled": true,
+      "detail": {
+        "offline_completed": 5,
+        "offline_cancelled": true,
+        "pending_backlog": 6
+      }
+    },
+    "FI-04": {
+      "id": "FI-04",
+      "name": "Client reconnect reconciliation",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.619,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "synced_completed": 5,
+        "remaining_backlog": 0
+      }
+    },
+    "FI-05": {
+      "id": "FI-05",
+      "name": "Remote Workers overload",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_interactive_p95_ms=49.95",
+      "auto_reconciled": true,
+      "detail": {
+        "local_interactive_p95_ms": 49.95,
+        "remote_heavy_jobs": 6
+      }
+    },
+    "FI-06": {
+      "id": "FI-06",
+      "name": "Local Workers overload",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "remote_interactive_p95_ms=45.32",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_interactive_p95_ms": 45.32
+      }
+    },
+    "FI-07": {
+      "id": "FI-07",
+      "name": "Remote queue full / backpressure",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "protected_by_429_admission_control",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "http_statuses": [
+          202,
+          202,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    "FI-13": {
+      "id": "FI-13",
+      "name": "Revocation of Remote Computing privilege",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_unaffected_remote_blocked_403",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_status": 403,
+        "local_status": 202
+      }
+    },
+    "FI-14": {
+      "id": "FI-14",
+      "name": "Duplicate message delivery",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 1,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "delivery_count": 2,
+        "result_rows": 1
+      }
+    },
+    "FI-15": {
+      "id": "FI-15",
+      "name": "Lost sync acknowledgment (re-sync idempotency)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "result_rows": 1
+      }
+    },
+    "FI-18": {
+      "id": "FI-18",
+      "name": "Noisy neighbor single user saturation",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "interactive_max_ms=33.98",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "normal_user_interactive_ms": [
+          33.98,
+          32.05,
+          32.48
+        ]
+      }
+    },
+    "FI-19": {
+      "id": "FI-19",
+      "name": "Failure during status write",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 1.076,
+      "lost_jobs": 0,
+      "duplicate_executions": 1,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-20": {
+      "id": "FI-20",
+      "name": "Crash between DB write and broker publish (outbox)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.05,
+      "recovery_time_s": 0.069,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-21": {
+      "id": "FI-21",
+      "name": "Crash after result write before broker ACK",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 3.557,
+      "lost_jobs": 0,
+      "duplicate_executions": 1,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-22": {
+      "id": "FI-22",
+      "name": "Failure during retry backoff",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 5.685,
+      "lost_jobs": 0,
+      "duplicate_executions": 2,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-24": {
+      "id": "FI-24",
+      "name": "Partial artifact sync failure & recovery",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-25": {
+      "id": "FI-25",
+      "name": "Simultaneous reconnect storm (10 agents x 3 jobs)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.991,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "agents_succeeded": 10,
+        "p50_ms": 915.66,
+        "p95_ms": 938.47
+      }
+    }
+  },
+  "state_machine_oracle": {
+    "passed": true,
+    "checks_passed": 298,
+    "checks_failed": 0,
+    "failures": []
+  },
+  "oom_and_partition": {
+    "kind": "mixed_redis_rmq",
+    "FI-08": {
+      "id": "FI-08",
+      "name": "E1 independent Local Redis vs Remote RabbitMQ memory domain",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "zero_impact_independent_brokers",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_node_mem_mb": 179.43,
+        "remote_mem_limit_mb": 305.18,
+        "sibling_blocked_by_oom": false
+      }
+    },
+    "FI-09": {
+      "id": "FI-09",
+      "name": "E1 independent Local Redis AOF vs Remote RabbitMQ disk domain",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "independent_volumes_and_brokers",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_disk_free_mb": 938587.69,
+        "remote_disk_limit_mb": 244.14,
+        "independent_volume": true
+      }
+    },
+    "FI-26": {
+      "id": "FI-26",
+      "name": "E1 Remote RabbitMQ /remote/org-a flood vs Local Redis probe",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_redis_p95_ms=1.05_vs_base_0.42",
+      "auto_reconciled": true,
+      "detail": {
+        "base_p95_ms": 0.423,
+        "under_flood_p95_ms": 1.05,
+        "ratio": 2.48
+      }
+    }
+  },
+  "container_faults": {
+    "FI-02": {
+      "passed": true,
+      "completed": 15,
+      "expected": 15,
+      "lost_jobs": 0,
+      "duplicate_durable_effects": 0,
+      "status_counts": {
+        "Completed": 15
+      },
+      "recovery_time_s": 30.12,
+      "sibling_env_impact": "zero_local_impact"
+    },
+    "FI-01": {
+      "passed": true,
+      "completed": 15,
+      "expected": 15,
+      "lost_jobs": 0,
+      "duplicate_durable_effects": 0,
+      "recovery_time_s": 2.71,
+      "sibling_env_impact": "zero_remote_impact"
+    },
+    "FI-10": {
+      "passed": true,
+      "recovered_natively": true,
+      "recovered_via_reconciler": false,
+      "recovery_time_s": 4.01,
+      "duplicate_durable_effects": 0,
+      "attempts": 2
+    },
+    "FI-11": {
+      "passed": true,
+      "recovery_time_s": 3.93,
+      "sibling_env_impact": "zero_remote_impact"
+    },
+    "FI-23": {
+      "passed": true,
+      "recovery_time_s": 8.34,
+      "sibling_env_impact": "zero_local_exec_impact_sync_queued"
+    },
+    "FI-16": {
+      "passed": true,
+      "completed": 15,
+      "expected": 15,
+      "lost_jobs": 0,
+      "duplicate_durable_effects": 0,
+      "sibling_env_impact": "local_100pct_autonomous_while_gateway_down"
+    },
+    "FI-12": {
+      "passed": true,
+      "sibling_env_impact": "local_100pct_autonomous_uses_local_sqlite_outbox"
+    },
+    "FI-17": {
+      "passed": true,
+      "sibling_env_impact": "local_100pct_autonomous_remote_cleanly_unavailable"
+    }
+  }
+}

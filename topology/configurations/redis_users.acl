@@ -1,4 +1,4 @@
-user default off
+user default off ~* &* +@all
 user admin_ops on >topoadmin ~* &* +@all
 user local_svc on >topolocal ~infratwin.local ~infratwin.local:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del +keys
 user remote_svc on >toporemote ~infratwin.remote ~infratwin.remote:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del +keys

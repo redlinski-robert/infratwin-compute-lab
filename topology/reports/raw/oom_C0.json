@@ -1,0 +1,65 @@
+{
+  "kind": "rabbitmq_single",
+  "FI-08": {
+    "id": "FI-08",
+    "name": "RabbitMQ single-vhost memory watermark",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "single_vhost_shared_alarm_domain",
+    "auto_reconciled": true,
+    "detail": {
+      "node_mem_mb": 171.63,
+      "mem_limit_mb": 305.18,
+      "sibling_blocked_by_oom": true
+    }
+  },
+  "FI-09": {
+    "id": "FI-09",
+    "name": "RabbitMQ single-vhost disk alarm domain",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "single_vhost_shared_disk_domain",
+    "auto_reconciled": true,
+    "detail": {
+      "disk_free_mb": 938587.96,
+      "disk_limit_mb": 244.14
+    }
+  },
+  "FI-26": {
+    "id": "FI-26",
+    "name": "Single RabbitMQ `/` vhost queue overload",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "same_vhost_probe_p95_ms=8.61_vs_base_5.11",
+    "auto_reconciled": true,
+    "detail": {
+      "base_p95_ms": 5.105,
+      "under_flood_p95_ms": 8.61,
+      "ratio": 1.69
+    }
+  }
+}

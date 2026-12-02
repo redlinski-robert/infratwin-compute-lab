@@ -277,6 +277,7 @@ services:
 
   rabbitmq-central:
     image: rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
+    hostname: rabbitmq-central
     profiles: [broker-rabbitmq-central]
     networks: [topobench_net]
     environment:
@@ -296,6 +297,7 @@ services:
 
   rabbitmq-local-1:
     image: rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
+    hostname: rabbitmq-local-1
     profiles: [broker-rabbitmq-local-1]
     networks: [topobench_net]
     environment:
@@ -442,6 +444,7 @@ services:
       TOPO_DEVICE_ID: dev-01
       TOPO_QUEUES: interactive
       dramatiq_queue_prefetch: "${A1_INT_PREFETCH:-1}"
+      TOPO_REDIS_MAX_POLL_MS: "${A1_INT_MAX_POLL_MS:-0}"
     mem_limit: 128m
     cpus: 0.5
 
@@ -540,7 +543,8 @@ services:
       TOPO_EXEC_ROLE: central_remote
       TOPO_QUEUES: "${TOPO_REMOTE_INT_QUEUE:-remote.interactive}"
       TOPO_FRAMEWORK_LABEL: "${TOPO_REMOTE_FW_LABEL:-dramatiq-remote}"
-      dramatiq_queue_prefetch: "1"
+      dramatiq_queue_prefetch: "2"
+      TOPO_REDIS_MAX_POLL_MS: "25"
     mem_limit: 128m
     cpus: 0.5
 
@@ -666,7 +670,8 @@ services:
       TOPO_LOCAL_DB_PATH: /local1/local_runtime.sqlite
       TOPO_QUEUES: interactive
       TOPO_FRAMEWORK_LABEL: "${TOPO_LOCAL1_FW_LABEL:-dramatiq-local-redis}"
-      dramatiq_queue_prefetch: "1"
+      dramatiq_queue_prefetch: "2"
+      TOPO_REDIS_MAX_POLL_MS: "25"
     mem_limit: 128m
     cpus: 0.5
 
@@ -821,8 +826,8 @@ services:
     environment:
       <<: *common-env
       TOPO_NATS_URL: "${TOPO_NATS_URL:-nats://nats-accounts:4222}"
-      TOPO_NATS_USER: "${TOPO_NATS_REMOTE_USER:-remote_nats}"
-      TOPO_NATS_PASS: "${TOPO_NATS_REMOTE_PASS:-toponatsremote}"
+      TOPO_NATS_USER: "${TOPO_NATS_REMOTE_USER-remote_nats}"
+      TOPO_NATS_PASS: "${TOPO_NATS_REMOTE_PASS-toponatsremote}"
       TOPO_NATS_STREAM: "${TOPO_NATS_REMOTE_STREAM:-TOPO_REMOTE_JS}"
       TOPO_NATS_PREFIX: "${TOPO_NATS_REMOTE_PREFIX:-topo.remote}"
       TOPO_EXEC_TARGET: remote
@@ -836,8 +841,8 @@ services:
     environment:
       <<: *common-env
       TOPO_NATS_URL: "${TOPO_NATS_URL:-nats://nats-accounts:4222}"
-      TOPO_NATS_USER: "${TOPO_NATS_LOCAL_USER:-local_nats}"
-      TOPO_NATS_PASS: "${TOPO_NATS_LOCAL_PASS:-toponatslocal}"
+      TOPO_NATS_USER: "${TOPO_NATS_LOCAL_USER-local_nats}"
+      TOPO_NATS_PASS: "${TOPO_NATS_LOCAL_PASS-toponatslocal}"
       TOPO_NATS_STREAM: "${TOPO_NATS_LOCAL_STREAM:-TOPO_LOCAL_JS}"
       TOPO_NATS_PREFIX: "${TOPO_NATS_LOCAL_PREFIX:-topo.local}"
       TOPO_EXEC_TARGET: local

@@ -216,8 +216,40 @@ def test_routing_styles_and_public_doc_hygiene():
         resolve_topology_queue("arbitrary_eval_code")
 
     # Public documentation hygiene check (Section 26)
+    required_docs = {"PRE_REGISTERED_CRITERIA.md", "TOPOLOGY_BENCHMARK_REPORT.md", "ADR-COMPUTE-TOPOLOGY.md", "README.md"}
+    found_docs = {md.name for md in TOPO_DIR.glob("*.md")}
+    assert required_docs.issubset(found_docs), f"Missing required public docs: {required_docs - found_docs}"
     for md in TOPO_DIR.glob("*.md"):
         txt = md.read_text(encoding="utf-8")
         assert "INFRA-" not in txt, f"Internal Plane ID leaked in {md.name}"
-        for secret in ("toporedis", "topoadmin", "topoamqp", "toponats", "benchpass"):
-            assert secret not in txt, f"Test credential leaked in {md.name}"
+        for forbidden in (
+            "toporedis", "topoadmin", "topoamqp", "toponats", "benchpass",
+            "toponeo4j", "topolocal", "toporemote", "topotenanta", "topormq",
+            "C:\\Users\\", "c:\\Repos\\", "topo-bench-ephemeral-hmac-key",
+        ):
+            assert forbidden not in txt, f"Forbidden secret/private path {forbidden!r} leaked in {md.name}"
+    adr_txt = (TOPO_DIR / "ADR-COMPUTE-TOPOLOGY.md").read_text(encoding="utf-8")
+    assert "PROPOSED" in adr_txt, "ADR-COMPUTE-TOPOLOGY.md must remain PROPOSED until owner approval"
+
+
+def test_published_topology_artifacts_and_16_charts():
+    raw_dir = TOPO_DIR / "reports" / "raw"
+    csv_dir = TOPO_DIR / "reports" / "csv"
+    charts_dir = TOPO_DIR / "reports" / "charts"
+
+    consolidated_path = raw_dir / "consolidated_topology_analysis.json"
+    assert consolidated_path.exists(), "consolidated_topology_analysis.json missing"
+    data = json.loads(consolidated_path.read_text(encoding="utf-8"))
+    assert data["benchmark_id"] == "MSG-BENCH-02"
+    assert len(data["variant_records"]) == 9
+    assert len(data["decision_profiles"]) == 11
+    assert len(data["hypotheses_verdicts"]) == 15
+
+    for fname in ("level01_isolation_summary.csv", "topology_summary_matrix.csv", "decision_matrix_scores.csv"):
+        p = csv_dir / fname
+        assert p.exists() and p.stat().st_size > 200, f"CSV export missing/empty: {fname}"
+
+    charts = sorted(charts_dir.glob("*.png"))
+    assert len(charts) == 16, f"Expected 16 PNG charts, found {len(charts)}"
+    for c in charts:
+        assert c.stat().st_size > 10_000, f"Chart appears empty/corrupt: {c.name}"

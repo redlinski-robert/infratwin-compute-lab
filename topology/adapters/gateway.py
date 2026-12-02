@@ -44,6 +44,7 @@ from topology.contracts import (
     TopologyResourceLimits,
     compute_artifact_hash,
     resolve_topology_queue,
+    serialize_topo_envelope,
     verify_bearer_token,
 )
 from topology.store import DEFAULT_TOPO_PG_DSN, TopologyJobManager
@@ -316,6 +317,8 @@ def submit_job(body: SubmitJobBody, principal: AuthPrincipal = Depends(require_p
             idempotency_key=body.idempotency_key,
             job_id=body.job_id,
         )
+        # Validate thin-message serialization & size guard BEFORE DB/broker publish (SEC-20 -> 422)
+        serialize_topo_envelope(env)
     except (ValueError, ValidationJobError) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

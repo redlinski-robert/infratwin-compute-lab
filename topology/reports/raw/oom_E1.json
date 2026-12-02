@@ -1,0 +1,66 @@
+{
+  "kind": "mixed_redis_rmq",
+  "FI-08": {
+    "id": "FI-08",
+    "name": "E1 independent Local Redis vs Remote RabbitMQ memory domain",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "zero_impact_independent_brokers",
+    "auto_reconciled": true,
+    "detail": {
+      "remote_node_mem_mb": 179.43,
+      "remote_mem_limit_mb": 305.18,
+      "sibling_blocked_by_oom": false
+    }
+  },
+  "FI-09": {
+    "id": "FI-09",
+    "name": "E1 independent Local Redis AOF vs Remote RabbitMQ disk domain",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "independent_volumes_and_brokers",
+    "auto_reconciled": true,
+    "detail": {
+      "remote_disk_free_mb": 938587.69,
+      "remote_disk_limit_mb": 244.14,
+      "independent_volume": true
+    }
+  },
+  "FI-26": {
+    "id": "FI-26",
+    "name": "E1 Remote RabbitMQ /remote/org-a flood vs Local Redis probe",
+    "status": "PASSED",
+    "passed": true,
+    "detection_time_s": 0.0,
+    "recovery_time_s": 0.0,
+    "lost_jobs": 0,
+    "duplicate_executions": 0,
+    "duplicate_durable_effects": 0,
+    "inconsistent_states": 0,
+    "other_queues_impact": "none",
+    "other_users_impact": "none",
+    "sibling_env_impact": "local_redis_p95_ms=1.05_vs_base_0.42",
+    "auto_reconciled": true,
+    "detail": {
+      "base_p95_ms": 0.423,
+      "under_flood_p95_ms": 1.05,
+      "ratio": 2.48
+    }
+  }
+}

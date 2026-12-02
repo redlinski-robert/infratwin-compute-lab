@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import threading
 import time
 from abc import ABC, abstractmethod
 from typing import Any
@@ -123,7 +124,14 @@ class DramatiqRedisTopoAdapter(TopologyBrokerAdapter):
             if fail_after_db_before_publish:
                 return env.job_id
         raw = serialize_topo_envelope(env)
-        if not create_lease:
+        if create_lease:
+            # Gateway-mediated central broker queue (B1/B3): persist thin dispatch token on central Redis per-device queue
+            # so central broker health, memory policy (noeviction), and queue-count overhead genuinely apply!
+            dev_q_key = f"{self.namespace}:local.dev.{env.device_id}.{env.queue}"
+            self._redis.rpush(dev_q_key, env.job_id)
+            if self._redis.llen(dev_q_key) > 500:
+                self._redis.lpop(dev_q_key)
+        else:
             self._actor_for_queue(env.queue).send(raw)
         if self.jm is not None:
             self.jm.mark_outbox_published(env.job_id, framework=self.framework_label)
@@ -207,7 +215,13 @@ class DramatiqRabbitmqTopoAdapter(TopologyBrokerAdapter):
             if not created or fail_after_db_before_publish:
                 return env.job_id
         raw = serialize_topo_envelope(env)
-        if not create_lease:
+        if create_lease:
+            # Gateway-mediated central RabbitMQ queue check/publish so AMQP confirms & memory/disk alarms apply
+            self._actor_for_queue(f"lease.{env.queue}").send_with_options(
+                args=(env.job_id,),
+                broker_priority=min(10, max(0, env.priority)),
+            )
+        else:
             self._actor_for_queue(env.queue).send_with_options(
                 args=(raw,),
                 broker_priority=min(10, max(0, env.priority)),
@@ -261,6 +275,9 @@ class TaskiqNatsTopoAdapter(TopologyBrokerAdapter):
         self.subject_prefix = subject_prefix
         self.framework_label = f"taskiq-nats-{stream_name.lower()}"
         self._loop = asyncio.new_event_loop()
+        self._loop_thread = threading.Thread(target=self._loop.run_forever, daemon=True)
+        self._loop_thread.start()
+        self._init_lock = threading.Lock()
         self._brokers = {
             lane: build_topo_nats_broker(
                 nats_url=nats_url,
@@ -281,13 +298,28 @@ class TaskiqNatsTopoAdapter(TopologyBrokerAdapter):
             self._tasks[lane] = _stub
         self._started = False
 
+    def _submit(self, coro: Any, timeout: float = 20.0) -> Any:
+        fut = asyncio.run_coroutine_threadsafe(coro, self._loop)
+        return fut.result(timeout=timeout)
+
     def _ensure_started(self) -> None:
-        if not self._started:
+        if self._started:
+            return
+        with self._init_lock:
+            if self._started:
+                return
+
             async def _up() -> None:
                 for b in self._brokers.values():
-                    await b.startup()
+                    await b.client.connect(b.servers, **b.connection_kwargs)
+                    b.js = b.client.jetstream()
+                    if b.stream_config.name is None:
+                        b.stream_config.name = b.stream_name
+                    if not b.stream_config.subjects:
+                        b.stream_config.subjects = [b.subject]
+                    await b._add_or_reuse_stream()
 
-            self._loop.run_until_complete(_up())
+            self._submit(_up(), timeout=20.0)
             self._started = True
 
     def _lane_for_queue(self, qname: str) -> str:
@@ -318,7 +350,7 @@ class TaskiqNatsTopoAdapter(TopologyBrokerAdapter):
         raw = serialize_topo_envelope(env)
         if not create_lease:
             lane = self._lane_for_queue(env.queue)
-            self._loop.run_until_complete(self._tasks[lane].kiq(raw))
+            self._submit(self._tasks[lane].kiq(raw), timeout=20.0)
         if self.jm is not None:
             self.jm.mark_outbox_published(env.job_id, framework=self.framework_label)
         return env.job_id
@@ -326,20 +358,32 @@ class TaskiqNatsTopoAdapter(TopologyBrokerAdapter):
     def publish_raw(self, raw_payload: str, queue: str) -> None:
         self._ensure_started()
         lane = self._lane_for_queue(queue)
-        self._loop.run_until_complete(self._tasks[lane].kiq(raw_payload))
+        self._submit(self._tasks[lane].kiq(raw_payload), timeout=20.0)
 
     def close(self) -> None:
         if self._started:
             async def _down() -> None:
                 for b in self._brokers.values():
                     try:
-                        await b.shutdown()
+                        await b.client.drain()
                     except Exception:
-                        pass
+                        try:
+                            await b.client.close()
+                        except Exception:
+                            pass
+                await asyncio.sleep(0.05)
 
-            self._loop.run_until_complete(_down())
+            try:
+                self._submit(_down(), timeout=10.0)
+            except Exception:
+                pass
             self._started = False
-        self._loop.close()
+        try:
+            self._loop.call_soon_threadsafe(self._loop.stop)
+            self._loop_thread.join(timeout=2.0)
+            self._loop.close()
+        except Exception:
+            pass
 
 
 class LocalAutonomousAdapter(TopologyBrokerAdapter):

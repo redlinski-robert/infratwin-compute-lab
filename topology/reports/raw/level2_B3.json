@@ -1,0 +1,252 @@
+{
+  "variant": "B3",
+  "autonomous_local": false,
+  "remote_broker_type": "redis",
+  "local_broker_type": "central_gateway_lease",
+  "reps": 5,
+  "pg_before": {
+    "total_connections": 6,
+    "wal_lsn": "0/19952B8",
+    "wal_bytes": 26825400
+  },
+  "benchmarks": {
+    "local_remote_parity_oracles": {
+      "sync_batch_ms": 0.0,
+      "compute_parity": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "device_binding": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "artifact_integrity": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "no_unauthorized_fallback": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "state_machine": {
+        "passed": true,
+        "checks_passed": 48,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "idempotency": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "sync": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_failed": 0,
+        "note": "central_inline_sync"
+      }
+    },
+    "mixed_local_remote": {
+      "local_interactive_latency": {
+        "n": 30,
+        "p50_ms": 91.422,
+        "p95_ms": 330.207,
+        "p99_ms": 369.155,
+        "max_ms": 369.155,
+        "mean_ms": 123.829,
+        "stdev_ms": 85.477,
+        "iqr_ms": 74.845,
+        "cv_pct": 69.03,
+        "ci95_median": [
+          76.333,
+          104.722
+        ],
+        "ci95_p95": [
+          178.168,
+          369.155
+        ],
+        "outlier_count": 4,
+        "outlier_values": [
+          258.237,
+          290.205,
+          330.207,
+          369.155
+        ]
+      },
+      "remote_interactive_latency": {
+        "n": 30,
+        "p50_ms": 45.027,
+        "p95_ms": 63.355,
+        "p99_ms": 132.566,
+        "max_ms": 132.566,
+        "mean_ms": 48.242,
+        "stdev_ms": 17.633,
+        "iqr_ms": 3.235,
+        "cv_pct": 36.55,
+        "ci95_median": [
+          44.048,
+          46.355
+        ],
+        "ci95_p95": [
+          49.307,
+          132.566
+        ],
+        "outlier_count": 6,
+        "outlier_values": [
+          26.024,
+          26.174,
+          57.46,
+          63.347,
+          63.355,
+          132.566
+        ]
+      },
+      "throughput_jobs_per_s": {
+        "n": 5,
+        "p50_ms": 16.579,
+        "p95_ms": 20.809,
+        "p99_ms": 20.809,
+        "max_ms": 20.809,
+        "mean_ms": 17.353,
+        "stdev_ms": 2.137,
+        "iqr_ms": 1.698,
+        "cv_pct": 12.31,
+        "ci95_median": [
+          15.337,
+          20.809
+        ],
+        "ci95_p95": [
+          16.579,
+          20.809
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          20.809
+        ]
+      },
+      "sync_batch_latency": null
+    },
+    "b3_logical_db_control": {
+      "distinct_logical_keyspaces": true,
+      "cross_db_select_possible_with_same_auth": true,
+      "security_boundary_status": "NOT_A_SECURITY_BOUNDARY (Redis logical DBs share auth, CPU, RAM, AOF & failure domain)"
+    }
+  },
+  "pg_after": {
+    "total_connections": 16,
+    "wal_lsn": "0/1AFD900",
+    "wal_bytes": 28301568
+  },
+  "pg_wal_delta_bytes": 1476168,
+  "resources": {
+    "startup_s": 22.546,
+    "shutdown_s": 7.917,
+    "idle_stats": {
+      "local-agent-1": {
+        "ram_mib": 42.91,
+        "cpu_pct": 9.65
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 124.95,
+        "cpu_pct": 1.14
+      },
+      "worker-remote-io": {
+        "ram_mib": 70.18,
+        "cpu_pct": 1.88
+      },
+      "gateway": {
+        "ram_mib": 113.4,
+        "cpu_pct": 32.51
+      },
+      "worker-remote-int": {
+        "ram_mib": 69.28,
+        "cpu_pct": 13.08
+      },
+      "runner": {
+        "ram_mib": 0.48,
+        "cpu_pct": 0.0
+      },
+      "redis-acl": {
+        "ram_mib": 12.48,
+        "cpu_pct": 11.18
+      },
+      "net-proxy": {
+        "ram_mib": 42.47,
+        "cpu_pct": 27.59
+      },
+      "postgres": {
+        "ram_mib": 46.97,
+        "cpu_pct": 23.77
+      },
+      "redis-central": {
+        "ram_mib": 3.97,
+        "cpu_pct": 12.15
+      },
+      "synth-api": {
+        "ram_mib": 45.8,
+        "cpu_pct": 33.95
+      }
+    },
+    "peak_stats": {
+      "sample_count": 26,
+      "peak_ram_mib": {
+        "local-agent-1": 55.11,
+        "worker-remote-heavy": 153.2,
+        "worker-remote-io": 86.17,
+        "gateway": 128.2,
+        "worker-remote-int": 71.83,
+        "runner": 118.7,
+        "redis-acl": 12.48,
+        "net-proxy": 51.41,
+        "postgres": 125.8,
+        "redis-central": 9.54,
+        "synth-api": 53.3
+      },
+      "avg_cpu_pct": {
+        "local-agent-1": 7.95,
+        "worker-remote-heavy": 17.49,
+        "worker-remote-io": 3.53,
+        "gateway": 43.25,
+        "worker-remote-int": 13.34,
+        "runner": 20.38,
+        "redis-acl": 9.32,
+        "net-proxy": 23.23,
+        "postgres": 29.16,
+        "redis-central": 5.16,
+        "synth-api": 26.66
+      },
+      "peak_cpu_pct": {
+        "local-agent-1": 42.93,
+        "worker-remote-heavy": 89.62,
+        "worker-remote-io": 27.6,
+        "gateway": 101.51,
+        "worker-remote-int": 36.84,
+        "runner": 69.32,
+        "redis-acl": 17.93,
+        "net-proxy": 49.61,
+        "postgres": 107.31,
+        "redis-central": 15.58,
+        "synth-api": 47.32
+      }
+    },
+    "real_deployment_budget": {
+      "client_idle_ram_mib": 42.91,
+      "client_peak_ram_mib": 55.11,
+      "client_idle_cpu_pct": 9.65,
+      "central_idle_ram_mib": 172.85,
+      "central_peak_ram_mib": 266.48,
+      "remote_idle_ram_mib": 264.41,
+      "remote_peak_ram_mib": 311.2,
+      "remote_avg_cpu_pct": 34.36
+    }
+  }
+}

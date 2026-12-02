@@ -1,0 +1,11 @@
+config,routing_style,int_p50_ms,int_p95_ms,int_p99_ms,int_max_ms,sub_100ms_target,burst_1000_jps,worker_idle_ram_mib,startup_s
+A0_baseline,baseline,809.688,1589.993,1756.003,1756.003,False,101.57,121.0,12.021
+A0_maint_fixed,baseline,948.019,1679.285,1763.364,1763.364,False,,119.7,14.674
+A_split,a_split,687.7,1043.747,1160.015,1160.015,False,,187.69,10.823
+A1_p1,isolated,205.409,760.441,891.993,891.993,False,52.87,207.69,11.25
+A1_p2,isolated,255.161,579.588,672.436,672.436,False,,209.75,10.753
+A1_p4,isolated,164.023,599.878,687.945,687.945,False,,206.9,13.476
+A1_p8,isolated,62.65,263.91,271.676,271.676,False,,207.71,14.974
+A1_4pool_maint,isolated,66.399,250.383,285.712,285.712,False,,277.06,15.157
+A1_heavy2p,isolated,192.547,592.154,712.062,712.062,False,,257.93,14.062
+A1_tuned_poll25,isolated,23.236,46.847,110.432,110.432,True,78.43,210.08,14.69

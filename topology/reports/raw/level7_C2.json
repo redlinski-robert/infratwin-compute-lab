@@ -1,0 +1,218 @@
+{
+  "variant": "C2_finalist",
+  "autonomous_local": true,
+  "remote_broker_type": "rabbitmq",
+  "local_broker_type": "rabbitmq",
+  "reps": 7,
+  "pg_before": {
+    "total_connections": 6,
+    "wal_lsn": "0/19C9D48",
+    "wal_bytes": 27041096
+  },
+  "benchmarks": {
+    "local_remote_parity_oracles": {
+      "sync_batch_ms": 258.31,
+      "compute_parity": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "device_binding": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "artifact_integrity": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "no_unauthorized_fallback": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "state_machine": {
+        "passed": true,
+        "checks_passed": 44,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "idempotency": {
+        "passed": true,
+        "checks_passed": 12,
+        "checks_failed": 0,
+        "failures": []
+      },
+      "sync": {
+        "passed": true,
+        "checks_passed": 18,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "mixed_local_remote": {
+      "local_interactive_latency": {
+        "n": 42,
+        "p50_ms": 62.897,
+        "p95_ms": 116.571,
+        "p99_ms": 193.974,
+        "max_ms": 193.974,
+        "mean_ms": 76.238,
+        "stdev_ms": 27.854,
+        "iqr_ms": 30.526,
+        "cv_pct": 36.54,
+        "ci95_median": [
+          60.27,
+          80.774
+        ],
+        "ci95_p95": [
+          104.588,
+          193.974
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          193.974
+        ]
+      },
+      "remote_interactive_latency": {
+        "n": 42,
+        "p50_ms": 56.345,
+        "p95_ms": 94.038,
+        "p99_ms": 122.733,
+        "max_ms": 122.733,
+        "mean_ms": 58.901,
+        "stdev_ms": 20.674,
+        "iqr_ms": 32.052,
+        "cv_pct": 35.1,
+        "ci95_median": [
+          44.524,
+          68.511
+        ],
+        "ci95_p95": [
+          75.645,
+          122.733
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          122.733
+        ]
+      },
+      "throughput_jobs_per_s": {
+        "n": 7,
+        "p50_ms": 13.217,
+        "p95_ms": 19.859,
+        "p99_ms": 19.859,
+        "max_ms": 19.859,
+        "mean_ms": 14.416,
+        "stdev_ms": 2.902,
+        "iqr_ms": 2.593,
+        "cv_pct": 20.13,
+        "ci95_median": [
+          12.134,
+          16.2
+        ],
+        "ci95_p95": [
+          15.177,
+          19.859
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          19.859
+        ]
+      },
+      "sync_batch_latency": {
+        "n": 7,
+        "p50_ms": 0.878,
+        "p95_ms": 147.332,
+        "p99_ms": 147.332,
+        "max_ms": 147.332,
+        "mean_ms": 21.781,
+        "stdev_ms": 55.363,
+        "iqr_ms": 0.114,
+        "cv_pct": 254.18,
+        "ci95_median": [
+          0.776,
+          1.171
+        ],
+        "ci95_p95": [
+          0.899,
+          147.332
+        ],
+        "outlier_count": 2,
+        "outlier_values": [
+          1.171,
+          147.332
+        ]
+      }
+    }
+  },
+  "pg_after": {
+    "total_connections": 17,
+    "wal_lsn": "0/1BB5138",
+    "wal_bytes": 29053240
+  },
+  "pg_wal_delta_bytes": 2012144,
+  "resources": {
+    "startup_s": 75.46,
+    "shutdown_s": 6.675,
+    "idle_stats": {
+      "worker-remote-int": {
+        "ram_mib": 76.69,
+        "cpu_pct": 0.26
+      },
+      "worker-local1-int": {
+        "ram_mib": 68.95,
+        "cpu_pct": 0.11
+      },
+      "worker-remote-heavy": {
+        "ram_mib": 114.5,
+        "cpu_pct": 0.2
+      },
+      "local1-sync": {
+        "ram_mib": 41.56,
+        "cpu_pct": 1.11
+      },
+      "gateway": {
+        "ram_mib": 117.75,
+        "cpu_pct": 35.3
+      },
+      "worker-local1-heavy": {
+        "ram_mib": 77.99,
+        "cpu_pct": 0.23
+      },
+      "worker-remote-io": {
+        "ram_mib": 70.61,
+        "cpu_pct": 0.27
+      },
+      "runner": {
+        "ram_mib": 0.83,
+        "cpu_pct": 0.0
+      },
+      "rabbitmq-local-1": {
+        "ram_mib": 172.45,
+        "cpu_pct": 60.25
+      },
+      "postgres": {
+        "ram_mib": 44.56,
+        "cpu_pct": 6.74
+      },
+      "rabbitmq-central": {
+        "ram_mib": 188.4,
+        "cpu_pct": 53.68
+      },
+      "synth-api": {
+        "ram_mib": 37.38,
+        "cpu_pct": 16.87
+      },
+      "net-proxy": {
+        "ram_mib": 49.9,
+        "cpu_pct": 32.47
+      }
+    }
+  }
+}

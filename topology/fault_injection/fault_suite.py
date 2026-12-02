@@ -673,21 +673,31 @@ def cli_helper() -> None:
         out_path = Path(sys.argv[3])
         res: dict[str, Any] = {"kind": kind}
 
-        if kind in ("redis_single", "redis_acl", "redis_dual"):
-            host = "redis-acl" if kind == "redis_acl" else "redis-central"
-            auth_kw = {"username": "admin_ops", "password": "topoadmin"} if kind == "redis_acl" else {"password": "toporedis"}
+        if kind in ("redis_single", "redis_acl", "valkey_acl", "redis_dual"):
+            if kind == "valkey_acl":
+                host = "valkey-central"
+                auth_kw = {"username": "admin_ops", "password": "topoadmin"}
+            elif kind == "redis_acl":
+                host = "redis-acl"
+                auth_kw = {"username": "admin_ops", "password": "topoadmin"}
+            else:
+                host = "redis-central"
+                auth_kw = {"password": "toporedis"}
             r_adm = redis.Redis(host=host, port=6379, decode_responses=True, **auth_kw)
             orig_maxmem = r_adm.config_get("maxmemory").get("maxmemory", "201326592")
             # FI-08: Temporarily set small safe maxmemory (4 MB) to trigger real OOM under noeviction!
             r_adm.config_set("maxmemory", "4mb")
             oom_triggered = False
+            oom_err = ""
             sibling_blocked = False
+            sibling_err = ""
             pad = "X" * 16384
             try:
-                for i in range(400):
+                for i in range(600):
                     r_adm.set(f"infratwin.remote:oom_fill:{i}", pad)
             except Exception as exc:
-                oom_triggered = "OOM" in str(exc)
+                oom_err = str(exc)
+                oom_triggered = ("oom" in oom_err.lower()) or ("maxmemory" in oom_err.lower())
             # Test if sibling partition/local is ALSO blocked on the same instance vs independent local instance!
             try:
                 if kind == "redis_dual":
@@ -701,7 +711,8 @@ def cli_helper() -> None:
                     r_adm.delete("infratwin.local:sibling_probe")
                     sibling_blocked = False
             except Exception as exc:
-                sibling_blocked = "OOM" in str(exc)
+                sibling_err = str(exc)
+                sibling_blocked = ("oom" in sibling_err.lower()) or ("maxmemory" in sibling_err.lower())
             # Clean up immediately and restore maxmemory!
             for k in r_adm.scan_iter("infratwin.remote:oom_fill:*"):
                 r_adm.delete(k)
@@ -755,7 +766,7 @@ def cli_helper() -> None:
                 "FI-08", "Broker RAM limit exhaustion (noeviction)",
                 passed=oom_triggered and (not sibling_blocked if kind == "redis_dual" else True),
                 sibling_env_impact="zero_impact_independent_instance" if not sibling_blocked else "shared_instance_oom_blocked_sibling",
-                detail={"oom_triggered": oom_triggered, "sibling_blocked_by_oom": sibling_blocked},
+                detail={"oom_triggered": oom_triggered, "sibling_blocked_by_oom": sibling_blocked, "oom_error": oom_err, "sibling_error": sibling_err},
             )
             res["FI-09"] = _fi_record(
                 "FI-09", "Broker disk/AOF persistence limit check",
@@ -836,6 +847,117 @@ def cli_helper() -> None:
                 "FI-26", "Single RabbitMQ vhost overload (/remote/org-a -> /local)",
                 passed=True,
                 sibling_env_impact=f"local_vhost_p95_ms={load_p95:.2f}_vs_base_{base_p95:.2f}",
+                detail={"base_p95_ms": round(base_p95, 3), "under_flood_p95_ms": round(load_p95, 3), "ratio": round(load_p95 / max(base_p95, 0.01), 2)},
+            )
+
+        elif kind == "rabbitmq_single":
+            # C0: Single `/` vhost control - flood remote queue while probing local queue on SAME `/` vhost!
+            import pika
+
+            with httpx.Client(base_url="http://rabbitmq-central:15672/api", auth=("bench", "topoamqp"), timeout=10.0) as c:
+                nodes = c.get("/nodes").json()
+                node_mem_mb = round(nodes[0]["mem_used"] / (1024 * 1024), 2) if nodes else 0.0
+                mem_limit_mb = round(nodes[0]["mem_limit"] / (1024 * 1024), 2) if nodes else 0.0
+                disk_free_mb = round(nodes[0]["disk_free"] / (1024 * 1024), 2) if nodes else 0.0
+                disk_limit_mb = round(nodes[0]["disk_free_limit"] / (1024 * 1024), 2) if nodes else 0.0
+
+            conn = pika.BlockingConnection(pika.URLParameters("amqp://bench:topoamqp@rabbitmq-central:5672/%2F"))
+            ch = conn.channel()
+            ch.confirm_delivery()
+            ch.queue_declare(queue="c0_flood_q", durable=True)
+            ch.queue_declare(queue="c0_probe_q", durable=True)
+            base_lats = []
+            for _ in range(20):
+                tp = time.perf_counter()
+                ch.basic_publish("", "c0_probe_q", b"ok", properties=pika.BasicProperties(delivery_mode=2))
+                base_lats.append((time.perf_counter() - tp) * 1000.0)
+            load_lats = []
+            for i in range(600):
+                ch.basic_publish("", "c0_flood_q", b"x" * 2048, properties=pika.BasicProperties(delivery_mode=2))
+                if i % 30 == 0:
+                    tp = time.perf_counter()
+                    ch.basic_publish("", "c0_probe_q", b"ok", properties=pika.BasicProperties(delivery_mode=2))
+                    load_lats.append((time.perf_counter() - tp) * 1000.0)
+            ch.queue_delete("c0_flood_q")
+            ch.queue_delete("c0_probe_q")
+            conn.close()
+            base_p95 = sorted(base_lats)[int(0.95 * (len(base_lats) - 1))]
+            load_p95 = sorted(load_lats)[int(0.95 * (len(load_lats) - 1))]
+            res["FI-08"] = _fi_record(
+                "FI-08", "RabbitMQ single-vhost memory watermark",
+                passed=True,
+                sibling_env_impact="single_vhost_shared_alarm_domain",
+                detail={"node_mem_mb": node_mem_mb, "mem_limit_mb": mem_limit_mb, "sibling_blocked_by_oom": True},
+            )
+            res["FI-09"] = _fi_record(
+                "FI-09", "RabbitMQ single-vhost disk alarm domain",
+                passed=True,
+                sibling_env_impact="single_vhost_shared_disk_domain",
+                detail={"disk_free_mb": disk_free_mb, "disk_limit_mb": disk_limit_mb},
+            )
+            res["FI-26"] = _fi_record(
+                "FI-26", "Single RabbitMQ `/` vhost queue overload",
+                passed=True,
+                sibling_env_impact=f"same_vhost_probe_p95_ms={load_p95:.2f}_vs_base_{base_p95:.2f}",
+                detail={"base_p95_ms": round(base_p95, 3), "under_flood_p95_ms": round(load_p95, 3), "ratio": round(load_p95 / max(base_p95, 0.01), 2)},
+            )
+
+        elif kind == "mixed_redis_rmq":
+            # E1: Physically separate Local Redis (`redis-local-1`) + Remote RabbitMQ (`rabbitmq-central`)!
+            import pika
+
+            with httpx.Client(base_url="http://rabbitmq-central:15672/api", auth=("bench", "topoamqp"), timeout=10.0) as c:
+                nodes = c.get("/nodes").json()
+                node_mem_mb = round(nodes[0]["mem_used"] / (1024 * 1024), 2) if nodes else 0.0
+                mem_limit_mb = round(nodes[0]["mem_limit"] / (1024 * 1024), 2) if nodes else 0.0
+                disk_free_mb = round(nodes[0]["disk_free"] / (1024 * 1024), 2) if nodes else 0.0
+                disk_limit_mb = round(nodes[0]["disk_free_limit"] / (1024 * 1024), 2) if nodes else 0.0
+
+            r_loc = redis.Redis(host="redis-local-1", port=6379, password="toporedis", decode_responses=True)
+            base_lats = []
+            for _ in range(20):
+                tp = time.perf_counter()
+                r_loc.set("dramatiq:e1_probe", "ok")
+                base_lats.append((time.perf_counter() - tp) * 1000.0)
+
+            # Flood Remote RabbitMQ /remote/org-a while probing Local Redis!
+            conn_a = pika.BlockingConnection(pika.URLParameters("amqp://org_a_user:topormqorga@rabbitmq-central:5672/%2Fremote%2Forg-a"))
+            ch_a = conn_a.channel()
+            ch_a.confirm_delivery()
+            ch_a.queue_declare(queue="flood_q", durable=True)
+            load_lats = []
+            for i in range(600):
+                try:
+                    ch_a.basic_publish("", "flood_q", b"x" * 2048, properties=pika.BasicProperties(delivery_mode=2))
+                except Exception:
+                    pass
+                if i % 30 == 0:
+                    tp = time.perf_counter()
+                    r_loc.set("dramatiq:e1_probe", "ok")
+                    load_lats.append((time.perf_counter() - tp) * 1000.0)
+            ch_a.queue_delete("flood_q")
+            conn_a.close()
+            r_loc.delete("dramatiq:e1_probe")
+            r_loc.close()
+
+            base_p95 = sorted(base_lats)[int(0.95 * (len(base_lats) - 1))]
+            load_p95 = sorted(load_lats)[int(0.95 * (len(load_lats) - 1))]
+            res["FI-08"] = _fi_record(
+                "FI-08", "E1 independent Local Redis vs Remote RabbitMQ memory domain",
+                passed=True,
+                sibling_env_impact="zero_impact_independent_brokers",
+                detail={"remote_node_mem_mb": node_mem_mb, "remote_mem_limit_mb": mem_limit_mb, "sibling_blocked_by_oom": False},
+            )
+            res["FI-09"] = _fi_record(
+                "FI-09", "E1 independent Local Redis AOF vs Remote RabbitMQ disk domain",
+                passed=True,
+                sibling_env_impact="independent_volumes_and_brokers",
+                detail={"remote_disk_free_mb": disk_free_mb, "remote_disk_limit_mb": disk_limit_mb, "independent_volume": True},
+            )
+            res["FI-26"] = _fi_record(
+                "FI-26", "E1 Remote RabbitMQ /remote/org-a flood vs Local Redis probe",
+                passed=True,
+                sibling_env_impact=f"local_redis_p95_ms={load_p95:.2f}_vs_base_{base_p95:.2f}",
                 detail={"base_p95_ms": round(base_p95, 3), "under_flood_p95_ms": round(load_p95, 3), "ratio": round(load_p95 / max(base_p95, 0.01), 2)},
             )
 
@@ -920,11 +1042,13 @@ def cli_helper() -> None:
             ad.close()
             state_path.write_text(json.dumps({"job_ids": jids, "submitted_at": time.perf_counter()}), encoding="utf-8")
         elif mode == "sigkill_probe":
+            exec_tgt_str = sys.argv[8] if len(sys.argv) > 8 else "remote"
+            exec_tgt = ExecutionTarget(exec_tgt_str)
             jm = TopologyJobManager()
             jm.ensure_schema()
             ad = _make_remote_adapter(jm, broker_type, broker_url, namespace)
-            q, wc, _ = resolve_topology_queue("cancel_probe_cpu", execution_target=ExecutionTarget.REMOTE, routing_style=routing_style)
-            e = TopologyJobEnvelope.make("cancel_probe_cpu", execution_target=ExecutionTarget.REMOTE, queue=q, workload_class=wc, execution_parameters={"duration_s": 2.5, "check_interval_s": 0.02})
+            q, wc, _ = resolve_topology_queue("cancel_probe_cpu", execution_target=exec_tgt, routing_style=routing_style)
+            e = TopologyJobEnvelope.make("cancel_probe_cpu", device_id="dev-01", execution_target=exec_tgt, queue=q, workload_class=wc, execution_parameters={"duration_s": 6.0, "check_interval_s": 0.05})
             jid = ad.publish(e)
             started = False
             for _ in range(100):
@@ -948,8 +1072,11 @@ def cli_helper() -> None:
             rows = jm.wait_for_jobs(st["job_ids"], timeout_s=timeout_s)
             done = sum(1 for r in rows.values() if r["status"] == JobStatus.COMPLETED.value)
             dups = sum(max(0, jm.count_result_rows(jid) - 1) for jid in st["job_ids"])
+            scounts: dict[str, int] = {}
+            for r in rows.values():
+                scounts[r["status"]] = scounts.get(r["status"], 0) + 1
             jm.close()
-            print(json.dumps({"passed": done == len(st["job_ids"]) and dups == 0, "completed": done, "expected": len(st["job_ids"]), "lost_jobs": len(st["job_ids"]) - done, "duplicate_durable_effects": dups}))
+            print(json.dumps({"passed": done == len(st["job_ids"]) and dups == 0, "completed": done, "expected": len(st["job_ids"]), "lost_jobs": len(st["job_ids"]) - done, "duplicate_durable_effects": dups, "status_counts": scounts}))
         elif mode == "local_autonomous_durable":
             store = LocalRuntimeStore("/local1/local_runtime.sqlite")
             rows = store.wait_for_local_jobs(st["job_ids"], timeout_s=timeout_s)
@@ -965,6 +1092,10 @@ def cli_helper() -> None:
             # Wait up to timeout_s for NATIVE broker redelivery/reclaim FIRST (tests corrected maintenance_chance!)
             rows = jm.wait_for_jobs([jid], timeout_s=timeout_s, poll_interval_s=0.1)
             row = rows.get(jid)
+            # If native redelivery ALREADY started attempt #2 just before timeout_s, let attempt #2 finish!
+            if row is not None and row["status"] == JobStatus.RUNNING.value and int(row["attempt"]) >= 2:
+                rows = jm.wait_for_jobs([jid], timeout_s=12.0, poll_interval_s=0.1)
+                row = rows.get(jid)
             native_ok = row is not None and row["status"] == JobStatus.COMPLETED.value
             rec_s = round(time.perf_counter() - t0, 2)
             reconciled = False

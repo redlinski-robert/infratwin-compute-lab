@@ -1,0 +1,420 @@
+{
+  "variant": "B3",
+  "in_network_scenarios": {
+    "FI-03": {
+      "id": "FI-03",
+      "name": "Client-server disconnect (Offline)",
+      "status": "FAILED",
+      "passed": false,
+      "detection_time_s": 0.008,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_unavailable_offline_architectural_limitation",
+      "auto_reconciled": false,
+      "detail": {
+        "offline_local_enqueue_blocked": true,
+        "classification": "ONLINE_ONLY_LIMITATION"
+      }
+    },
+    "FI-04": {
+      "id": "FI-04",
+      "name": "Client reconnect recovery",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.263,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-05": {
+      "id": "FI-05",
+      "name": "Remote Workers overload",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_interactive_p95_ms=96.85",
+      "auto_reconciled": true,
+      "detail": {
+        "local_interactive_p95_ms": 96.85,
+        "remote_heavy_jobs": 6
+      }
+    },
+    "FI-06": {
+      "id": "FI-06",
+      "name": "Local Workers overload",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "remote_interactive_p95_ms=28.83",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_interactive_p95_ms": 28.83
+      }
+    },
+    "FI-07": {
+      "id": "FI-07",
+      "name": "Remote queue full / backpressure",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "protected_by_429_admission_control",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "http_statuses": [
+          202,
+          202,
+          429,
+          429,
+          429
+        ]
+      }
+    },
+    "FI-13": {
+      "id": "FI-13",
+      "name": "Revocation of Remote Computing privilege",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "local_unaffected_remote_blocked_403",
+      "auto_reconciled": true,
+      "detail": {
+        "remote_status": 403,
+        "local_status": 202
+      }
+    },
+    "FI-14": {
+      "id": "FI-14",
+      "name": "Duplicate message delivery",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 1,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "delivery_count": 2,
+        "result_rows": 1
+      }
+    },
+    "FI-15": {
+      "id": "FI-15",
+      "name": "Lost sync acknowledgment (re-sync idempotency)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "result_rows": 1
+      }
+    },
+    "FI-18": {
+      "id": "FI-18",
+      "name": "Noisy neighbor single user saturation",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "interactive_max_ms=69.61",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "normal_user_interactive_ms": [
+          69.61,
+          53.4,
+          28.74
+        ]
+      }
+    },
+    "FI-19": {
+      "id": "FI-19",
+      "name": "Failure during status write",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.5,
+      "lost_jobs": 0,
+      "duplicate_executions": 1,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-20": {
+      "id": "FI-20",
+      "name": "Crash between DB write and broker publish (outbox)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.05,
+      "recovery_time_s": 0.048,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-21": {
+      "id": "FI-21",
+      "name": "Crash after result write before broker ACK",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 3.762,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-22": {
+      "id": "FI-22",
+      "name": "Failure during retry backoff",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 4.695,
+      "lost_jobs": 0,
+      "duplicate_executions": 2,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-24": {
+      "id": "FI-24",
+      "name": "Partial artifact sync failure & recovery",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {}
+    },
+    "FI-25": {
+      "id": "FI-25",
+      "name": "Simultaneous reconnect storm (10 agents x 3 jobs)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.58,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "none",
+      "auto_reconciled": true,
+      "detail": {
+        "agents_succeeded": 10,
+        "p50_ms": 543.33,
+        "p95_ms": 576.49
+      }
+    }
+  },
+  "state_machine_oracle": {
+    "passed": true,
+    "checks_passed": 298,
+    "checks_failed": 0,
+    "failures": []
+  },
+  "oom_and_partition": {
+    "kind": "redis_acl",
+    "FI-08": {
+      "id": "FI-08",
+      "name": "Broker RAM limit exhaustion (noeviction)",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "shared_instance_oom_blocked_sibling",
+      "auto_reconciled": true,
+      "detail": {
+        "oom_triggered": true,
+        "sibling_blocked_by_oom": true,
+        "oom_error": "command not allowed when used memory > 'maxmemory'.",
+        "sibling_error": "command not allowed when used memory > 'maxmemory'."
+      }
+    },
+    "FI-09": {
+      "id": "FI-09",
+      "name": "Broker disk/AOF persistence limit check",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "shared_aof_disk_domain",
+      "auto_reconciled": true,
+      "detail": {
+        "mode": "safe_bounded_aof_verification",
+        "independent_volume": false
+      }
+    },
+    "FI-26": {
+      "id": "FI-26",
+      "name": "Single namespace/partition overload",
+      "status": "PASSED",
+      "passed": true,
+      "detection_time_s": 0.0,
+      "recovery_time_s": 0.0,
+      "lost_jobs": 0,
+      "duplicate_executions": 0,
+      "duplicate_durable_effects": 0,
+      "inconsistent_states": 0,
+      "other_queues_impact": "none",
+      "other_users_impact": "none",
+      "sibling_env_impact": "sibling_p95_ms=0.93_vs_base_0.35",
+      "auto_reconciled": true,
+      "detail": {
+        "base_p95_ms": 0.347,
+        "under_flood_p95_ms": 0.925,
+        "ratio": 2.67
+      }
+    }
+  },
+  "container_faults": {
+    "FI-02": {
+      "passed": true,
+      "completed": 15,
+      "expected": 15,
+      "lost_jobs": 0,
+      "duplicate_durable_effects": 0,
+      "status_counts": {
+        "Completed": 15
+      },
+      "recovery_time_s": 2.66,
+      "sibling_env_impact": "local_blocked_shared_broker"
+    },
+    "FI-01": {
+      "passed": true,
+      "recovery_time_s": 2.66,
+      "lost_jobs": 0,
+      "sibling_env_impact": "shared_central_broker_both_envs_affected",
+      "note": "No separate local broker; FI-01 shares failure domain with FI-02"
+    },
+    "FI-10": {
+      "passed": true,
+      "recovered_natively": true,
+      "recovered_via_reconciler": false,
+      "recovery_time_s": 14.22,
+      "duplicate_durable_effects": 0,
+      "attempts": 2
+    },
+    "FI-11": {
+      "passed": true,
+      "recovery_time_s": 1.07,
+      "sibling_env_impact": "zero_remote_impact"
+    },
+    "FI-23": {
+      "passed": true,
+      "recovery_time_s": 9.86,
+      "sibling_env_impact": "local_lease_paused_until_gateway_up"
+    },
+    "FI-16": {
+      "passed": false,
+      "classification": "ONLINE_ONLY_LIMITATION",
+      "sibling_env_impact": "local_and_remote_unavailable_when_gateway_down"
+    },
+    "FI-12": {
+      "passed": false,
+      "classification": "ONLINE_ONLY_LIMITATION",
+      "sibling_env_impact": "local_and_remote_unavailable_when_central_pg_down"
+    },
+    "FI-17": {
+      "passed": false,
+      "classification": "ONLINE_ONLY_LIMITATION",
+      "sibling_env_impact": "single_shared_central_host_total_outage"
+    }
+  }
+}

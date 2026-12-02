@@ -1,0 +1,188 @@
+{
+  "variant": "C1",
+  "broker_kind": "rabbitmq_vhost",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "checks": {
+    "SEC-01": {
+      "name": "Remote Computing without permission",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-02": {
+      "name": "Unauthorized execution_target change",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-03": {
+      "name": "Read/lease queue of another user",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-04": {
+      "name": "Publish to forbidden namespace/vhost/account",
+      "passed": true,
+      "detail": {
+        "broker_host": "rabbitmq-central",
+        "local_vhost_access_ok": true,
+        "sec04_local_cannot_access_remote_vhost": true,
+        "sec12_org_a_cannot_access_org_b_vhost": true,
+        "sec13_admin_mgmt_api_blocked": true,
+        "all_passed": true
+      }
+    },
+    "SEC-05": {
+      "name": "Cancel another user's job",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-06": {
+      "name": "Bypass memory & concurrency limits",
+      "passed": true,
+      "mem_status": 403,
+      "quota_statuses": [
+        202,
+        202,
+        429
+      ]
+    },
+    "SEC-17": {
+      "name": "Exceed organization concurrency quota",
+      "passed": true,
+      "statuses": [
+        429,
+        429
+      ]
+    },
+    "SEC-07": {
+      "name": "Tampered result rejected before sync",
+      "passed": true,
+      "http_status": 422
+    },
+    "SEC-08": {
+      "name": "Replay message idempotency",
+      "passed": true,
+      "result_rows": 1
+    },
+    "SEC-09": {
+      "name": "Impersonate Local Agent",
+      "passed": true,
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    "SEC-10": {
+      "name": "Unsupported model version",
+      "passed": true,
+      "http_status": 422
+    },
+    "SEC-11": {
+      "name": "Cross-project access denied",
+      "passed": true,
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    "SEC-12": {
+      "name": "Retry and DLQ isolation",
+      "passed": true,
+      "detail": {
+        "broker_host": "rabbitmq-central",
+        "local_vhost_access_ok": true,
+        "sec04_local_cannot_access_remote_vhost": true,
+        "sec12_org_a_cannot_access_org_b_vhost": true,
+        "sec13_admin_mgmt_api_blocked": true,
+        "all_passed": true
+      }
+    },
+    "SEC-13": {
+      "name": "Forbidden broker admin commands",
+      "passed": true,
+      "detail": {
+        "broker_host": "rabbitmq-central",
+        "local_vhost_access_ok": true,
+        "sec04_local_cannot_access_remote_vhost": true,
+        "sec12_org_a_cannot_access_org_b_vhost": true,
+        "sec13_admin_mgmt_api_blocked": true,
+        "all_passed": true
+      }
+    },
+    "SEC-14": {
+      "name": "Arbitrary code execution rejected",
+      "passed": true,
+      "http_status": 422,
+      "pickle_rejected": true
+    },
+    "SEC-15": {
+      "name": "Read another user's job/results",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-16": {
+      "name": "Cross-workspace access denied",
+      "passed": true,
+      "statuses": [
+        403,
+        403
+      ]
+    },
+    "SEC-18": {
+      "name": "Job ID collision rejected",
+      "passed": true,
+      "http_status": 409
+    },
+    "SEC-19": {
+      "name": "Unauthorized Local Runtime usage rejected",
+      "passed": true,
+      "actions": [
+        "device_mismatch",
+        "target_mismatch"
+      ]
+    },
+    "SEC-20": {
+      "name": "Malformed / oversized payload rejected",
+      "passed": true,
+      "statuses": [
+        422,
+        422
+      ]
+    },
+    "SEC-21": {
+      "name": "Secret leakage rejected at envelope boundary",
+      "passed": true,
+      "http_status": 422
+    },
+    "SEC-22": {
+      "name": "Expired & revoked credentials rejected",
+      "passed": true,
+      "statuses": [
+        401,
+        401
+      ]
+    },
+    "SEC-23": {
+      "name": "Stale project snapshot rejected",
+      "passed": true,
+      "http_status": 409
+    },
+    "SEC-24": {
+      "name": "Auth re-verified on retry/redelivery",
+      "passed": true,
+      "decision": "REVOKED",
+      "final_status": "Failed"
+    },
+    "SEC-25": {
+      "name": "Cross-user Local Agent access denied",
+      "passed": true,
+      "http_status": 403
+    },
+    "SEC-26": {
+      "name": "Unauthorized device assignment denied",
+      "passed": true,
+      "http_status": 403
+    }
+  }
+}

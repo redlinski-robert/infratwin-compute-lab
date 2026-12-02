@@ -1,0 +1,336 @@
+{
+  "label": "A0_baseline",
+  "routing_style": "baseline",
+  "reps": 5,
+  "pg_before": {
+    "total_connections": 3,
+    "wal_lsn": "0/19951E0",
+    "wal_bytes": 26825184
+  },
+  "benchmarks": {
+    "smoke_14_workloads": {
+      "total_s": 1.278,
+      "completed": 14,
+      "oracles": {
+        "compute_parity": {
+          "passed": true,
+          "checks_passed": 10,
+          "checks_failed": 0,
+          "failures": []
+        },
+        "routing": {
+          "passed": true,
+          "checks_passed": 28,
+          "checks_failed": 0,
+          "failures": []
+        },
+        "artifact_integrity": {
+          "passed": true,
+          "checks_passed": 14,
+          "checks_failed": 0,
+          "failures": []
+        },
+        "state_machine": {
+          "passed": true,
+          "checks_passed": 56,
+          "checks_failed": 0,
+          "failures": []
+        },
+        "idempotency": {
+          "passed": true,
+          "checks_passed": 14,
+          "checks_failed": 0,
+          "failures": []
+        }
+      }
+    },
+    "burst_1000": {
+      "completed": 1000,
+      "expected": 1000,
+      "publish_s": 9.7122,
+      "total_s": 9.8455,
+      "throughput_jobs_per_s": 101.57,
+      "queue_delay": {
+        "n": 1000,
+        "p50_ms": 5133.414,
+        "p95_ms": 9257.715,
+        "p99_ms": 9616.918,
+        "max_ms": 9723.481,
+        "mean_ms": 5029.442,
+        "stdev_ms": 2827.448,
+        "iqr_ms": 5034.741,
+        "cv_pct": 56.22,
+        "ci95_median": [
+          4801.739,
+          5405.323
+        ],
+        "ci95_p95": [
+          9132.587,
+          9368.711
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "e2e_latency": {
+        "n": 1000,
+        "p50_ms": 5139.322,
+        "p95_ms": 9263.691,
+        "p99_ms": 9621.465,
+        "max_ms": 9728.611,
+        "mean_ms": 5035.813,
+        "stdev_ms": 2827.255,
+        "iqr_ms": 5032.236,
+        "cv_pct": 56.14,
+        "ci95_median": [
+          4807.46,
+          5412.58
+        ],
+        "ci95_p95": [
+          9138.329,
+          9374.357
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      }
+    },
+    "interactive_under_heavy_load": {
+      "repetitions": [
+        {
+          "rep": 1,
+          "interactive_completed": 10,
+          "interactive_p50_ms": 909.337,
+          "interactive_p95_ms": 1117.541,
+          "interactive_p99_ms": 1117.541,
+          "interactive_max_ms": 1117.541,
+          "bg_completed": 26,
+          "bg_total": 26,
+          "maintenance_starvation_free": true
+        },
+        {
+          "rep": 2,
+          "interactive_completed": 10,
+          "interactive_p50_ms": 694.573,
+          "interactive_p95_ms": 1408.086,
+          "interactive_p99_ms": 1408.086,
+          "interactive_max_ms": 1408.086,
+          "bg_completed": 26,
+          "bg_total": 26,
+          "maintenance_starvation_free": true
+        },
+        {
+          "rep": 3,
+          "interactive_completed": 10,
+          "interactive_p50_ms": 725.581,
+          "interactive_p95_ms": 888.627,
+          "interactive_p99_ms": 888.627,
+          "interactive_max_ms": 888.627,
+          "bg_completed": 26,
+          "bg_total": 26,
+          "maintenance_starvation_free": true
+        },
+        {
+          "rep": 4,
+          "interactive_completed": 10,
+          "interactive_p50_ms": 961.371,
+          "interactive_p95_ms": 1756.003,
+          "interactive_p99_ms": 1756.003,
+          "interactive_max_ms": 1756.003,
+          "bg_completed": 26,
+          "bg_total": 26,
+          "maintenance_starvation_free": true
+        },
+        {
+          "rep": 5,
+          "interactive_completed": 10,
+          "interactive_p50_ms": 297.495,
+          "interactive_p95_ms": 1011.46,
+          "interactive_p99_ms": 1011.46,
+          "interactive_max_ms": 1011.46,
+          "bg_completed": 26,
+          "bg_total": 26,
+          "maintenance_starvation_free": true
+        }
+      ],
+      "pooled_interactive_e2e": {
+        "n": 50,
+        "p50_ms": 809.688,
+        "p95_ms": 1589.993,
+        "p99_ms": 1756.003,
+        "max_ms": 1756.003,
+        "mean_ms": 795.088,
+        "stdev_ms": 426.058,
+        "iqr_ms": 478.443,
+        "cv_pct": 53.59,
+        "ci95_median": [
+          731.416,
+          909.337
+        ],
+        "ci95_p95": [
+          1252.07,
+          1756.003
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          1756.003
+        ]
+      },
+      "pooled_interactive_queue_delay": {
+        "n": 50,
+        "p50_ms": 800.707,
+        "p95_ms": 1578.586,
+        "p99_ms": 1745.85,
+        "max_ms": 1745.85,
+        "mean_ms": 779.701,
+        "stdev_ms": 424.55,
+        "iqr_ms": 468.775,
+        "cv_pct": 54.45,
+        "ci95_median": [
+          721.1,
+          895.74
+        ],
+        "ci95_p95": [
+          1239.711,
+          1745.85
+        ],
+        "outlier_count": 1,
+        "outlier_values": [
+          1745.85
+        ]
+      },
+      "per_rep_p95_summary": {
+        "n": 5,
+        "p50_ms": 1117.541,
+        "p95_ms": 1756.003,
+        "p99_ms": 1756.003,
+        "max_ms": 1756.003,
+        "mean_ms": 1236.343,
+        "stdev_ms": 348.258,
+        "iqr_ms": 396.626,
+        "cv_pct": 28.17,
+        "ci95_median": [
+          888.627,
+          1756.003
+        ],
+        "ci95_p95": [
+          1117.541,
+          1756.003
+        ],
+        "outlier_count": 0,
+        "outlier_values": []
+      },
+      "achieved_sub_100ms_p95_target": false,
+      "starvation_free_all_reps": true,
+      "concurrent_pg_crud": {
+        "n": 181,
+        "p50_ms": 2.652,
+        "p95_ms": 4.51,
+        "p99_ms": 6.304,
+        "max_ms": 6.571,
+        "mean_ms": 2.873,
+        "stdev_ms": 0.927,
+        "iqr_ms": 0.85,
+        "cv_pct": 32.28,
+        "ci95_median": [
+          2.522,
+          2.761
+        ],
+        "ci95_p95": [
+          4.205,
+          5.747
+        ],
+        "outlier_count": 11,
+        "outlier_values": [
+          4.421,
+          4.51,
+          4.701,
+          5.152,
+          5.427,
+          5.704,
+          5.747,
+          6.076,
+          6.304,
+          6.518
+        ]
+      }
+    },
+    "supervised_cpu_cancellation": {
+      "started_before_cancel": true,
+      "status": "Cancelled",
+      "cancel_to_process_halt_ms": 50.52,
+      "detail": "Supervised subprocess PID=45 killed in 1.85 ms",
+      "result_rows": 0,
+      "passed": true
+    }
+  },
+  "pg_after": {
+    "total_connections": 7,
+    "wal_lsn": "0/26A9D50",
+    "wal_bytes": 40541520
+  },
+  "pg_wal_delta_bytes": 13716336,
+  "resources": {
+    "startup_s": 12.021,
+    "shutdown_s": 5.475,
+    "idle_stats": {
+      "runner": {
+        "ram_mib": 0.45,
+        "cpu_pct": 0.0
+      },
+      "redis-central": {
+        "ram_mib": 21.71,
+        "cpu_pct": 4.04
+      },
+      "postgres": {
+        "ram_mib": 46.8,
+        "cpu_pct": 6.22
+      },
+      "worker-a0": {
+        "ram_mib": 121.0,
+        "cpu_pct": 1.42
+      },
+      "synth-api": {
+        "ram_mib": 47.36,
+        "cpu_pct": 10.74
+      },
+      "net-proxy": {
+        "ram_mib": 54.2,
+        "cpu_pct": 17.41
+      }
+    },
+    "peak_stats": {
+      "sample_count": 7,
+      "peak_ram_mib": {
+        "runner": 93.78,
+        "redis-central": 22.9,
+        "postgres": 72.91,
+        "worker-a0": 222.5,
+        "synth-api": 51.2,
+        "net-proxy": 49.9
+      },
+      "avg_cpu_pct": {
+        "runner": 40.24,
+        "redis-central": 9.75,
+        "postgres": 39.86,
+        "worker-a0": 76.47,
+        "synth-api": 29.6,
+        "net-proxy": 10.49
+      },
+      "peak_cpu_pct": {
+        "runner": 71.45,
+        "redis-central": 21.0,
+        "postgres": 76.73,
+        "worker-a0": 159.77,
+        "synth-api": 44.9,
+        "net-proxy": 19.44
+      }
+    }
+  },
+  "sigkill_reclaim_verification": {
+    "passed": true,
+    "recovered_natively": false,
+    "recovered_via_reconciler": true,
+    "recovery_time_s": 22.82,
+    "duplicate_durable_effects": 0,
+    "attempts": 2
+  }
+}

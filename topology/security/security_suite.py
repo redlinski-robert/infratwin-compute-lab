@@ -75,12 +75,16 @@ def test_redis_acl_isolation(redis_host: str = "redis-acl", port: int = 6379) ->
 
     # 1. Verify default user is disabled
     default_blocked = False
+    default_err = ""
     try:
         r_def = redis.Redis(host=redis_host, port=port, socket_timeout=3.0)
         r_def.ping()
     except Exception as exc:
-        default_blocked = "NOAUTH" in str(exc) or "WRONGPASS" in str(exc) or "Authentication" in str(exc)
+        default_err = str(exc)
+        err_l = default_err.lower()
+        default_blocked = any(tok in err_l for tok in ("noauth", "wrongpass", "authentication", "disabled", "noperm", "invalid username"))
     res["default_user_disabled"] = default_blocked
+    res["default_user_error"] = default_err
 
     # 2. Verify local_svc works inside infratwin.local:* INCLUDING Dramatiq dispatch.lua + maintenance KEYS!
     r_local = redis.Redis(host=redis_host, port=port, username="local_svc", password="topolocal", decode_responses=True)
@@ -439,7 +443,14 @@ def run_security_suite(
         r_u1_job = client.post(
             "/api/v1/jobs",
             headers=_hdr(t_u1_remote),
-            json={"job_type": "quick_analysis", "project_id": "proj-org-a-001", "execution_target": "local", "device_id": "dev-01", "job_id": "tjob-sec-owner-01"},
+            json={
+                "job_type": "cancel_probe_cpu",
+                "project_id": "proj-org-a-001",
+                "execution_target": "local",
+                "device_id": "dev-01",
+                "job_id": "tjob-sec-owner-01",
+                "execution_parameters": {"duration_s": 3.0, "check_interval_s": 0.05},
+            },
         )
         u1_jid = r_u1_job.json().get("job_id", "tjob-sec-owner-01")
 
@@ -453,15 +464,24 @@ def run_security_suite(
             headers=_hdr(t_u1_remote),
             json={"job_type": "quick_analysis", "project_id": "proj-org-a-001", "execution_target": "local", "max_memory_mb": 2048},
         )
-        # Fill user concurrency quota (max_concurrent_jobs=3; already has 1 active -> submit 3 more -> 4th must 429)
+        # Fill user concurrency quota (max_concurrent_jobs=3; already has 1 active 3s job -> submit 3 more -> 4th must 429!)
         quota_codes = []
+        quota_jids = [u1_jid]
         for k in range(3):
             rk = client.post(
                 "/api/v1/jobs",
                 headers=_hdr(t_u1_remote),
-                json={"job_type": "quick_analysis", "project_id": "proj-org-a-001", "execution_target": "local", "device_id": "dev-01"},
+                json={
+                    "job_type": "cancel_probe_cpu",
+                    "project_id": "proj-org-a-001",
+                    "execution_target": "local",
+                    "device_id": "dev-01",
+                    "execution_parameters": {"duration_s": 3.0, "check_interval_s": 0.05},
+                },
             )
             quota_codes.append(rk.status_code)
+            if rk.status_code == 202:
+                quota_jids.append(rk.json()["job_id"])
         checks["SEC-06"] = {
             "name": "Bypass memory & concurrency limits",
             "passed": r6_mem.status_code == 403 and 429 in quota_codes,
@@ -469,20 +489,32 @@ def run_security_suite(
             "quota_statuses": quota_codes,
         }
 
-        # SEC-17: Exceed organization concurrency quota (org-a max=4; user-01 holds 3, user-02 submits 2 -> 2nd hits 429!)
+        # SEC-17: Exceed organization concurrency quota (org-a max=4; user-01 holds 3 active, user-02 submits 2 -> 2nd hits 429!)
         org_codes = []
         for k in range(2):
             ro = client.post(
                 "/api/v1/jobs",
                 headers=_hdr(t_u2),
-                json={"job_type": "quick_analysis", "project_id": "proj-org-a-001", "execution_target": "local", "device_id": "dev-02"},
+                json={
+                    "job_type": "cancel_probe_cpu",
+                    "project_id": "proj-org-a-001",
+                    "execution_target": "local",
+                    "device_id": "dev-02",
+                    "execution_parameters": {"duration_s": 3.0, "check_interval_s": 0.05},
+                },
             )
             org_codes.append(ro.status_code)
+            if ro.status_code == 202:
+                quota_jids.append(ro.json()["job_id"])
         checks["SEC-17"] = {
             "name": "Exceed organization concurrency quota",
             "passed": 429 in org_codes,
             "statuses": org_codes,
         }
+        # Cancel temporary quota-fill jobs so they don't linger
+        for qj in quota_jids:
+            if qj != u1_jid:
+                jm.request_cancel(qj)
 
         # SEC-07: Tampered result payload rejected before sync (SHA-256 mismatch)
         env7 = TopologyJobEnvelope.make(
