@@ -1,0 +1,515 @@
+name: infratwin-msg-bench
+
+# Strictly isolated local-first messaging benchmark environment.
+# ZERO host ports exposed (internal bridge network only).
+# Run ONE variant profile at a time via:
+#   docker compose -f messaging/compose.yaml --profile base --profile variant-a up -d
+
+networks:
+  msgbench_net:
+    driver: bridge
+
+volumes:
+  msgbench_pg_data:
+  msgbench_redis_data:
+  msgbench_rabbitmq_data:
+  msgbench_nats_data:
+  msgbench_neo4j_data:
+
+x-python-common: &python-common
+  image: infratwin-msg-bench-worker:latest
+  restart: on-failure
+  networks: [msgbench_net]
+  volumes:
+    - ..:/app:rw
+  environment: &common-env
+    MSGBENCH_PG_DSN: postgresql://bench:benchpass@postgres:5432/msgbench
+    MSGBENCH_REDIS_URL: redis://:benchredis@redis:6379/0
+    MSGBENCH_RABBITMQ_URL: amqp://bench:benchamqp@rabbitmq:5672/%2F
+    MSGBENCH_RABBITMQ_MGMT_URL: http://rabbitmq:15672/api
+    MSGBENCH_NATS_URL: nats://nats:4222
+    MSGBENCH_NATS_MON_URL: http://nats:8222
+    MSGBENCH_SYNTH_API_URL: http://synth-api:8090
+    MSGBENCH_NEO4J_URI: bolt://neo4j:7687
+    MSGBENCH_NEO4J_USER: neo4j
+    MSGBENCH_NEO4J_PASS: benchneo4j
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+
+services:
+  # ==================== BASE INFRASTRUCTURE ====================
+  postgres:
+    image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    profiles: [base]
+    networks: [msgbench_net]
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: benchpass
+      POSTGRES_DB: msgbench
+    command: >
+      postgres
+      -c max_connections=100
+      -c shared_buffers=128MB
+      -c synchronous_commit=on
+      -c wal_level=replica
+      -c track_io_timing=on
+    volumes:
+      - msgbench_pg_data:/var/lib/postgresql/data
+    mem_limit: 512m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d msgbench"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  synth-api:
+    <<: *python-common
+    profiles: [base]
+    command: ["uvicorn", "messaging.workloads.synth_api:app", "--host", "0.0.0.0", "--port", "8090", "--log-level", "warning"]
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  runner:
+    <<: *python-common
+    profiles: [base]
+    command: ["sleep", "infinity"]
+    mem_limit: 512m
+    cpus: 1.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      synth-api:
+        condition: service_healthy
+
+  # ==================== BROKERS (ONE ACTIVE AT A TIME) ====================
+  redis:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [variant-a, variant-a-split, variant-b, variant-c, variant-g1, variant-g2, variant-g3, broker-redis]
+    networks: [msgbench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./deploy/redis.conf:/usr/local/etc/redis/redis.conf:ro
+      - msgbench_redis_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "benchredis", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
+    profiles: [variant-d, broker-rabbitmq]
+    networks: [msgbench_net]
+    environment:
+      RABBITMQ_DEFAULT_USER: bench
+      RABBITMQ_DEFAULT_PASS: benchamqp
+    volumes:
+      - ./deploy/rabbitmq.conf:/etc/rabbitmq/conf.d/20-bench.conf:ro
+      - msgbench_rabbitmq_data:/var/lib/rabbitmq
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 2s
+      timeout: 10s
+      start_period: 15s
+      retries: 30
+
+  nats:
+    image: nats:2.11-alpine@sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00
+    profiles: [variant-e, broker-nats]
+    networks: [msgbench_net]
+    command: ["-c", "/etc/nats/nats.conf"]
+    volumes:
+      - ./deploy/nats.conf:/etc/nats/nats.conf:ro
+      - msgbench_nats_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8222/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  # ==================== VARIANT A: REDIS + DRAMATIQ ====================
+  worker-a:
+    <<: *python-common
+    profiles: [variant-a]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "2",
+        "--threads", "2",
+        "--queues", "interactive", "simulation", "io", "maintenance", "heavy_compute", "precompute", "data_sync", "integrations", "reports",
+      ]
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT A_SPLIT CONTROL: DRAMATIQ SEPARATED CPU / IO POOLS ====================
+  worker-a-cpu:
+    <<: *python-common
+    profiles: [variant-a-split]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "2",
+        "--threads", "1",
+        "--queues", "interactive", "simulation", "heavy_compute", "precompute", "reports",
+      ]
+    mem_limit: 320m
+    cpus: 1.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker-a-io:
+    <<: *python-common
+    profiles: [variant-a-split]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "1",
+        "--threads", "8",
+        "--queues", "io", "data_sync", "integrations", "maintenance",
+      ]
+    mem_limit: 192m
+    cpus: 0.8
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT B: REDIS + RQ ====================
+  worker-b-1:
+    <<: *python-common
+    profiles: [variant-b]
+    command: ["python3", "-m", "messaging.adapters.variant_b_rq_redis"]
+    environment:
+      <<: *common-env
+      MSGBENCH_RQ_QUEUES: interactive,simulation,io,maintenance,heavy_compute,precompute,data_sync,integrations,reports
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker-b-2:
+    <<: *python-common
+    profiles: [variant-b]
+    command: ["python3", "-m", "messaging.adapters.variant_b_rq_redis"]
+    environment:
+      <<: *common-env
+      MSGBENCH_RQ_QUEUES: interactive,simulation,io,maintenance,heavy_compute,precompute,data_sync,integrations,reports
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT C: REDIS STREAMS + TASKIQ ====================
+  worker-c:
+    <<: *python-common
+    profiles: [variant-c]
+    command:
+      [
+        "taskiq", "worker",
+        "messaging.adapters.variant_c_taskiq_redis:broker",
+        "--workers", "2",
+        "--max-async-tasks", "16",
+        "--max-prefetch", "4",
+        "--ack-type", "when_executed",
+        "--log-level", "WARNING",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_TASKIQ_MODE: standard
+      MSGBENCH_TASKIQ_OFFLOAD_CPU: "${MSGBENCH_TASKIQ_OFFLOAD_CPU:-0}"
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT D: RABBITMQ + DRAMATIQ ====================
+  worker-d:
+    <<: *python-common
+    profiles: [variant-d]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_d_dramatiq_rabbitmq",
+        "--processes", "2",
+        "--threads", "2",
+        "--queues", "interactive", "simulation", "io", "maintenance", "heavy_compute", "precompute", "data_sync", "integrations", "reports",
+      ]
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  # ==================== VARIANT E: NATS JETSTREAM + TASKIQ ====================
+  worker-e:
+    <<: *python-common
+    profiles: [variant-e]
+    command: ["python3", "-m", "messaging.adapters.nats_worker_entry"]
+    environment:
+      <<: *common-env
+      MSGBENCH_TASKIQ_OFFLOAD_CPU: "${MSGBENCH_TASKIQ_OFFLOAD_CPU:-0}"
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+
+  # ==================== VARIANT F: POSTGRESQL + PROCRASTINATE ====================
+  worker-f:
+    <<: *python-common
+    profiles: [variant-f]
+    command: ["python3", "-m", "messaging.adapters.variant_f_procrastinate_pg"]
+    environment:
+      <<: *common-env
+      MSGBENCH_PROCRASTINATE_QUEUES: interactive,simulation,io,maintenance,heavy_compute,precompute,data_sync,integrations,reports
+      MSGBENCH_PROCRASTINATE_CONCURRENCY: "4"
+      MSGBENCH_PROCRASTINATE_OFFLOAD_CPU: "${MSGBENCH_PROCRASTINATE_OFFLOAD_CPU:-1}"
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ==================== VARIANT G1 (MINIMAL): 1p/1t DRAMATIQ + 1w/c=4 TASKIQ ====================
+  worker-g1-dramatiq:
+    <<: *python-common
+    profiles: [variant-g1]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "1",
+        "--threads", "1",
+        "--queues", "cpu.interactive", "cpu.simulation", "cpu.heavy", "cpu.precompute",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker-g1-taskiq:
+    <<: *python-common
+    profiles: [variant-g1]
+    command:
+      [
+        "taskiq", "worker",
+        "messaging.adapters.variant_c_taskiq_redis:broker",
+        "--workers", "1",
+        "--max-async-tasks", "4",
+        "--max-prefetch", "2",
+        "--ack-type", "when_executed",
+        "--log-level", "WARNING",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_TASKIQ_MODE: variant_g
+      MSGBENCH_TASKIQ_PREFIX: msgbench:taskiq
+      MSGBENCH_TASKIQ_GROUP: msgbench_taskiq_g_cg
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+      MSGBENCH_VARIANT_G_STAGE2: "1"
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT G2 (BALANCED): 2p/1t DRAMATIQ + 1w/c=16 TASKIQ (512m / 2.0 CPU parity) ====================
+  worker-g2-dramatiq:
+    <<: *python-common
+    profiles: [variant-g2]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "2",
+        "--threads", "1",
+        "--queues", "cpu.interactive", "cpu.simulation", "cpu.heavy", "cpu.precompute",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+    mem_limit: 320m
+    cpus: 1.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker-g2-taskiq:
+    <<: *python-common
+    profiles: [variant-g2]
+    command:
+      [
+        "taskiq", "worker",
+        "messaging.adapters.variant_c_taskiq_redis:broker",
+        "--workers", "1",
+        "--max-async-tasks", "16",
+        "--max-prefetch", "4",
+        "--ack-type", "when_executed",
+        "--log-level", "WARNING",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_TASKIQ_MODE: variant_g
+      MSGBENCH_TASKIQ_PREFIX: msgbench:taskiq
+      MSGBENCH_TASKIQ_GROUP: msgbench_taskiq_g_cg
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+      MSGBENCH_VARIANT_G_STAGE2: "1"
+    mem_limit: 192m
+    cpus: 0.8
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== VARIANT G3 (PERFORMANCE): 4p/1t DRAMATIQ + 1w/c=32 TASKIQ ====================
+  worker-g3-dramatiq:
+    <<: *python-common
+    profiles: [variant-g3]
+    command:
+      [
+        "dramatiq",
+        "messaging.adapters.variant_a_dramatiq_redis",
+        "--processes", "4",
+        "--threads", "1",
+        "--queues", "cpu.interactive", "cpu.simulation", "cpu.heavy", "cpu.precompute",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+    mem_limit: 512m
+    cpus: 2.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker-g3-taskiq:
+    <<: *python-common
+    profiles: [variant-g3]
+    command:
+      [
+        "taskiq", "worker",
+        "messaging.adapters.variant_c_taskiq_redis:broker",
+        "--workers", "1",
+        "--max-async-tasks", "32",
+        "--max-prefetch", "8",
+        "--ack-type", "when_executed",
+        "--log-level", "WARNING",
+      ]
+    environment:
+      <<: *common-env
+      MSGBENCH_TASKIQ_MODE: variant_g
+      MSGBENCH_TASKIQ_PREFIX: msgbench:taskiq
+      MSGBENCH_TASKIQ_GROUP: msgbench_taskiq_g_cg
+      MSGBENCH_DRAMATIQ_NAMESPACE: msgbench:dramatiq
+      MSGBENCH_VARIANT_G_STAGE2: "1"
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ==================== LEVEL 3 E2E INFRASTRUCTURE STACK ====================
+  neo4j:
+    image: neo4j:5.26-community@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0
+    profiles: [e2e]
+    networks: [msgbench_net]
+    environment:
+      NEO4J_AUTH: neo4j/benchneo4j
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 96m
+    volumes:
+      - msgbench_neo4j_data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7474 >/dev/null 2>&1 || exit 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  api:
+    <<: *python-common
+    profiles: [e2e]
+    command: ["uvicorn", "messaging.benchmarks.e2e_api:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
+    environment:
+      <<: *common-env
+      MSGBENCH_ACTIVE_VARIANT: "${MSGBENCH_ACTIVE_VARIANT:-variant_a}"
+      MSGBENCH_DRAMATIQ_NAMESPACE: "${MSGBENCH_DRAMATIQ_NAMESPACE:-dramatiq}"
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 25
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    profiles: [e2e]
+    networks: [msgbench_net]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    mem_limit: 64m
+    cpus: 0.5
+    depends_on:
+      api:
+        condition: service_healthy

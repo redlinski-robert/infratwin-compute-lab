@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infratwin.dev/schemas/messaging/job_envelope.schema.json",
+  "title": "InfraTwin Messaging Benchmark JobEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "project_id",
+    "snapshot_id",
+    "job_type",
+    "priority",
+    "attempt",
+    "idempotency_key",
+    "contract_version",
+    "execution_parameters",
+    "resource_limits",
+    "correlation_id",
+    "created_at"
+  ],
+  "properties": {
+    "job_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "project_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "snapshot_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "job_type": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "priority": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "attempt": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "idempotency_key": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "contract_version": { "type": "string", "const": "1.0.0" },
+    "execution_parameters": { "type": "object" },
+    "resource_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeout_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 3600 },
+        "max_memory_mb": { "type": "integer", "minimum": 16, "maximum": 4096 },
+        "max_retries": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "backoff_base_s": { "type": "number", "minimum": 0.05, "maximum": 60 },
+        "max_result_bytes": { "type": "integer", "minimum": 1024, "maximum": 16777216 }
+      }
+    },
+    "correlation_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "deadline": { "type": ["string", "null"] },
+    "created_at": { "type": "string" },
+    "queue": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,128}$" },
+    "workload_class": { "type": "string", "enum": ["CPU_BOUND", "IO_BOUND", "MIXED", "MAINTENANCE"] },
+    "execution_framework": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,29 @@
+# Core broker & task frameworks (Variants A-G)
+dramatiq[redis,rabbitmq]
+rq
+taskiq
+taskiq-redis
+taskiq-nats
+taskiq-fastapi
+procrastinate[psycopg]
+
+# Low-level broker clients & DB drivers
+redis
+pika
+nats-py
+psycopg[binary,pool]
+neo4j
+
+# API, HTTP, validation, compute & reporting
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+jsonschema
+numpy
+psutil
+matplotlib
+
+# Testing
+pytest
+pytest-asyncio

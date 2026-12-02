@@ -1,0 +1,205 @@
+{
+  "python": "3.12.16 (main, Nov 24 2026, 05:00:06) [GCC 14.2.0]",
+  "packages": {
+    "dramatiq": {
+      "version": "2.2.1",
+      "license": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)"
+      ],
+      "requires_python": ">=3.10"
+    },
+    "rq": {
+      "version": "3.0.1",
+      "license": "BSD-2-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.10"
+    },
+    "taskiq": {
+      "version": "0.13.0",
+      "license": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "requires_python": "<4,>=3.10"
+    },
+    "taskiq-redis": {
+      "version": "1.2.4",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10, <4"
+    },
+    "taskiq-nats": {
+      "version": "0.7.0",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10, <4"
+    },
+    "taskiq-fastapi": {
+      "version": "0.5.0",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "procrastinate": {
+      "version": "3.12.0",
+      "license": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "requires_python": ">=3.11"
+    },
+    "redis": {
+      "version": "8.2.0",
+      "license": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "requires_python": ">=3.11"
+    },
+    "pika": {
+      "version": "1.5.0",
+      "license": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_python": ">=3.7"
+    },
+    "nats-py": {
+      "version": "2.17.0",
+      "license": "Apache-2.0",
+      "license_classifiers": [],
+      "requires_python": ">=3.7"
+    },
+    "psycopg": {
+      "version": "3.3.9",
+      "license": "LGPL-3.0-only",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "psycopg-pool": {
+      "version": "3.3.3",
+      "license": "LGPL-3.0-only",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "fastapi": {
+      "version": "0.165.0",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.11"
+    },
+    "uvicorn": {
+      "version": "0.55.0",
+      "license": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_python": ">=3.11"
+    },
+    "httpx": {
+      "version": "0.29.0",
+      "license": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "requires_python": ">=3.10"
+    },
+    "pydantic": {
+      "version": "2.14.4",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "jsonschema": {
+      "version": "4.26.0",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "numpy": {
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "license_classifiers": [],
+      "requires_python": ">=3.12"
+    },
+    "neo4j": {
+      "version": "6.4.1",
+      "license": "Apache-2.0 AND Python-2.0",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "license": "BSD-3-Clause",
+      "license_classifiers": [],
+      "requires_python": ">=3.6"
+    },
+    "matplotlib": {
+      "version": "3.11.2",
+      "license": "License agreement for matplotlib versions 1.3.0 and later...",
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "requires_python": ">=3.11"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "license": "MIT",
+      "license_classifiers": [],
+      "requires_python": ">=3.10"
+    }
+  },
+  "api_checks": {
+    "dramatiq.brokers.redis.RedisBroker": {
+      "available": true,
+      "signature": "(*, url=None, middleware=None, namespace='dramatiq', maintenance_chance=1000, heartbeat_timeout=60000, dead_message_ttl=604800000, client=None, **parameters)"
+    },
+    "dramatiq.brokers.rabbitmq.RabbitmqBroker": {
+      "available": true,
+      "signature": "(*, confirm_delivery: 'bool' = False, url: 'Optional[Union[str, list[str]]]' = None, middleware: 'Optional[list[Middleware]]' = None, max_priority: 'Optional[int]' = None, parameters: 'Optional[list[dict[str, Any]]]' = None, **kwargs: 'Any')"
+    },
+    "rq.Queue": {
+      "available": true,
+      "signature": "(name: 'str' = 'default', connection: 'Redis | None' = None, default_timeout: 'int | None' = None, is_async: 'bool' = True, job_class: 'str | type[Job] | None' = None, serializer: 'Serializer | str | None' = None, death_penalty_class: 'type[BaseDeathPenalty] | None' = <class 'rq.timeouts.UnixSignalDeathPenalty'>, **kwargs)"
+    },
+    "rq.serializers.JSONSerializer": {
+      "available": true,
+      "signature": "()"
+    },
+    "rq.worker.Worker": {
+      "available": true,
+      "signature": "(queues: 'str | Queue | Sequence[str] | Sequence[Queue]', name: 'str | None' = None, default_result_ttl=500, connection: 'Redis | None' = None, exception_handlers=None, maintenance_interval: 'int' = 600, default_worker_ttl: 'int | None' = None, worker_ttl: 'int | None' = None, job_class: 'type[Job] | str | None' = None, queue_class: 'type[Queue] | str | None' = None, log_job_description: 'bool' = True, job_monitoring_interval=30, disable_default_exception_handler: 'bool' = False, prepare_for_work: 'bool' = True, serializer: 'Serializer | str | None' = None, work_horse_killed_handler: 'Callable[[Job, int, int, struct_rusage], None] | None' = None)"
+    },
+    "rq.worker.SimpleWorker": {
+      "available": true,
+      "signature": "(queues: 'str | Queue | Sequence[str] | Sequence[Queue]', name: 'str | None' = None, default_result_ttl=500, connection: 'Redis | None' = None, exception_handlers=None, maintenance_interval: 'int' = 600, default_worker_ttl: 'int | None' = None, worker_ttl: 'int | None' = None, job_class: 'type[Job] | str | None' = None, queue_class: 'type[Queue] | str | None' = None, log_job_description: 'bool' = True, job_monitoring_interval=30, disable_default_exception_handler: 'bool' = False, prepare_for_work: 'bool' = True, serializer: 'Serializer | str | None' = None, work_horse_killed_handler: 'Callable[[Job, int, int, struct_rusage], None] | None' = None)"
+    },
+    "taskiq_redis.RedisStreamBroker": {
+      "available": true,
+      "signature": "(url: str, queue_name: str = 'taskiq', max_connection_pool_size: int | None = None, consumer_group_name: str = 'taskiq', consumer_name: str | None = None, consumer_id: str = '$', mkstream: bool = True, xread_block: int = 2000, maxlen: int | None = None, approximate: bool = True, idle_timeout: int = 600000, unacknowledged_batch_size: int = 100, unacknowledged_lock_timeout: float | None = None, xread_count: int | None = 100, additional_streams: dict[str, str | int] | None = None, **connection_kwargs: Any) -> None"
+    },
+    "taskiq_redis.ListQueueBroker": {
+      "available": true,
+      "signature": "(url: str, task_id_generator: collections.abc.Callable[[], str] | None = None, result_backend: Optional[taskiq.abc.result_backend.AsyncResultBackend[~_T]] = None, queue_name: str = 'taskiq', max_connection_pool_size: int | None = None, **connection_kwargs: Any) -> None"
+    },
+    "taskiq_nats.PullBasedJetStreamBroker": {
+      "available": true,
+      "signature": "(servers: str | list[str], subject: str = 'taskiq_tasks', stream_name: str = 'taskiq_jetstream', queue: str | None = None, durable: str = 'taskiq_durable', stream_config: nats.js.api.StreamConfig | None = None, consumer_config: nats.js.api.ConsumerConfig | None = None, pull_consume_batch: int = 1, pull_consume_timeout: float | None = None, **connection_kwargs: Any) -> None"
+    },
+    "taskiq_nats.PushBasedJetStreamBroker": {
+      "available": true,
+      "signature": "(servers: str | list[str], subject: str = 'taskiq_tasks', stream_name: str = 'taskiq_jetstream', queue: str | None = None, durable: str = 'taskiq_durable', stream_config: nats.js.api.StreamConfig | None = None, consumer_config: nats.js.api.ConsumerConfig | None = None, pull_consume_batch: int = 1, pull_consume_timeout: float | None = None, **connection_kwargs: Any) -> None"
+    },
+    "taskiq_fastapi.init": {
+      "available": true,
+      "signature": "(broker: taskiq.abc.broker.AsyncBroker, app_or_path: str | fastapi.applications.FastAPI | collections.abc.Callable[[], fastapi.applications.FastAPI]) -> None"
+    },
+    "procrastinate.App": {
+      "available": true,
+      "signature": "(*, connector: 'connector_module.BaseConnector', import_paths: 'Iterable[str] | None' = None, worker_defaults: 'WorkerOptions | None' = None, periodic_defaults: 'dict | None' = None)"
+    },
+    "procrastinate.PsycopgConnector": {
+      "available": true,
+      "signature": "(*, json_dumps: 'Callable | None' = None, json_loads: 'Callable | None' = None, pool_factory: 'Callable[..., psycopg_pool.AsyncConnectionPool]' = <class 'psycopg_pool.pool_async.AsyncConnectionPool'>, **kwargs: 'Any')"
+    }
+  }
+}
