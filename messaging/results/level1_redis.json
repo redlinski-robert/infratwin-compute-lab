@@ -1,0 +1,489 @@
+{
+  "broker": "redis",
+  "cases": [
+    {
+      "broker": "redis_lists",
+      "durability": "non_durable",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.2632,
+      "publish_msg_per_s": 3799.1,
+      "consume_s": 0.1961,
+      "consume_msg_per_s": 5100.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.292,
+        "p95_ms": 0.56,
+        "p99_ms": 0.698,
+        "mean_ms": 0.345,
+        "iqr_ms": 0.117
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "non_durable",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1829,
+      "publish_msg_per_s": 5466.4,
+      "consume_s": 0.021,
+      "consume_msg_per_s": 47713.3,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.555,
+        "p95_ms": 1.077,
+        "p99_ms": 1.436,
+        "mean_ms": 0.629,
+        "iqr_ms": 0.247
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1746,
+      "publish_msg_per_s": 5727.4,
+      "consume_s": 0.1577,
+      "consume_msg_per_s": 6340.0,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.247,
+        "p95_ms": 0.43,
+        "p99_ms": 0.635,
+        "mean_ms": 0.282,
+        "iqr_ms": 0.07
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1581,
+      "publish_msg_per_s": 6327.1,
+      "consume_s": 0.02,
+      "consume_msg_per_s": 49994.2,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.442,
+        "p95_ms": 0.774,
+        "p99_ms": 0.857,
+        "mean_ms": 0.495,
+        "iqr_ms": 0.174
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "strict_fsync",
+      "n_msgs": 200,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 200,
+      "publish_s": 0.5826,
+      "publish_msg_per_s": 343.3,
+      "consume_s": 0.4763,
+      "consume_msg_per_s": 419.9,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 6.032,
+        "p95_ms": 9.162,
+        "p99_ms": 12.886,
+        "mean_ms": 6.211,
+        "iqr_ms": 2.135
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "strict_fsync",
+      "n_msgs": 200,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 200,
+      "publish_s": 0.7107,
+      "publish_msg_per_s": 281.4,
+      "consume_s": 0.0367,
+      "consume_msg_per_s": 5450.9,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 8.733,
+        "p95_ms": 12.457,
+        "p99_ms": 13.254,
+        "mean_ms": 8.944,
+        "iqr_ms": 2.318
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 256,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1705,
+      "publish_msg_per_s": 5864.6,
+      "consume_s": 0.1557,
+      "consume_msg_per_s": 6424.0,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.286,
+        "p95_ms": 0.479,
+        "p99_ms": 0.583,
+        "mean_ms": 0.31,
+        "iqr_ms": 0.131
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 256,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1381,
+      "publish_msg_per_s": 7239.6,
+      "consume_s": 0.0223,
+      "consume_msg_per_s": 44933.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.395,
+        "p95_ms": 0.845,
+        "p99_ms": 1.347,
+        "mean_ms": 0.48,
+        "iqr_ms": 0.121
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1512,
+      "publish_msg_per_s": 6612.3,
+      "consume_s": 0.1351,
+      "consume_msg_per_s": 7403.8,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.213,
+        "p95_ms": 0.388,
+        "p99_ms": 0.551,
+        "mean_ms": 0.25,
+        "iqr_ms": 0.054
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1542,
+      "publish_msg_per_s": 6486.7,
+      "consume_s": 0.0212,
+      "consume_msg_per_s": 47082.1,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.446,
+        "p95_ms": 0.839,
+        "p99_ms": 1.018,
+        "mean_ms": 0.495,
+        "iqr_ms": 0.171
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 10240,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1794,
+      "publish_msg_per_s": 5572.8,
+      "consume_s": 0.124,
+      "consume_msg_per_s": 8063.0,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.247,
+        "p95_ms": 0.444,
+        "p99_ms": 0.999,
+        "mean_ms": 0.295,
+        "iqr_ms": 0.057
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 1000,
+      "size_bytes": 10240,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.205,
+      "publish_msg_per_s": 4877.5,
+      "consume_s": 0.0432,
+      "consume_msg_per_s": 23148.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.934,
+        "p95_ms": 1.461,
+        "p99_ms": 1.908,
+        "mean_ms": 0.97,
+        "iqr_ms": 0.323
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 500,
+      "size_bytes": 102400,
+      "producers": 1,
+      "consumed": 500,
+      "publish_s": 0.3141,
+      "publish_msg_per_s": 1592.0,
+      "consume_s": 0.2201,
+      "consume_msg_per_s": 2271.3,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 1.187,
+        "p95_ms": 3.85,
+        "p99_ms": 5.863,
+        "mean_ms": 1.889,
+        "iqr_ms": 1.138
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 500,
+      "size_bytes": 102400,
+      "producers": 1,
+      "consumed": 500,
+      "publish_s": 1.0099,
+      "publish_msg_per_s": 495.1,
+      "consume_s": 0.2763,
+      "consume_msg_per_s": 1809.9,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 2.083,
+        "p95_ms": 7.282,
+        "p99_ms": 10.446,
+        "mean_ms": 2.992,
+        "iqr_ms": 1.982
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 100,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 100,
+      "publish_s": 0.0342,
+      "publish_msg_per_s": 2925.5,
+      "consume_s": 0.025,
+      "consume_msg_per_s": 4001.0,
+      "rtt_latency": {
+        "n": 100,
+        "p50_ms": 0.379,
+        "p95_ms": 0.745,
+        "p99_ms": 0.86,
+        "mean_ms": 0.431,
+        "iqr_ms": 0.138
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 100,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 100,
+      "publish_s": 0.0246,
+      "publish_msg_per_s": 4060.9,
+      "consume_s": 0.0041,
+      "consume_msg_per_s": 24112.1,
+      "rtt_latency": {
+        "n": 100,
+        "p50_ms": 1.009,
+        "p95_ms": 1.728,
+        "p99_ms": 2.036,
+        "mean_ms": 1.056,
+        "iqr_ms": 0.541
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 10000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 10000,
+      "publish_s": 2.27,
+      "publish_msg_per_s": 4405.3,
+      "consume_s": 1.7249,
+      "consume_msg_per_s": 5797.4,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.221,
+        "p95_ms": 0.424,
+        "p99_ms": 0.821,
+        "mean_ms": 0.267,
+        "iqr_ms": 0.064
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 10000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 10000,
+      "publish_s": 2.3935,
+      "publish_msg_per_s": 4178.0,
+      "consume_s": 0.3505,
+      "consume_msg_per_s": 28534.2,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 1.304,
+        "p95_ms": 1.783,
+        "p99_ms": 2.153,
+        "mean_ms": 1.327,
+        "iqr_ms": 0.28
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 2000,
+      "size_bytes": 1024,
+      "producers": 2,
+      "consumed": 2000,
+      "publish_s": 0.5958,
+      "publish_msg_per_s": 3357.1,
+      "consume_s": 0.3754,
+      "consume_msg_per_s": 5326.9,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.274,
+        "p95_ms": 0.659,
+        "p99_ms": 0.869,
+        "mean_ms": 0.349,
+        "iqr_ms": 0.1
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 2000,
+      "size_bytes": 1024,
+      "producers": 2,
+      "consumed": 2000,
+      "publish_s": 0.3761,
+      "publish_msg_per_s": 5317.5,
+      "consume_s": 0.0621,
+      "consume_msg_per_s": 32207.4,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.517,
+        "p95_ms": 0.979,
+        "p99_ms": 1.181,
+        "mean_ms": 0.591,
+        "iqr_ms": 0.177
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 2000,
+      "size_bytes": 1024,
+      "producers": 4,
+      "consumed": 2000,
+      "publish_s": 0.6799,
+      "publish_msg_per_s": 2941.5,
+      "consume_s": 0.3269,
+      "consume_msg_per_s": 6117.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.25,
+        "p95_ms": 0.448,
+        "p99_ms": 0.718,
+        "mean_ms": 0.282,
+        "iqr_ms": 0.023
+      }
+    },
+    {
+      "broker": "redis_streams",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 2000,
+      "size_bytes": 1024,
+      "producers": 4,
+      "consumed": 2000,
+      "publish_s": 0.6016,
+      "publish_msg_per_s": 3324.5,
+      "consume_s": 0.0555,
+      "consume_msg_per_s": 36064.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.783,
+        "p95_ms": 1.137,
+        "p99_ms": 1.531,
+        "mean_ms": 0.838,
+        "iqr_ms": 0.36
+      }
+    },
+    {
+      "broker": "redis_lists",
+      "durability": "durable_aof_everysec",
+      "n_msgs": 25000,
+      "size_bytes": 256,
+      "producers": 1,
+      "consumed": 25000,
+      "publish_s": 4.1561,
+      "publish_msg_per_s": 6015.2,
+      "consume_s": 3.3353,
+      "consume_msg_per_s": 7495.6,
+      "rtt_latency": {
+        "n": 200,
+        "p50_ms": 0.721,
+        "p95_ms": 0.913,
+        "p99_ms": 1.064,
+        "mean_ms": 0.725,
+        "iqr_ms": 0.146
+      }
+    }
+  ],
+  "startup_s": 5.973,
+  "shutdown_s": 4.914,
+  "idle_stats": {
+    "runner": {
+      "ram_mib": 0.57,
+      "cpu_pct": 0.0
+    },
+    "postgres": {
+      "ram_mib": 33.49,
+      "cpu_pct": 3.54
+    },
+    "redis": {
+      "ram_mib": 25.2,
+      "cpu_pct": 2.44
+    },
+    "synth-api": {
+      "ram_mib": 42.81,
+      "cpu_pct": 18.57
+    }
+  },
+  "disk_bytes": {
+    "postgres": 47852063,
+    "redis": 8735030
+  }
+}

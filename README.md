@@ -124,3 +124,14 @@ python3 python/poc/sensitivity_analysis.py
 - **Zero arbitrary code execution:** Strict declarative AST/DSL (`max_depth <= 12`, allowlisted operators only) - no `eval`, `exec`, or Roslyn Scripting.
 - **Process boundary hardening (`python/poc/adapter.py`):** `shell=False` always, safe `task_id` allowlist, path-traversal guards, input/output byte caps, JSON depth caps, scrubbed minimal subprocess environment (zero host secrets leaked), isolated per-job temp directories with `finally` cleanup, and full process-tree termination on cancel/timeout.
 - **Bit-exact cross-language determinism:** Canonical 8-tuple event ordering, `ROUND_HALF_EVEN` exact `Decimal` arithmetic, lossless preservation of all 8 special data states (`zero`, `null`, `unknown`, `not_applicable`, `not_calculated`, `disabled`, `incomplete`, `limit_reached`), and bit-exact `SplitMix64 + Xoshiro256**` PRNG streams across Python and .NET 10.
+
+---
+
+## Local-First Message Broker & Task Execution Lab (`messaging/`)
+
+In addition to the Python vs C#/.NET compute core benchmark, this repository hosts a full reproducible benchmark suite under [`messaging/`](messaging/README.md) evaluating **7 message broker & task execution stacks (Variants A-G)** plus a single-framework split-pool control (`A_split`) and hybrid sizing profiles (`G1`-`G3`):
+
+- **Variants Evaluated:** Redis + Dramatiq (`A` & `A_split`), Redis + RQ (`B`), Redis Streams + Taskiq (`C`), RabbitMQ + Dramatiq (`D`), NATS JetStream + Taskiq (`E`), PostgreSQL + Procrastinate (`F`), and Redis + Dramatiq + Taskiq (`G1`/`G2`/`G3`).
+- **Pre-Registered Criteria:** [`messaging/PRE_REGISTERED_CRITERIA.md`](messaging/PRE_REGISTERED_CRITERIA.md)
+- **Full Benchmark Report (Level 1 / Level 2 / Fault Injection / Level 3 E2E / Sensitivity):** [`messaging/BENCHMARK_REPORT.md`](messaging/BENCHMARK_REPORT.md)
+- **Proposed ADR (Status: `PROPOSED`):** [`messaging/ADR-MESSAGING-ARCHITECTURE.md`](messaging/ADR-MESSAGING-ARCHITECTURE.md)

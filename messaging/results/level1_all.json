@@ -1,0 +1,1222 @@
+{
+  "redis": {
+    "broker": "redis",
+    "cases": [
+      {
+        "broker": "redis_lists",
+        "durability": "non_durable",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.2632,
+        "publish_msg_per_s": 3799.1,
+        "consume_s": 0.1961,
+        "consume_msg_per_s": 5100.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.292,
+          "p95_ms": 0.56,
+          "p99_ms": 0.698,
+          "mean_ms": 0.345,
+          "iqr_ms": 0.117
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "non_durable",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1829,
+        "publish_msg_per_s": 5466.4,
+        "consume_s": 0.021,
+        "consume_msg_per_s": 47713.3,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.555,
+          "p95_ms": 1.077,
+          "p99_ms": 1.436,
+          "mean_ms": 0.629,
+          "iqr_ms": 0.247
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1746,
+        "publish_msg_per_s": 5727.4,
+        "consume_s": 0.1577,
+        "consume_msg_per_s": 6340.0,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.247,
+          "p95_ms": 0.43,
+          "p99_ms": 0.635,
+          "mean_ms": 0.282,
+          "iqr_ms": 0.07
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1581,
+        "publish_msg_per_s": 6327.1,
+        "consume_s": 0.02,
+        "consume_msg_per_s": 49994.2,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.442,
+          "p95_ms": 0.774,
+          "p99_ms": 0.857,
+          "mean_ms": 0.495,
+          "iqr_ms": 0.174
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "strict_fsync",
+        "n_msgs": 200,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 200,
+        "publish_s": 0.5826,
+        "publish_msg_per_s": 343.3,
+        "consume_s": 0.4763,
+        "consume_msg_per_s": 419.9,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 6.032,
+          "p95_ms": 9.162,
+          "p99_ms": 12.886,
+          "mean_ms": 6.211,
+          "iqr_ms": 2.135
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "strict_fsync",
+        "n_msgs": 200,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 200,
+        "publish_s": 0.7107,
+        "publish_msg_per_s": 281.4,
+        "consume_s": 0.0367,
+        "consume_msg_per_s": 5450.9,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 8.733,
+          "p95_ms": 12.457,
+          "p99_ms": 13.254,
+          "mean_ms": 8.944,
+          "iqr_ms": 2.318
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1705,
+        "publish_msg_per_s": 5864.6,
+        "consume_s": 0.1557,
+        "consume_msg_per_s": 6424.0,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.286,
+          "p95_ms": 0.479,
+          "p99_ms": 0.583,
+          "mean_ms": 0.31,
+          "iqr_ms": 0.131
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1381,
+        "publish_msg_per_s": 7239.6,
+        "consume_s": 0.0223,
+        "consume_msg_per_s": 44933.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.395,
+          "p95_ms": 0.845,
+          "p99_ms": 1.347,
+          "mean_ms": 0.48,
+          "iqr_ms": 0.121
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1512,
+        "publish_msg_per_s": 6612.3,
+        "consume_s": 0.1351,
+        "consume_msg_per_s": 7403.8,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.213,
+          "p95_ms": 0.388,
+          "p99_ms": 0.551,
+          "mean_ms": 0.25,
+          "iqr_ms": 0.054
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1542,
+        "publish_msg_per_s": 6486.7,
+        "consume_s": 0.0212,
+        "consume_msg_per_s": 47082.1,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.446,
+          "p95_ms": 0.839,
+          "p99_ms": 1.018,
+          "mean_ms": 0.495,
+          "iqr_ms": 0.171
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 10240,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1794,
+        "publish_msg_per_s": 5572.8,
+        "consume_s": 0.124,
+        "consume_msg_per_s": 8063.0,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.247,
+          "p95_ms": 0.444,
+          "p99_ms": 0.999,
+          "mean_ms": 0.295,
+          "iqr_ms": 0.057
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 1000,
+        "size_bytes": 10240,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.205,
+        "publish_msg_per_s": 4877.5,
+        "consume_s": 0.0432,
+        "consume_msg_per_s": 23148.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.934,
+          "p95_ms": 1.461,
+          "p99_ms": 1.908,
+          "mean_ms": 0.97,
+          "iqr_ms": 0.323
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 500,
+        "size_bytes": 102400,
+        "producers": 1,
+        "consumed": 500,
+        "publish_s": 0.3141,
+        "publish_msg_per_s": 1592.0,
+        "consume_s": 0.2201,
+        "consume_msg_per_s": 2271.3,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 1.187,
+          "p95_ms": 3.85,
+          "p99_ms": 5.863,
+          "mean_ms": 1.889,
+          "iqr_ms": 1.138
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 500,
+        "size_bytes": 102400,
+        "producers": 1,
+        "consumed": 500,
+        "publish_s": 1.0099,
+        "publish_msg_per_s": 495.1,
+        "consume_s": 0.2763,
+        "consume_msg_per_s": 1809.9,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 2.083,
+          "p95_ms": 7.282,
+          "p99_ms": 10.446,
+          "mean_ms": 2.992,
+          "iqr_ms": 1.982
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 100,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 100,
+        "publish_s": 0.0342,
+        "publish_msg_per_s": 2925.5,
+        "consume_s": 0.025,
+        "consume_msg_per_s": 4001.0,
+        "rtt_latency": {
+          "n": 100,
+          "p50_ms": 0.379,
+          "p95_ms": 0.745,
+          "p99_ms": 0.86,
+          "mean_ms": 0.431,
+          "iqr_ms": 0.138
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 100,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 100,
+        "publish_s": 0.0246,
+        "publish_msg_per_s": 4060.9,
+        "consume_s": 0.0041,
+        "consume_msg_per_s": 24112.1,
+        "rtt_latency": {
+          "n": 100,
+          "p50_ms": 1.009,
+          "p95_ms": 1.728,
+          "p99_ms": 2.036,
+          "mean_ms": 1.056,
+          "iqr_ms": 0.541
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 10000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 10000,
+        "publish_s": 2.27,
+        "publish_msg_per_s": 4405.3,
+        "consume_s": 1.7249,
+        "consume_msg_per_s": 5797.4,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.221,
+          "p95_ms": 0.424,
+          "p99_ms": 0.821,
+          "mean_ms": 0.267,
+          "iqr_ms": 0.064
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 10000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 10000,
+        "publish_s": 2.3935,
+        "publish_msg_per_s": 4178.0,
+        "consume_s": 0.3505,
+        "consume_msg_per_s": 28534.2,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 1.304,
+          "p95_ms": 1.783,
+          "p99_ms": 2.153,
+          "mean_ms": 1.327,
+          "iqr_ms": 0.28
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 2,
+        "consumed": 2000,
+        "publish_s": 0.5958,
+        "publish_msg_per_s": 3357.1,
+        "consume_s": 0.3754,
+        "consume_msg_per_s": 5326.9,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.274,
+          "p95_ms": 0.659,
+          "p99_ms": 0.869,
+          "mean_ms": 0.349,
+          "iqr_ms": 0.1
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 2,
+        "consumed": 2000,
+        "publish_s": 0.3761,
+        "publish_msg_per_s": 5317.5,
+        "consume_s": 0.0621,
+        "consume_msg_per_s": 32207.4,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.517,
+          "p95_ms": 0.979,
+          "p99_ms": 1.181,
+          "mean_ms": 0.591,
+          "iqr_ms": 0.177
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 4,
+        "consumed": 2000,
+        "publish_s": 0.6799,
+        "publish_msg_per_s": 2941.5,
+        "consume_s": 0.3269,
+        "consume_msg_per_s": 6117.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.25,
+          "p95_ms": 0.448,
+          "p99_ms": 0.718,
+          "mean_ms": 0.282,
+          "iqr_ms": 0.023
+        }
+      },
+      {
+        "broker": "redis_streams",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 4,
+        "consumed": 2000,
+        "publish_s": 0.6016,
+        "publish_msg_per_s": 3324.5,
+        "consume_s": 0.0555,
+        "consume_msg_per_s": 36064.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.783,
+          "p95_ms": 1.137,
+          "p99_ms": 1.531,
+          "mean_ms": 0.838,
+          "iqr_ms": 0.36
+        }
+      },
+      {
+        "broker": "redis_lists",
+        "durability": "durable_aof_everysec",
+        "n_msgs": 25000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 25000,
+        "publish_s": 4.1561,
+        "publish_msg_per_s": 6015.2,
+        "consume_s": 3.3353,
+        "consume_msg_per_s": 7495.6,
+        "rtt_latency": {
+          "n": 200,
+          "p50_ms": 0.721,
+          "p95_ms": 0.913,
+          "p99_ms": 1.064,
+          "mean_ms": 0.725,
+          "iqr_ms": 0.146
+        }
+      }
+    ],
+    "startup_s": 5.973,
+    "shutdown_s": 4.914,
+    "idle_stats": {
+      "runner": {
+        "ram_mib": 0.57,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 33.49,
+        "cpu_pct": 3.54
+      },
+      "redis": {
+        "ram_mib": 25.2,
+        "cpu_pct": 2.44
+      },
+      "synth-api": {
+        "ram_mib": 42.81,
+        "cpu_pct": 18.57
+      }
+    },
+    "disk_bytes": {
+      "postgres": 47852063,
+      "redis": 8735030
+    }
+  },
+  "rabbitmq": {
+    "broker": "rabbitmq",
+    "cases": [
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "non_durable",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.0762,
+        "publish_msg_per_s": 13116.0,
+        "consume_s": 1.0986,
+        "consume_msg_per_s": 910.3,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.79,
+          "p95_ms": 1.119,
+          "p99_ms": 55.8,
+          "mean_ms": 1.92,
+          "iqr_ms": 0.236
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 4.1158,
+        "publish_msg_per_s": 243.0,
+        "consume_s": 0.4351,
+        "consume_msg_per_s": 2298.5,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 4.127,
+          "p95_ms": 9.997,
+          "p99_ms": 11.471,
+          "mean_ms": 4.929,
+          "iqr_ms": 1.92
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 3.7438,
+        "publish_msg_per_s": 267.1,
+        "consume_s": 0.2686,
+        "consume_msg_per_s": 3722.6,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.542,
+          "p95_ms": 4.626,
+          "p99_ms": 6.163,
+          "mean_ms": 2.786,
+          "iqr_ms": 0.801
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 4.9151,
+        "publish_msg_per_s": 203.5,
+        "consume_s": 0.3746,
+        "consume_msg_per_s": 2669.8,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.606,
+          "p95_ms": 4.052,
+          "p99_ms": 4.764,
+          "mean_ms": 2.781,
+          "iqr_ms": 0.498
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 10240,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 4.1133,
+        "publish_msg_per_s": 243.1,
+        "consume_s": 0.3254,
+        "consume_msg_per_s": 3072.9,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.391,
+          "p95_ms": 3.917,
+          "p99_ms": 4.956,
+          "mean_ms": 2.641,
+          "iqr_ms": 0.574
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 300,
+        "size_bytes": 102400,
+        "producers": 1,
+        "consumed": 300,
+        "publish_s": 0.8014,
+        "publish_msg_per_s": 374.3,
+        "consume_s": 0.4186,
+        "consume_msg_per_s": 716.7,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 3.269,
+          "p95_ms": 47.902,
+          "p99_ms": 54.386,
+          "mean_ms": 6.138,
+          "iqr_ms": 1.467
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 100,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 100,
+        "publish_s": 0.2407,
+        "publish_msg_per_s": 415.4,
+        "consume_s": 0.0309,
+        "consume_msg_per_s": 3239.3,
+        "rtt_latency": {
+          "n": 100,
+          "p50_ms": 3.036,
+          "p95_ms": 7.164,
+          "p99_ms": 10.014,
+          "mean_ms": 3.591,
+          "iqr_ms": 1.378
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 5000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 5000,
+        "publish_s": 25.8963,
+        "publish_msg_per_s": 193.1,
+        "consume_s": 3.5144,
+        "consume_msg_per_s": 1422.7,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 3.527,
+          "p95_ms": 45.972,
+          "p99_ms": 55.996,
+          "mean_ms": 6.747,
+          "iqr_ms": 1.219
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 2,
+        "consumed": 1000,
+        "publish_s": 2.3012,
+        "publish_msg_per_s": 434.5,
+        "consume_s": 1.5987,
+        "consume_msg_per_s": 625.5,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 3.738,
+          "p95_ms": 8.348,
+          "p99_ms": 55.46,
+          "mean_ms": 6.228,
+          "iqr_ms": 1.307
+        }
+      },
+      {
+        "broker": "rabbitmq_classic",
+        "durability": "durable_confirms",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 4,
+        "consumed": 1000,
+        "publish_s": 1.1367,
+        "publish_msg_per_s": 879.8,
+        "consume_s": 0.349,
+        "consume_msg_per_s": 2864.9,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.804,
+          "p95_ms": 4.574,
+          "p99_ms": 49.099,
+          "mean_ms": 3.779,
+          "iqr_ms": 0.953
+        }
+      }
+    ],
+    "startup_s": 30.743,
+    "shutdown_s": 4.325,
+    "idle_stats": {
+      "runner": {
+        "ram_mib": 0.44,
+        "cpu_pct": 0.0
+      },
+      "rabbitmq": {
+        "ram_mib": 178.45,
+        "cpu_pct": 27.24
+      },
+      "postgres": {
+        "ram_mib": 31.01,
+        "cpu_pct": 3.1
+      },
+      "synth-api": {
+        "ram_mib": 45.16,
+        "cpu_pct": 16.14
+      }
+    },
+    "disk_bytes": {
+      "postgres": 48086723,
+      "rabbitmq": 7865042
+    }
+  },
+  "nats": {
+    "broker": "nats",
+    "cases": [
+      {
+        "broker": "nats_core_reference",
+        "durability": "non_durable_core_reference_only",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.0035,
+        "publish_msg_per_s": 288351.0,
+        "consume_s": 0.009,
+        "consume_msg_per_s": 110812.3,
+        "rtt_latency": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "iqr_ms": null
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "non_durable",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1904,
+        "publish_msg_per_s": 5252.1,
+        "consume_s": 0.0415,
+        "consume_msg_per_s": 24079.3,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.305,
+          "p95_ms": 0.52,
+          "p99_ms": 0.986,
+          "mean_ms": 0.342,
+          "iqr_ms": 0.05
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1896,
+        "publish_msg_per_s": 5274.8,
+        "consume_s": 0.0275,
+        "consume_msg_per_s": 36303.6,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.443,
+          "p95_ms": 0.805,
+          "p99_ms": 1.208,
+          "mean_ms": 0.479,
+          "iqr_ms": 0.227
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 1000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.2883,
+        "publish_msg_per_s": 3468.3,
+        "consume_s": 0.0336,
+        "consume_msg_per_s": 29785.0,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.723,
+          "p95_ms": 1.12,
+          "p99_ms": 1.445,
+          "mean_ms": 0.736,
+          "iqr_ms": 0.233
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.4152,
+        "publish_msg_per_s": 2408.4,
+        "consume_s": 0.0499,
+        "consume_msg_per_s": 20053.9,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.945,
+          "p95_ms": 1.414,
+          "p99_ms": 2.155,
+          "mean_ms": 1.009,
+          "iqr_ms": 0.229
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 1000,
+        "size_bytes": 10240,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.5746,
+        "publish_msg_per_s": 1740.2,
+        "consume_s": 0.1025,
+        "consume_msg_per_s": 9753.7,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.393,
+          "p95_ms": 1.976,
+          "p99_ms": 2.662,
+          "mean_ms": 1.428,
+          "iqr_ms": 0.379
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 500,
+        "size_bytes": 102400,
+        "producers": 1,
+        "consumed": 500,
+        "publish_s": 0.7086,
+        "publish_msg_per_s": 705.6,
+        "consume_s": 0.14,
+        "consume_msg_per_s": 3571.4,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.187,
+          "p95_ms": 3.206,
+          "p99_ms": 18.058,
+          "mean_ms": 1.823,
+          "iqr_ms": 0.47
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 100,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 100,
+        "publish_s": 0.0319,
+        "publish_msg_per_s": 3138.4,
+        "consume_s": 0.0049,
+        "consume_msg_per_s": 20398.2,
+        "rtt_latency": {
+          "n": 100,
+          "p50_ms": 0.547,
+          "p95_ms": 0.886,
+          "p99_ms": 1.297,
+          "mean_ms": 0.61,
+          "iqr_ms": 0.174
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 10000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 10000,
+        "publish_s": 3.9491,
+        "publish_msg_per_s": 2532.2,
+        "consume_s": 0.4357,
+        "consume_msg_per_s": 22950.8,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.47,
+          "p95_ms": 1.171,
+          "p99_ms": 1.986,
+          "mean_ms": 0.569,
+          "iqr_ms": 0.114
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 2,
+        "consumed": 2000,
+        "publish_s": 0.2914,
+        "publish_msg_per_s": 6862.8,
+        "consume_s": 0.0682,
+        "consume_msg_per_s": 29319.1,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.43,
+          "p95_ms": 0.67,
+          "p99_ms": 0.886,
+          "mean_ms": 0.484,
+          "iqr_ms": 0.12
+        }
+      },
+      {
+        "broker": "nats_jetstream",
+        "durability": "durable_file_explicit_ack",
+        "n_msgs": 2000,
+        "size_bytes": 1024,
+        "producers": 4,
+        "consumed": 2000,
+        "publish_s": 0.1786,
+        "publish_msg_per_s": 11201.2,
+        "consume_s": 0.0649,
+        "consume_msg_per_s": 30808.2,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.443,
+          "p95_ms": 0.714,
+          "p99_ms": 0.945,
+          "mean_ms": 0.48,
+          "iqr_ms": 0.158
+        }
+      }
+    ],
+    "startup_s": 5.248,
+    "shutdown_s": 4.477,
+    "idle_stats": {
+      "runner": {
+        "ram_mib": 0.43,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 33.87,
+        "cpu_pct": 2.77
+      },
+      "nats": {
+        "ram_mib": 22.1,
+        "cpu_pct": 2.21
+      },
+      "synth-api": {
+        "ram_mib": 40.31,
+        "cpu_pct": 17.97
+      }
+    },
+    "disk_bytes": {
+      "postgres": 47852063,
+      "nats": 20480
+    }
+  },
+  "postgres": {
+    "broker": "postgres",
+    "cases": [
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=off",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.1628,
+        "publish_msg_per_s": 6140.9,
+        "consume_s": 0.0373,
+        "consume_msg_per_s": 26781.3,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 0.572,
+          "p95_ms": 1.0,
+          "p99_ms": 1.171,
+          "mean_ms": 0.639,
+          "iqr_ms": 0.197
+        },
+        "wal_delta_bytes": 2214008,
+        "table_bytes_peak": 2646016
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.8935,
+        "publish_msg_per_s": 1119.2,
+        "consume_s": 0.0552,
+        "consume_msg_per_s": 18116.2,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.063,
+          "p95_ms": 3.908,
+          "p99_ms": 5.267,
+          "mean_ms": 2.358,
+          "iqr_ms": 0.659
+        },
+        "wal_delta_bytes": 2804184,
+        "table_bytes_peak": 2646016
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 256,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.8641,
+        "publish_msg_per_s": 1157.3,
+        "consume_s": 0.053,
+        "consume_msg_per_s": 18883.7,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.985,
+          "p95_ms": 3.458,
+          "p99_ms": 4.345,
+          "mean_ms": 2.181,
+          "iqr_ms": 0.74
+        },
+        "wal_delta_bytes": 1129464,
+        "table_bytes_peak": 770048
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 0.8899,
+        "publish_msg_per_s": 1123.7,
+        "consume_s": 0.0518,
+        "consume_msg_per_s": 19294.1,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.748,
+          "p95_ms": 2.977,
+          "p99_ms": 3.919,
+          "mean_ms": 1.916,
+          "iqr_ms": 0.358
+        },
+        "wal_delta_bytes": 2804200,
+        "table_bytes_peak": 2646016
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 10240,
+        "producers": 1,
+        "consumed": 1000,
+        "publish_s": 1.0441,
+        "publish_msg_per_s": 957.8,
+        "consume_s": 0.0624,
+        "consume_msg_per_s": 16019.0,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.664,
+          "p95_ms": 3.443,
+          "p99_ms": 3.831,
+          "mean_ms": 2.701,
+          "iqr_ms": 0.715
+        },
+        "wal_delta_bytes": 845776,
+        "table_bytes_peak": 483328
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 300,
+        "size_bytes": 102400,
+        "producers": 1,
+        "consumed": 300,
+        "publish_s": 0.6653,
+        "publish_msg_per_s": 450.9,
+        "consume_s": 0.026,
+        "consume_msg_per_s": 11557.1,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 3.827,
+          "p95_ms": 5.473,
+          "p99_ms": 7.044,
+          "mean_ms": 4.006,
+          "iqr_ms": 0.828
+        },
+        "wal_delta_bytes": 1126216,
+        "table_bytes_peak": 1294336
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 100,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 100,
+        "publish_s": 0.1112,
+        "publish_msg_per_s": 899.6,
+        "consume_s": 0.009,
+        "consume_msg_per_s": 11113.9,
+        "rtt_latency": {
+          "n": 100,
+          "p50_ms": 2.416,
+          "p95_ms": 3.554,
+          "p99_ms": 5.256,
+          "mean_ms": 2.612,
+          "iqr_ms": 0.509
+        },
+        "wal_delta_bytes": 410472,
+        "table_bytes_peak": 458752
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 5000,
+        "size_bytes": 1024,
+        "producers": 1,
+        "consumed": 5000,
+        "publish_s": 5.1735,
+        "publish_msg_per_s": 966.5,
+        "consume_s": 0.3985,
+        "consume_msg_per_s": 12547.8,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.823,
+          "p95_ms": 2.619,
+          "p99_ms": 2.89,
+          "mean_ms": 1.936,
+          "iqr_ms": 0.475
+        },
+        "wal_delta_bytes": 13090720,
+        "table_bytes_peak": 11943936
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 2,
+        "consumed": 1000,
+        "publish_s": 0.7693,
+        "publish_msg_per_s": 1299.9,
+        "consume_s": 0.0589,
+        "consume_msg_per_s": 16990.5,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 1.895,
+          "p95_ms": 2.87,
+          "p99_ms": 5.218,
+          "mean_ms": 2.095,
+          "iqr_ms": 0.281
+        },
+        "wal_delta_bytes": 2747408,
+        "table_bytes_peak": 2588672
+      },
+      {
+        "broker": "postgres_skip_locked_queue",
+        "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+        "durability": "synchronous_commit=on",
+        "n_msgs": 1000,
+        "size_bytes": 1024,
+        "producers": 4,
+        "consumed": 1000,
+        "publish_s": 0.4011,
+        "publish_msg_per_s": 2493.1,
+        "consume_s": 0.0589,
+        "consume_msg_per_s": 16980.0,
+        "rtt_latency": {
+          "n": 150,
+          "p50_ms": 2.258,
+          "p95_ms": 3.65,
+          "p99_ms": 4.528,
+          "mean_ms": 2.504,
+          "iqr_ms": 0.632
+        },
+        "wal_delta_bytes": 2904912,
+        "table_bytes_peak": 2613248
+      }
+    ],
+    "startup_s": 6.233,
+    "shutdown_s": 4.973,
+    "idle_stats": {
+      "runner": {
+        "ram_mib": 0.46,
+        "cpu_pct": 0.0
+      },
+      "postgres": {
+        "ram_mib": 32.13,
+        "cpu_pct": 2.75
+      },
+      "synth-api": {
+        "ram_mib": 39.7,
+        "cpu_pct": 19.23
+      }
+    },
+    "disk_bytes": {
+      "postgres": 81537567
+    }
+  }
+}

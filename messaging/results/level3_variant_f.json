@@ -1,0 +1,251 @@
+{
+  "variant": "variant_f",
+  "ui_browser_test": "NOT_EXECUTED (API via Caddy reverse proxy tested directly; no browser rendering claimed)",
+  "jobs_submitted": 26,
+  "jobs_completed": 26,
+  "drain_time_s": 1.985,
+  "api_idle": {
+    "crud_read": {
+      "n": 15,
+      "p50_ms": 6.49,
+      "p95_ms": 7.568,
+      "p99_ms": 9.186,
+      "mean_ms": 6.55
+    },
+    "project_save": {
+      "n": 15,
+      "p50_ms": 8.301,
+      "p95_ms": 10.145,
+      "p99_ms": 14.0,
+      "mean_ms": 8.552
+    },
+    "neo4j_graph_read": {
+      "n": 15,
+      "p50_ms": 23.348,
+      "p95_ms": 64.398,
+      "p99_ms": 991.022,
+      "mean_ms": 93.641
+    }
+  },
+  "api_under_load": {
+    "crud_read": {
+      "n": 41,
+      "p50_ms": 6.939,
+      "p95_ms": 8.948,
+      "p99_ms": 9.655,
+      "mean_ms": 6.639
+    },
+    "project_save": {
+      "n": 41,
+      "p50_ms": 7.859,
+      "p95_ms": 10.119,
+      "p99_ms": 10.893,
+      "mean_ms": 7.702
+    },
+    "neo4j_graph_read": {
+      "n": 41,
+      "p50_ms": 18.194,
+      "p95_ms": 23.81,
+      "p99_ms": 26.769,
+      "mean_ms": 18.371
+    },
+    "job_submit_202": {
+      "n": 26,
+      "p50_ms": 27.564,
+      "p95_ms": 67.081,
+      "p99_ms": 84.923,
+      "mean_ms": 33.395
+    }
+  },
+  "interactive_job_e2e": {
+    "n": 8,
+    "p50_ms": 663.653,
+    "p95_ms": 1071.547,
+    "p99_ms": 1071.547,
+    "mean_ms": 645.076
+  },
+  "heavy_simulation_e2e": {
+    "n": 6,
+    "p50_ms": 1730.589,
+    "p95_ms": 3287.524,
+    "p99_ms": 3287.524,
+    "mean_ms": 2453.311
+  },
+  "pg_impact": {
+    "connections_before": 7,
+    "connections_after": 13,
+    "wal_delta_bytes": 305048,
+    "tables_after": [
+      {
+        "relname": "procrastinate_jobs",
+        "total_bytes": 188416,
+        "n_live_tup": 20,
+        "n_dead_tup": 26,
+        "n_tup_ins": 20,
+        "n_tup_upd": 26,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "bench_jobs",
+        "total_bytes": 172032,
+        "n_live_tup": 2,
+        "n_dead_tup": 28,
+        "n_tup_ins": 26,
+        "n_tup_upd": 55,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "bench_job_results",
+        "total_bytes": 98304,
+        "n_live_tup": 14,
+        "n_dead_tup": 0,
+        "n_tup_ins": 14,
+        "n_tup_upd": 0,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "bench_sync_items",
+        "total_bytes": 98304,
+        "n_live_tup": 60,
+        "n_dead_tup": 0,
+        "n_tup_ins": 60,
+        "n_tup_upd": 0,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "bench_job_events",
+        "total_bytes": 81920,
+        "n_live_tup": 28,
+        "n_dead_tup": 0,
+        "n_tup_ins": 55,
+        "n_tup_upd": 0,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "procrastinate_events",
+        "total_bytes": 40960,
+        "n_live_tup": 46,
+        "n_dead_tup": 0,
+        "n_tup_ins": 46,
+        "n_tup_upd": 0,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "procrastinate_workers",
+        "total_bytes": 40960,
+        "n_live_tup": 1,
+        "n_dead_tup": 5,
+        "n_tup_ins": 1,
+        "n_tup_upd": 5,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "bench_projects",
+        "total_bytes": 32768,
+        "n_live_tup": 1,
+        "n_dead_tup": 51,
+        "n_tup_ins": 1,
+        "n_tup_upd": 51,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      },
+      {
+        "relname": "procrastinate_periodic_defers",
+        "total_bytes": 24576,
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "n_tup_ins": 0,
+        "n_tup_upd": 0,
+        "n_tup_del": 0,
+        "autovacuum_count": 0,
+        "vacuum_count": 0
+      }
+    ],
+    "locks_after": [
+      {
+        "mode": "AccessShareLock",
+        "granted": true,
+        "cnt": 1
+      }
+    ]
+  },
+  "full_stack_resources": {
+    "startup_s": 45.416,
+    "shutdown_s": 5.461,
+    "idle_stats": {
+      "caddy": {
+        "ram_mib": 12.1,
+        "cpu_pct": 0.0
+      },
+      "api": {
+        "ram_mib": 93.11,
+        "cpu_pct": 25.43
+      },
+      "runner": {
+        "ram_mib": 0.48,
+        "cpu_pct": 0.0
+      },
+      "worker-f": {
+        "ram_mib": 44.49,
+        "cpu_pct": 1.51
+      },
+      "postgres": {
+        "ram_mib": 44.81,
+        "cpu_pct": 6.08
+      },
+      "synth-api": {
+        "ram_mib": 40.03,
+        "cpu_pct": 22.56
+      },
+      "neo4j": {
+        "ram_mib": 444.3,
+        "cpu_pct": 6.24
+      }
+    },
+    "peak_stats": {
+      "sample_count": 2,
+      "peak_ram_mib": {
+        "caddy": 14.44,
+        "api": 102.7,
+        "runner": 39.39,
+        "worker-f": 93.3,
+        "postgres": 69.43,
+        "synth-api": 39.79,
+        "neo4j": 449.9
+      },
+      "avg_cpu_pct": {
+        "caddy": 2.87,
+        "api": 38.87,
+        "runner": 40.03,
+        "worker-f": 52.54,
+        "postgres": 24.02,
+        "synth-api": 31.8,
+        "neo4j": 20.32
+      },
+      "peak_cpu_pct": {
+        "caddy": 5.74,
+        "api": 48.38,
+        "runner": 70.38,
+        "worker-f": 103.6,
+        "postgres": 33.68,
+        "synth-api": 35.1,
+        "neo4j": 39.17
+      }
+    }
+  }
+}

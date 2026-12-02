@@ -1,0 +1,72 @@
+{
+  "variant": "variant_c",
+  "scenarios_total": 8,
+  "scenarios_passed": 8,
+  "scenarios": {
+    "retry_and_error_classification": {
+      "passed": true,
+      "transient_status": "Completed",
+      "transient_attempts": 3,
+      "permanent_status": "Failed",
+      "permanent_attempts": 1,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "duplicate_delivery_idempotency": {
+      "passed": true,
+      "delivery_count": 2,
+      "result_rows": 1,
+      "duplicate_side_effects": 0,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 4,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "malformed_poison_message": {
+      "passed": true,
+      "worker_survived_and_processed_canary": true
+    },
+    "timeout_enforcement": {
+      "passed": true,
+      "status": "Timed Out"
+    },
+    "memory_limit_enforcement": {
+      "passed": true,
+      "status": "Resource Limit Reached"
+    },
+    "active_cancellation": {
+      "passed": true,
+      "started_running_before_cancel": true,
+      "cancel_to_stop_ms": 30.73,
+      "status": "Cancelled",
+      "sibling_completed_unaffected": true,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 4,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "crash_before_write_recovery": {
+      "passed": true,
+      "recovered_natively_by_broker": false,
+      "recovered_via_jm_reconciler": true,
+      "recovery_time_s": 30.19,
+      "final_status": "Completed",
+      "attempts": 2
+    },
+    "crash_after_write_before_ack": {
+      "passed": true,
+      "final_status": "Completed",
+      "delivery_count": 1,
+      "result_rows": 1,
+      "duplicate_side_effects": 0
+    }
+  }
+}

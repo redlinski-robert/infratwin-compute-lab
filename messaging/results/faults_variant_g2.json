@@ -1,0 +1,84 @@
+{
+  "variant": "variant_g2",
+  "scenarios_total": 9,
+  "scenarios_passed": 9,
+  "scenarios": {
+    "retry_and_error_classification": {
+      "passed": true,
+      "transient_status": "Completed",
+      "transient_attempts": 3,
+      "permanent_status": "Failed",
+      "permanent_attempts": 1,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 6,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "duplicate_delivery_idempotency": {
+      "passed": true,
+      "delivery_count": 2,
+      "result_rows": 1,
+      "duplicate_side_effects": 0,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 4,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "malformed_poison_message": {
+      "passed": true,
+      "worker_survived_and_processed_canary": true
+    },
+    "timeout_enforcement": {
+      "passed": true,
+      "status": "Timed Out"
+    },
+    "memory_limit_enforcement": {
+      "passed": true,
+      "status": "Resource Limit Reached"
+    },
+    "active_cancellation": {
+      "passed": true,
+      "started_running_before_cancel": true,
+      "cancel_to_stop_ms": 24.42,
+      "status": "Cancelled",
+      "sibling_completed_unaffected": true,
+      "oracle": {
+        "passed": true,
+        "checks_passed": 4,
+        "checks_failed": 0,
+        "failures": []
+      }
+    },
+    "crash_before_write_recovery": {
+      "passed": true,
+      "recovered_natively_by_broker": false,
+      "recovered_via_jm_reconciler": true,
+      "recovery_time_s": 30.5,
+      "final_status": "Completed",
+      "attempts": 2
+    },
+    "crash_after_write_before_ack": {
+      "passed": true,
+      "final_status": "Completed",
+      "delivery_count": 1,
+      "result_rows": 1,
+      "duplicate_side_effects": 0
+    },
+    "variant_g_routing_and_namespace": {
+      "passed": true,
+      "bad_route_rejected": true,
+      "namespace_isolation": {
+        "total_keys": 8,
+        "dramatiq_keys": 4,
+        "taskiq_keys": 4,
+        "overlapping_keys": 0,
+        "other_keys": [],
+        "isolated": true
+      }
+    }
+  }
+}

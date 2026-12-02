@@ -1,0 +1,254 @@
+{
+  "broker": "postgres",
+  "cases": [
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=off",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.1628,
+      "publish_msg_per_s": 6140.9,
+      "consume_s": 0.0373,
+      "consume_msg_per_s": 26781.3,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 0.572,
+        "p95_ms": 1.0,
+        "p99_ms": 1.171,
+        "mean_ms": 0.639,
+        "iqr_ms": 0.197
+      },
+      "wal_delta_bytes": 2214008,
+      "table_bytes_peak": 2646016
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.8935,
+      "publish_msg_per_s": 1119.2,
+      "consume_s": 0.0552,
+      "consume_msg_per_s": 18116.2,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.063,
+        "p95_ms": 3.908,
+        "p99_ms": 5.267,
+        "mean_ms": 2.358,
+        "iqr_ms": 0.659
+      },
+      "wal_delta_bytes": 2804184,
+      "table_bytes_peak": 2646016
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 256,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.8641,
+      "publish_msg_per_s": 1157.3,
+      "consume_s": 0.053,
+      "consume_msg_per_s": 18883.7,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 1.985,
+        "p95_ms": 3.458,
+        "p99_ms": 4.345,
+        "mean_ms": 2.181,
+        "iqr_ms": 0.74
+      },
+      "wal_delta_bytes": 1129464,
+      "table_bytes_peak": 770048
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.8899,
+      "publish_msg_per_s": 1123.7,
+      "consume_s": 0.0518,
+      "consume_msg_per_s": 19294.1,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 1.748,
+        "p95_ms": 2.977,
+        "p99_ms": 3.919,
+        "mean_ms": 1.916,
+        "iqr_ms": 0.358
+      },
+      "wal_delta_bytes": 2804200,
+      "table_bytes_peak": 2646016
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 10240,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 1.0441,
+      "publish_msg_per_s": 957.8,
+      "consume_s": 0.0624,
+      "consume_msg_per_s": 16019.0,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.664,
+        "p95_ms": 3.443,
+        "p99_ms": 3.831,
+        "mean_ms": 2.701,
+        "iqr_ms": 0.715
+      },
+      "wal_delta_bytes": 845776,
+      "table_bytes_peak": 483328
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 300,
+      "size_bytes": 102400,
+      "producers": 1,
+      "consumed": 300,
+      "publish_s": 0.6653,
+      "publish_msg_per_s": 450.9,
+      "consume_s": 0.026,
+      "consume_msg_per_s": 11557.1,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 3.827,
+        "p95_ms": 5.473,
+        "p99_ms": 7.044,
+        "mean_ms": 4.006,
+        "iqr_ms": 0.828
+      },
+      "wal_delta_bytes": 1126216,
+      "table_bytes_peak": 1294336
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 100,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 100,
+      "publish_s": 0.1112,
+      "publish_msg_per_s": 899.6,
+      "consume_s": 0.009,
+      "consume_msg_per_s": 11113.9,
+      "rtt_latency": {
+        "n": 100,
+        "p50_ms": 2.416,
+        "p95_ms": 3.554,
+        "p99_ms": 5.256,
+        "mean_ms": 2.612,
+        "iqr_ms": 0.509
+      },
+      "wal_delta_bytes": 410472,
+      "table_bytes_peak": 458752
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 5000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 5000,
+      "publish_s": 5.1735,
+      "publish_msg_per_s": 966.5,
+      "consume_s": 0.3985,
+      "consume_msg_per_s": 12547.8,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 1.823,
+        "p95_ms": 2.619,
+        "p99_ms": 2.89,
+        "mean_ms": 1.936,
+        "iqr_ms": 0.475
+      },
+      "wal_delta_bytes": 13090720,
+      "table_bytes_peak": 11943936
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 2,
+      "consumed": 1000,
+      "publish_s": 0.7693,
+      "publish_msg_per_s": 1299.9,
+      "consume_s": 0.0589,
+      "consume_msg_per_s": 16990.5,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 1.895,
+        "p95_ms": 2.87,
+        "p99_ms": 5.218,
+        "mean_ms": 2.095,
+        "iqr_ms": 0.281
+      },
+      "wal_delta_bytes": 2747408,
+      "table_bytes_peak": 2588672
+    },
+    {
+      "broker": "postgres_skip_locked_queue",
+      "semantic_note": "Relational ACID table with FOR UPDATE SKIP LOCKED + WAL (not a dedicated standalone broker)",
+      "durability": "synchronous_commit=on",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 4,
+      "consumed": 1000,
+      "publish_s": 0.4011,
+      "publish_msg_per_s": 2493.1,
+      "consume_s": 0.0589,
+      "consume_msg_per_s": 16980.0,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.258,
+        "p95_ms": 3.65,
+        "p99_ms": 4.528,
+        "mean_ms": 2.504,
+        "iqr_ms": 0.632
+      },
+      "wal_delta_bytes": 2904912,
+      "table_bytes_peak": 2613248
+    }
+  ],
+  "startup_s": 6.233,
+  "shutdown_s": 4.973,
+  "idle_stats": {
+    "runner": {
+      "ram_mib": 0.46,
+      "cpu_pct": 0.0
+    },
+    "postgres": {
+      "ram_mib": 32.13,
+      "cpu_pct": 2.75
+    },
+    "synth-api": {
+      "ram_mib": 39.7,
+      "cpu_pct": 19.23
+    }
+  },
+  "disk_bytes": {
+    "postgres": 81537567
+  }
+}

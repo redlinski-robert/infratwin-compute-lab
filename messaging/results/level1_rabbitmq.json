@@ -1,0 +1,229 @@
+{
+  "broker": "rabbitmq",
+  "cases": [
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "non_durable",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 0.0762,
+      "publish_msg_per_s": 13116.0,
+      "consume_s": 1.0986,
+      "consume_msg_per_s": 910.3,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 0.79,
+        "p95_ms": 1.119,
+        "p99_ms": 55.8,
+        "mean_ms": 1.92,
+        "iqr_ms": 0.236
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 4.1158,
+      "publish_msg_per_s": 243.0,
+      "consume_s": 0.4351,
+      "consume_msg_per_s": 2298.5,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 4.127,
+        "p95_ms": 9.997,
+        "p99_ms": 11.471,
+        "mean_ms": 4.929,
+        "iqr_ms": 1.92
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 256,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 3.7438,
+      "publish_msg_per_s": 267.1,
+      "consume_s": 0.2686,
+      "consume_msg_per_s": 3722.6,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.542,
+        "p95_ms": 4.626,
+        "p99_ms": 6.163,
+        "mean_ms": 2.786,
+        "iqr_ms": 0.801
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 4.9151,
+      "publish_msg_per_s": 203.5,
+      "consume_s": 0.3746,
+      "consume_msg_per_s": 2669.8,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.606,
+        "p95_ms": 4.052,
+        "p99_ms": 4.764,
+        "mean_ms": 2.781,
+        "iqr_ms": 0.498
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 10240,
+      "producers": 1,
+      "consumed": 1000,
+      "publish_s": 4.1133,
+      "publish_msg_per_s": 243.1,
+      "consume_s": 0.3254,
+      "consume_msg_per_s": 3072.9,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.391,
+        "p95_ms": 3.917,
+        "p99_ms": 4.956,
+        "mean_ms": 2.641,
+        "iqr_ms": 0.574
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 300,
+      "size_bytes": 102400,
+      "producers": 1,
+      "consumed": 300,
+      "publish_s": 0.8014,
+      "publish_msg_per_s": 374.3,
+      "consume_s": 0.4186,
+      "consume_msg_per_s": 716.7,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 3.269,
+        "p95_ms": 47.902,
+        "p99_ms": 54.386,
+        "mean_ms": 6.138,
+        "iqr_ms": 1.467
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 100,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 100,
+      "publish_s": 0.2407,
+      "publish_msg_per_s": 415.4,
+      "consume_s": 0.0309,
+      "consume_msg_per_s": 3239.3,
+      "rtt_latency": {
+        "n": 100,
+        "p50_ms": 3.036,
+        "p95_ms": 7.164,
+        "p99_ms": 10.014,
+        "mean_ms": 3.591,
+        "iqr_ms": 1.378
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 5000,
+      "size_bytes": 1024,
+      "producers": 1,
+      "consumed": 5000,
+      "publish_s": 25.8963,
+      "publish_msg_per_s": 193.1,
+      "consume_s": 3.5144,
+      "consume_msg_per_s": 1422.7,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 3.527,
+        "p95_ms": 45.972,
+        "p99_ms": 55.996,
+        "mean_ms": 6.747,
+        "iqr_ms": 1.219
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 2,
+      "consumed": 1000,
+      "publish_s": 2.3012,
+      "publish_msg_per_s": 434.5,
+      "consume_s": 1.5987,
+      "consume_msg_per_s": 625.5,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 3.738,
+        "p95_ms": 8.348,
+        "p99_ms": 55.46,
+        "mean_ms": 6.228,
+        "iqr_ms": 1.307
+      }
+    },
+    {
+      "broker": "rabbitmq_classic",
+      "durability": "durable_confirms",
+      "n_msgs": 1000,
+      "size_bytes": 1024,
+      "producers": 4,
+      "consumed": 1000,
+      "publish_s": 1.1367,
+      "publish_msg_per_s": 879.8,
+      "consume_s": 0.349,
+      "consume_msg_per_s": 2864.9,
+      "rtt_latency": {
+        "n": 150,
+        "p50_ms": 2.804,
+        "p95_ms": 4.574,
+        "p99_ms": 49.099,
+        "mean_ms": 3.779,
+        "iqr_ms": 0.953
+      }
+    }
+  ],
+  "startup_s": 30.743,
+  "shutdown_s": 4.325,
+  "idle_stats": {
+    "runner": {
+      "ram_mib": 0.44,
+      "cpu_pct": 0.0
+    },
+    "rabbitmq": {
+      "ram_mib": 178.45,
+      "cpu_pct": 27.24
+    },
+    "postgres": {
+      "ram_mib": 31.01,
+      "cpu_pct": 3.1
+    },
+    "synth-api": {
+      "ram_mib": 45.16,
+      "cpu_pct": 16.14
+    }
+  },
+  "disk_bytes": {
+    "postgres": 48086723,
+    "rabbitmq": 7865042
+  }
+}

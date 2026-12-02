@@ -1,0 +1,913 @@
+{
+  "frozen_weights_pct": {
+    "ram_utilization": 20.0,
+    "reliability_recovery": 20.0,
+    "e2e_performance": 15.0,
+    "cpu_utilization": 10.0,
+    "deployment_maintenance": 10.0,
+    "isolation_cancellation": 8.0,
+    "priorities_responsiveness": 7.0,
+    "dotnet_integration": 5.0,
+    "monitoring": 3.0,
+    "startup_shutdown": 2.0
+  },
+  "hard_gates": {
+    "variant_a": {
+      "all_passed": true,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "PASS",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_b": {
+      "all_passed": false,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "FAIL_UNVERIFIED_PG_CANCEL",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_c": {
+      "all_passed": true,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "PASS",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_d": {
+      "all_passed": true,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "PASS",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_e": {
+      "all_passed": true,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "PASS",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_f": {
+      "all_passed": false,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "FAIL_UNVERIFIED_PG_CANCEL",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    },
+    "variant_g2": {
+      "all_passed": true,
+      "gates": {
+        "G-01_local_first": "PASS",
+        "G-02_single_node": "PASS",
+        "G-03_durable_restart": "PASS",
+        "G-04_crash_recovery": "PASS",
+        "G-05_zero_duplicate_effects": "PASS",
+        "G-06_cancellable_heavy_compute": "PASS",
+        "G-07_ram_budget_le_768mib": "PASS",
+        "G-08_osi_license": "PASS",
+        "G-09_security_baseline": "PASS"
+      }
+    }
+  },
+  "eligible_variants": [
+    "variant_a",
+    "variant_c",
+    "variant_d",
+    "variant_e",
+    "variant_g2"
+  ],
+  "scores_by_variant": {
+    "variant_a": {
+      "ram_utilization": 4.277,
+      "reliability_recovery": 4.224,
+      "e2e_performance": 4.559,
+      "cpu_utilization": 4.165,
+      "deployment_maintenance": 4.4,
+      "isolation_cancellation": 4.8,
+      "priorities_responsiveness": 2.803,
+      "dotnet_integration": 3.6,
+      "monitoring": 3.4,
+      "startup_shutdown": 4.03
+    },
+    "variant_b": {
+      "ram_utilization": 4.554,
+      "reliability_recovery": 4.48,
+      "e2e_performance": 2.392,
+      "cpu_utilization": 4.339,
+      "deployment_maintenance": 4.0,
+      "isolation_cancellation": 2.6,
+      "priorities_responsiveness": 4.547,
+      "dotnet_integration": 2.3,
+      "monitoring": 3.3,
+      "startup_shutdown": 4.111
+    },
+    "variant_c": {
+      "ram_utilization": 4.027,
+      "reliability_recovery": 4.227,
+      "e2e_performance": 4.147,
+      "cpu_utilization": 4.415,
+      "deployment_maintenance": 3.8,
+      "isolation_cancellation": 4.8,
+      "priorities_responsiveness": 4.454,
+      "dotnet_integration": 3.9,
+      "monitoring": 3.4,
+      "startup_shutdown": 4.013
+    },
+    "variant_d": {
+      "ram_utilization": 2.525,
+      "reliability_recovery": 5.0,
+      "e2e_performance": 4.371,
+      "cpu_utilization": 1.446,
+      "deployment_maintenance": 3.2,
+      "isolation_cancellation": 4.9,
+      "priorities_responsiveness": 3.736,
+      "dotnet_integration": 4.7,
+      "monitoring": 5.0,
+      "startup_shutdown": 2.288
+    },
+    "variant_e": {
+      "ram_utilization": 3.489,
+      "reliability_recovery": 5.0,
+      "e2e_performance": 3.888,
+      "cpu_utilization": 4.449,
+      "deployment_maintenance": 3.1,
+      "isolation_cancellation": 4.838,
+      "priorities_responsiveness": 4.833,
+      "dotnet_integration": 4.8,
+      "monitoring": 4.2,
+      "startup_shutdown": 4.038
+    },
+    "variant_f": {
+      "ram_utilization": 5.0,
+      "reliability_recovery": 3.319,
+      "e2e_performance": 3.442,
+      "cpu_utilization": 5.0,
+      "deployment_maintenance": 4.5,
+      "isolation_cancellation": 2.0,
+      "priorities_responsiveness": 3.819,
+      "dotnet_integration": 2.8,
+      "monitoring": 4.1,
+      "startup_shutdown": 4.59
+    },
+    "variant_g2": {
+      "ram_utilization": 3.36,
+      "reliability_recovery": 4.224,
+      "e2e_performance": 4.613,
+      "cpu_utilization": 4.45,
+      "deployment_maintenance": 2.1,
+      "isolation_cancellation": 5.0,
+      "priorities_responsiveness": 3.298,
+      "dotnet_integration": 3.8,
+      "monitoring": 2.4,
+      "startup_shutdown": 4.114
+    }
+  },
+  "baseline_weighted_scores": {
+    "variant_a": 4.1834,
+    "variant_b": 3.822,
+    "variant_c": 4.1674,
+    "variant_d": 3.7095,
+    "variant_e": 4.208,
+    "variant_f": 3.9122,
+    "variant_g2": 3.8389
+  },
+  "baseline_ranking_eligible": [
+    {
+      "variant": "variant_e",
+      "score": 4.208
+    },
+    {
+      "variant": "variant_a",
+      "score": 4.1834
+    },
+    {
+      "variant": "variant_c",
+      "score": 4.1674
+    },
+    {
+      "variant": "variant_g2",
+      "score": 3.8389
+    },
+    {
+      "variant": "variant_d",
+      "score": 3.7095
+    }
+  ],
+  "baseline_ranking_all_unfiltered": [
+    {
+      "variant": "variant_e",
+      "score": 4.208
+    },
+    {
+      "variant": "variant_a",
+      "score": 4.1834
+    },
+    {
+      "variant": "variant_c",
+      "score": 4.1674
+    },
+    {
+      "variant": "variant_f",
+      "score": 3.9122
+    },
+    {
+      "variant": "variant_g2",
+      "score": 3.8389
+    },
+    {
+      "variant": "variant_b",
+      "score": 3.822
+    },
+    {
+      "variant": "variant_d",
+      "score": 3.7095
+    }
+  ],
+  "baseline_winner": "variant_e",
+  "baseline_margin": 0.0246,
+  "oat_pm20_cases": 20,
+  "oat_pm20_flips": 4,
+  "oat_flip_criteria": [
+    "deployment_maintenance",
+    "priorities_responsiveness",
+    "ram_utilization",
+    "reliability_recovery"
+  ],
+  "monte_carlo_10k_weight_pm20_wins": {
+    "variant_a": 2653,
+    "variant_c": 0,
+    "variant_d": 0,
+    "variant_e": 7347,
+    "variant_g2": 0
+  },
+  "monte_carlo_10k_min_margin": 0.0,
+  "monte_carlo_10k_median_margin": 0.0303,
+  "monte_carlo_10k_weight_plus_uncertainty_wins": {
+    "variant_a": 3251,
+    "variant_c": 1292,
+    "variant_d": 0,
+    "variant_e": 5457,
+    "variant_g2": 0
+  },
+  "stakeholder_profiles": {
+    "Minimal Desktop": {
+      "eligible_winner": "variant_a",
+      "eligible_margin": 0.147,
+      "eligible_ranking": [
+        {
+          "variant": "variant_a",
+          "score": 4.2554
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1084
+        },
+        {
+          "variant": "variant_e",
+          "score": 3.9688
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.6193
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.3347
+        }
+      ],
+      "raw_unfiltered_ranking": [
+        {
+          "variant": "variant_a",
+          "score": 4.2554
+        },
+        {
+          "variant": "variant_f",
+          "score": 4.2447
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1084
+        },
+        {
+          "variant": "variant_b",
+          "score": 4.0677
+        },
+        {
+          "variant": "variant_e",
+          "score": 3.9688
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.6193
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.3347
+        }
+      ]
+    },
+    "Balanced Desktop (Baseline)": {
+      "eligible_winner": "variant_e",
+      "eligible_margin": 0.0246,
+      "eligible_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.208
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.1834
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1674
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.8389
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.7095
+        }
+      ],
+      "raw_unfiltered_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.208
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.1834
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1674
+        },
+        {
+          "variant": "variant_f",
+          "score": 3.9122
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.8389
+        },
+        {
+          "variant": "variant_b",
+          "score": 3.822
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.7095
+        }
+      ]
+    },
+    "Heavy Simulation": {
+      "eligible_winner": "variant_e",
+      "eligible_margin": 0.0095,
+      "eligible_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.279
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.2695
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.2582
+        },
+        {
+          "variant": "variant_g2",
+          "score": 4.1473
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.7182
+        }
+      ],
+      "raw_unfiltered_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.279
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.2695
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.2582
+        },
+        {
+          "variant": "variant_g2",
+          "score": 4.1473
+        },
+        {
+          "variant": "variant_f",
+          "score": 3.7668
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.7182
+        },
+        {
+          "variant": "variant_b",
+          "score": 3.6118
+        }
+      ]
+    },
+    "Integration Intensive": {
+      "eligible_winner": "variant_e",
+      "eligible_margin": 0.1816,
+      "eligible_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.3571
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1755
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.0198
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.9282
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.8924
+        }
+      ],
+      "raw_unfiltered_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.3571
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1755
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.0198
+        },
+        {
+          "variant": "variant_d",
+          "score": 3.9282
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.8924
+        },
+        {
+          "variant": "variant_f",
+          "score": 3.7389
+        },
+        {
+          "variant": "variant_b",
+          "score": 3.6772
+        }
+      ]
+    },
+    "Shared Workspace": {
+      "eligible_winner": "variant_e",
+      "eligible_margin": 0.2014,
+      "eligible_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.3996
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1982
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.0865
+        },
+        {
+          "variant": "variant_d",
+          "score": 4.0843
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.9275
+        }
+      ],
+      "raw_unfiltered_ranking": [
+        {
+          "variant": "variant_e",
+          "score": 4.3996
+        },
+        {
+          "variant": "variant_c",
+          "score": 4.1982
+        },
+        {
+          "variant": "variant_a",
+          "score": 4.0865
+        },
+        {
+          "variant": "variant_d",
+          "score": 4.0843
+        },
+        {
+          "variant": "variant_g2",
+          "score": 3.9275
+        },
+        {
+          "variant": "variant_b",
+          "score": 3.6559
+        },
+        {
+          "variant": "variant_f",
+          "score": 3.6201
+        }
+      ]
+    }
+  },
+  "oat_details": [
+    {
+      "criterion": "ram_utilization",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0585,
+      "scores": {
+        "variant_a": 4.1795,
+        "variant_b": 3.7915,
+        "variant_c": 4.1732,
+        "variant_d": 3.7589,
+        "variant_e": 4.238,
+        "variant_f": 3.8669,
+        "variant_g2": 3.8588
+      }
+    },
+    {
+      "criterion": "ram_utilization",
+      "delta_pct": 20,
+      "winner": "variant_a",
+      "margin": 0.0066,
+      "scores": {
+        "variant_a": 4.187,
+        "variant_b": 3.8502,
+        "variant_c": 4.162,
+        "variant_d": 3.664,
+        "variant_e": 4.1804,
+        "variant_f": 3.9541,
+        "variant_g2": 3.8205
+      }
+    },
+    {
+      "criterion": "reliability_recovery",
+      "delta_pct": -20,
+      "winner": "variant_a",
+      "margin": 0.0067,
+      "scores": {
+        "variant_a": 4.1817,
+        "variant_b": 3.7946,
+        "variant_c": 4.1649,
+        "variant_d": 3.6558,
+        "variant_e": 4.175,
+        "variant_f": 3.9369,
+        "variant_g2": 3.8228
+      }
+    },
+    {
+      "criterion": "reliability_recovery",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0536,
+      "scores": {
+        "variant_a": 4.1849,
+        "variant_b": 3.8473,
+        "variant_c": 4.1697,
+        "variant_d": 3.7592,
+        "variant_e": 4.2385,
+        "variant_f": 3.8894,
+        "variant_g2": 3.8537
+      }
+    },
+    {
+      "criterion": "e2e_performance",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0462,
+      "scores": {
+        "variant_a": 4.1717,
+        "variant_b": 3.8662,
+        "variant_c": 4.168,
+        "variant_d": 3.6891,
+        "variant_e": 4.2179,
+        "variant_f": 3.9268,
+        "variant_g2": 3.8149
+      }
+    },
+    {
+      "criterion": "e2e_performance",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0044,
+      "scores": {
+        "variant_a": 4.1943,
+        "variant_b": 3.7804,
+        "variant_c": 4.1668,
+        "variant_d": 3.7288,
+        "variant_e": 4.1987,
+        "variant_f": 3.8985,
+        "variant_g2": 3.8614
+      }
+    },
+    {
+      "criterion": "cpu_utilization",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0194,
+      "scores": {
+        "variant_a": 4.1837,
+        "variant_b": 3.8115,
+        "variant_c": 4.1623,
+        "variant_d": 3.7557,
+        "variant_e": 4.2031,
+        "variant_f": 3.89,
+        "variant_g2": 3.8264
+      }
+    },
+    {
+      "criterion": "cpu_utilization",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0297,
+      "scores": {
+        "variant_a": 4.183,
+        "variant_b": 3.8321,
+        "variant_c": 4.1722,
+        "variant_d": 3.6651,
+        "variant_e": 4.2127,
+        "variant_f": 3.9336,
+        "variant_g2": 3.8509
+      }
+    },
+    {
+      "criterion": "deployment_maintenance",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0517,
+      "scores": {
+        "variant_a": 4.1789,
+        "variant_b": 3.8184,
+        "variant_c": 4.1749,
+        "variant_d": 3.7199,
+        "variant_e": 4.2306,
+        "variant_f": 3.9002,
+        "variant_g2": 3.8744
+      }
+    },
+    {
+      "criterion": "deployment_maintenance",
+      "delta_pct": 20,
+      "winner": "variant_a",
+      "margin": 0.0013,
+      "scores": {
+        "variant_a": 4.1876,
+        "variant_b": 3.8255,
+        "variant_c": 4.1602,
+        "variant_d": 3.6995,
+        "variant_e": 4.1863,
+        "variant_f": 3.9238,
+        "variant_g2": 3.8048
+      }
+    },
+    {
+      "criterion": "isolation_cancellation",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0245,
+      "scores": {
+        "variant_a": 4.1733,
+        "variant_b": 3.8419,
+        "variant_c": 4.1571,
+        "variant_d": 3.6902,
+        "variant_e": 4.1978,
+        "variant_f": 3.9433,
+        "variant_g2": 3.82
+      }
+    },
+    {
+      "criterion": "isolation_cancellation",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0248,
+      "scores": {
+        "variant_a": 4.1931,
+        "variant_b": 3.8028,
+        "variant_c": 4.1774,
+        "variant_d": 3.7283,
+        "variant_e": 4.2179,
+        "variant_f": 3.8821,
+        "variant_g2": 3.8572
+      }
+    },
+    {
+      "criterion": "priorities_responsiveness",
+      "delta_pct": -20,
+      "winner": "variant_a",
+      "margin": 0.0039,
+      "scores": {
+        "variant_a": 4.203,
+        "variant_b": 3.8117,
+        "variant_c": 4.1633,
+        "variant_d": 3.7092,
+        "variant_e": 4.1991,
+        "variant_f": 3.9136,
+        "variant_g2": 3.8466
+      }
+    },
+    {
+      "criterion": "priorities_responsiveness",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0453,
+      "scores": {
+        "variant_a": 4.1643,
+        "variant_b": 3.832,
+        "variant_c": 4.1713,
+        "variant_d": 3.7099,
+        "variant_e": 4.2166,
+        "variant_f": 3.9109,
+        "variant_g2": 3.8314
+      }
+    },
+    {
+      "criterion": "dotnet_integration",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0127,
+      "scores": {
+        "variant_a": 4.1893,
+        "variant_b": 3.8374,
+        "variant_c": 4.1701,
+        "variant_d": 3.6995,
+        "variant_e": 4.202,
+        "variant_f": 3.9235,
+        "variant_g2": 3.8393
+      }
+    },
+    {
+      "criterion": "dotnet_integration",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0363,
+      "scores": {
+        "variant_a": 4.1776,
+        "variant_b": 3.8069,
+        "variant_c": 4.1647,
+        "variant_d": 3.7193,
+        "variant_e": 4.2139,
+        "variant_f": 3.9012,
+        "variant_g2": 3.8385
+      }
+    },
+    {
+      "criterion": "monitoring",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.02,
+      "scores": {
+        "variant_a": 4.1881,
+        "variant_b": 3.8252,
+        "variant_c": 4.172,
+        "variant_d": 3.7017,
+        "variant_e": 4.2081,
+        "variant_f": 3.9111,
+        "variant_g2": 3.8476
+      }
+    },
+    {
+      "criterion": "monitoring",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0293,
+      "scores": {
+        "variant_a": 4.1787,
+        "variant_b": 3.8189,
+        "variant_c": 4.1628,
+        "variant_d": 3.7172,
+        "variant_e": 4.208,
+        "variant_f": 3.9133,
+        "variant_g2": 3.8303
+      }
+    },
+    {
+      "criterion": "startup_shutdown",
+      "delta_pct": -20,
+      "winner": "variant_e",
+      "margin": 0.0247,
+      "scores": {
+        "variant_a": 4.184,
+        "variant_b": 3.8208,
+        "variant_c": 4.168,
+        "variant_d": 3.7152,
+        "variant_e": 4.2087,
+        "variant_f": 3.9095,
+        "variant_g2": 3.8378
+      }
+    },
+    {
+      "criterion": "startup_shutdown",
+      "delta_pct": 20,
+      "winner": "variant_e",
+      "margin": 0.0246,
+      "scores": {
+        "variant_a": 4.1827,
+        "variant_b": 3.8232,
+        "variant_c": 4.1668,
+        "variant_d": 3.7039,
+        "variant_e": 4.2073,
+        "variant_f": 3.9149,
+        "variant_g2": 3.84
+      }
+    }
+  ],
+  "shared_redis_scenario_weighted_scores": {
+    "variant_a": 4.193,
+    "variant_b": 3.8288,
+    "variant_c": 4.1744,
+    "variant_d": 3.7095,
+    "variant_e": 4.208,
+    "variant_f": 3.9122,
+    "variant_g2": 3.8465
+  },
+  "shared_redis_scenario_winner": "variant_e",
+  "control_variant_a_split_scores": {
+    "ram_utilization": 3.666,
+    "reliability_recovery": 4.224,
+    "e2e_performance": 4.094,
+    "cpu_utilization": 4.284,
+    "deployment_maintenance": 3.8,
+    "isolation_cancellation": 4.8,
+    "priorities_responsiveness": 3.066,
+    "dotnet_integration": 3.6,
+    "monitoring": 3.3,
+    "startup_shutdown": 3.619
+  },
+  "control_variant_a_split_weighted": 3.9505,
+  "category_winners": {
+    "lowest_ram": "variant_f",
+    "lowest_cpu": "variant_f",
+    "highest_throughput": "variant_g2",
+    "lowest_interactive_latency": "variant_e",
+    "best_cpu_bound": "variant_a",
+    "best_io_bound": "variant_c",
+    "best_crash_recovery": "variant_d",
+    "best_prepared_model_cache": "variant_a",
+    "simplest_installation": "variant_f",
+    "best_local_first_overall": "variant_e"
+  }
+}

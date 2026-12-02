@@ -1,0 +1,8 @@
+variant,hard_gates_pass,weighted_total,ram_utilization,reliability_recovery,e2e_performance,cpu_utilization,deployment_maintenance,isolation_cancellation,priorities_responsiveness,dotnet_integration,monitoring,startup_shutdown
+variant_a,True,4.1834,4.277,4.224,4.559,4.165,4.4,4.8,2.803,3.6,3.4,4.03
+variant_b,False,3.822,4.554,4.48,2.392,4.339,4.0,2.6,4.547,2.3,3.3,4.111
+variant_c,True,4.1674,4.027,4.227,4.147,4.415,3.8,4.8,4.454,3.9,3.4,4.013
+variant_d,True,3.7095,2.525,5.0,4.371,1.446,3.2,4.9,3.736,4.7,5.0,2.288
+variant_e,True,4.208,3.489,5.0,3.888,4.449,3.1,4.838,4.833,4.8,4.2,4.038
+variant_f,False,3.9122,5.0,3.319,3.442,5.0,4.5,2.0,3.819,2.8,4.1,4.59
+variant_g2,True,3.8389,3.36,4.224,4.613,4.45,2.1,5.0,3.298,3.8,2.4,4.114
