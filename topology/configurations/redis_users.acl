@@ -1,0 +1,6 @@
+user default off
+user admin_ops on >topoadmin ~* &* +@all
+user local_svc on >topolocal ~infratwin.local ~infratwin.local:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del +keys
+user remote_svc on >toporemote ~infratwin.remote ~infratwin.remote:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del +keys
+user tenant_a_svc on >topotenanta ~infratwin.remote.org_a ~infratwin.remote.org_a:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del
+user tenant_b_svc on >topotenantb ~infratwin.remote.org_b ~infratwin.remote.org_b:* -@all +ping +hello +client|setinfo +client|setname +evalsha +eval +script|load +script|exists +zadd +zrangebyscore +zrem +smembers +sadd +srem +scard +hexists +hset +hget +hmget +hdel +hlen +rpush +lpop +llen +del

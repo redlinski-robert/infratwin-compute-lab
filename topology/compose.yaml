@@ -1,0 +1,846 @@
+name: infratwin-topo-bench
+
+# MSG-BENCH-02 Strictly Isolated Compute Topology & Multi-Tenant Benchmark Environment
+# ZERO public host ports exposed (internal Docker bridge network only).
+# Run strictly ONE topology profile combination at a time via topology/run_orchestrator.py.
+
+networks:
+  topobench_net:
+    driver: bridge
+
+volumes:
+  topobench_pg_data:
+  topobench_redis_central_data:
+  topobench_redis_acl_data:
+  topobench_valkey_data:
+  topobench_redis_local1_data:
+  topobench_redis_local2_data:
+  topobench_redis_local3_data:
+  topobench_rmq_central_data:
+  topobench_rmq_local1_data:
+  topobench_nats_data:
+  topobench_neo4j_data:
+  topobench_local1_state:
+  topobench_local2_state:
+  topobench_local3_state:
+
+x-python-common: &python-common
+  image: infratwin-msg-bench-worker:latest
+  restart: on-failure
+  networks: [topobench_net]
+  volumes:
+    - ..:/app:rw
+  environment: &common-env
+    TOPO_PG_DSN: postgresql://bench:benchpass@postgres:5432/msgbench
+    MSGBENCH_PG_DSN: postgresql://bench:benchpass@postgres:5432/msgbench
+    MSGBENCH_SYNTH_API_URL: http://synth-api:8090
+    TOPO_AUTH_SECRET: topo-bench-ephemeral-hmac-key-2026
+    TOPO_NEO4J_URI: bolt://neo4j:7687
+    TOPO_NEO4J_USER: neo4j
+    TOPO_NEO4J_PASS: toponeo4j
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+
+services:
+  # ==================== SHARED BASE INFRASTRUCTURE ====================
+  postgres:
+    image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    profiles: [base]
+    networks: [topobench_net]
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: benchpass
+      POSTGRES_DB: msgbench
+    command: >
+      postgres
+      -c max_connections=120
+      -c shared_buffers=128MB
+      -c synchronous_commit=on
+      -c wal_level=replica
+      -c track_io_timing=on
+    volumes:
+      - topobench_pg_data:/var/lib/postgresql/data
+    mem_limit: 512m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bench -d msgbench"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  synth-api:
+    <<: *python-common
+    profiles: [base]
+    command: ["uvicorn", "messaging.workloads.synth_api:app", "--host", "0.0.0.0", "--port", "8090", "--log-level", "warning"]
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  net-proxy:
+    <<: *python-common
+    profiles: [base]
+    command: ["python3", "-m", "topology.network_profiles.net_proxy"]
+    environment:
+      <<: *common-env
+      TOPO_PROXY_ROUTES: "18000:gateway:8000,16379:redis-central:6379,16380:redis-local-1:6379,15672:rabbitmq-central:5672,14222:nats-central:4222"
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8474/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  runner:
+    <<: *python-common
+    profiles: [base]
+    command: ["sleep", "infinity"]
+    volumes:
+      - ..:/app:rw
+      - topobench_local1_state:/local1:rw
+      - topobench_local2_state:/local2:rw
+      - topobench_local3_state:/local3:rw
+    mem_limit: 512m
+    cpus: 1.5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      synth-api:
+        condition: service_healthy
+      net-proxy:
+        condition: service_healthy
+
+  # ==================== AUTHENTICATED GATEWAY / CONTROL PLANE ====================
+  gateway:
+    <<: *python-common
+    profiles: [gateway]
+    command: ["uvicorn", "topology.adapters.gateway:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
+    environment:
+      <<: *common-env
+      TOPO_ACTIVE_VARIANT: "${TOPO_ACTIVE_VARIANT:-B1}"
+      TOPO_REMOTE_BROKER_TYPE: "${TOPO_REMOTE_BROKER_TYPE:-redis}"
+      TOPO_REMOTE_BROKER_URL: "${TOPO_REMOTE_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_REMOTE_NAMESPACE: "${TOPO_REMOTE_NAMESPACE:-dramatiq}"
+      TOPO_ROUTING_STYLE: "${TOPO_ROUTING_STYLE:-local_remote}"
+      TOPO_RABBITMQ_MGMT_URL: "${TOPO_RABBITMQ_MGMT_URL:-http://rabbitmq-central:15672/api}"
+      TOPO_NATS_REMOTE_USER: "${TOPO_NATS_REMOTE_USER:-}"
+      TOPO_NATS_REMOTE_PASS: "${TOPO_NATS_REMOTE_PASS:-}"
+      TOPO_NATS_REMOTE_STREAM: "${TOPO_NATS_REMOTE_STREAM:-TOPO_REMOTE_JS}"
+      TOPO_NATS_REMOTE_PREFIX: "${TOPO_NATS_REMOTE_PREFIX:-topo.remote}"
+      TOPO_ENABLE_NEO4J: "${TOPO_ENABLE_NEO4J:-0}"
+    mem_limit: 256m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 1s
+      timeout: 3s
+      retries: 25
+
+  # ==================== FULL-STACK E2E (LEVEL 6) ====================
+  neo4j:
+    image: neo4j:5.26-community@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0
+    profiles: [e2e]
+    networks: [topobench_net]
+    environment:
+      NEO4J_AUTH: neo4j/toponeo4j
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 96m
+    volumes:
+      - topobench_neo4j_data:/data
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:7474 >/dev/null 2>&1 || exit 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 40
+
+  caddy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    profiles: [e2e]
+    networks: [topobench_net]
+    volumes:
+      - ./configurations/Caddyfile:/etc/caddy/Caddyfile:ro
+    mem_limit: 64m
+    cpus: 0.5
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+  # ==================== BROKERS ====================
+  redis-central:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [broker-redis-central]
+    networks: [topobench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_base.conf:/usr/local/etc/redis/redis.conf:ro
+      - topobench_redis_central_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "toporedis", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  redis-acl:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [broker-redis-acl]
+    networks: [topobench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_acl.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./configurations/redis_users.acl:/usr/local/etc/redis/users.acl:ro
+      - topobench_redis_acl_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "redis-cli", "--user", "admin_ops", "--pass", "topoadmin", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  valkey-central:
+    image: valkey/valkey:7.2.11-alpine@sha256:10328d00120dc14fbc87b2ed61b7677ddbb0d011e705361b4788329a0ec69a93
+    profiles: [broker-valkey]
+    networks: [topobench_net]
+    command: ["valkey-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_acl.conf:/usr/local/etc/redis/redis.conf:ro
+      - ./configurations/redis_users.acl:/usr/local/etc/redis/users.acl:ro
+      - topobench_valkey_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "valkey-cli", "--user", "admin_ops", "--pass", "topoadmin", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  redis-local-1:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [broker-redis-local-1]
+    networks: [topobench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_base.conf:/usr/local/etc/redis/redis.conf:ro
+      - topobench_redis_local1_data:/data
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "toporedis", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  redis-local-2:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [broker-redis-local-2]
+    networks: [topobench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_base.conf:/usr/local/etc/redis/redis.conf:ro
+      - topobench_redis_local2_data:/data
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "toporedis", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  redis-local-3:
+    image: redis:7.2-alpine@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335
+    profiles: [broker-redis-local-3]
+    networks: [topobench_net]
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./configurations/redis_base.conf:/usr/local/etc/redis/redis.conf:ro
+      - topobench_redis_local3_data:/data
+    mem_limit: 192m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "toporedis", "ping"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq-central:
+    image: rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
+    profiles: [broker-rabbitmq-central]
+    networks: [topobench_net]
+    environment:
+      RABBITMQ_DEFAULT_USER: bench
+      RABBITMQ_DEFAULT_PASS: topoamqp
+    volumes:
+      - ./configurations/rabbitmq_base.conf:/etc/rabbitmq/conf.d/20-bench.conf:ro
+      - topobench_rmq_central_data:/var/lib/rabbitmq
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 2s
+      timeout: 10s
+      start_period: 15s
+      retries: 35
+
+  rabbitmq-local-1:
+    image: rabbitmq:3.13.6-management-alpine@sha256:611107e29cce05c2acd968325d5dcbde7e2fee404970f1ead75fdb22be2821b3
+    profiles: [broker-rabbitmq-local-1]
+    networks: [topobench_net]
+    environment:
+      RABBITMQ_DEFAULT_USER: bench
+      RABBITMQ_DEFAULT_PASS: topoamqp
+    volumes:
+      - ./configurations/rabbitmq_base.conf:/etc/rabbitmq/conf.d/20-bench.conf:ro
+      - topobench_rmq_local1_data:/var/lib/rabbitmq
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 2s
+      timeout: 10s
+      start_period: 15s
+      retries: 35
+
+  nats-central:
+    image: nats:2.11-alpine@sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00
+    profiles: [broker-nats-single]
+    networks: [topobench_net]
+    command: ["-c", "/etc/nats/nats.conf"]
+    volumes:
+      - ./configurations/nats_single.conf:/etc/nats/nats.conf:ro
+      - topobench_nats_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8222/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  nats-accounts:
+    image: nats:2.11-alpine@sha256:e4bf19f15fd3218814a4e3c9e0064e1334bd8aa20d5984b9f1a0afd084f8cc00
+    profiles: [broker-nats-accounts]
+    networks: [topobench_net]
+    command: ["-c", "/etc/nats/nats.conf"]
+    volumes:
+      - ./configurations/nats_accounts.conf:/etc/nats/nats.conf:ro
+      - topobench_nats_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8222/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 1s
+      timeout: 3s
+      retries: 20
+
+  # ==================== LEVEL 0-1 WORKERS (EQUAL BUDGET: 512m / 2.0 CPU) ====================
+  worker-a0:
+    <<: *python-common
+    profiles: [topo-a0]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "2",
+        "--threads", "2",
+        "--queues", "interactive", "simulation", "io", "maintenance",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: dramatiq
+      TOPO_MAINTENANCE_CHANCE: "${TOPO_MAINTENANCE_CHANCE:-10}"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "${TOPO_HEARTBEAT_TIMEOUT_MS:-8000}"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: interactive,simulation,io,maintenance
+      DRAMATIQ_PREFETCH: "${TEST_WRONG_UPPERCASE_PREFETCH:-0}"
+    mem_limit: 512m
+    cpus: 2.0
+
+  worker-asplit-cpu:
+    <<: *python-common
+    profiles: [topo-a-split]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "2",
+        "--threads", "1",
+        "--queues", "interactive", "simulation",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: dramatiq
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: interactive,simulation
+    mem_limit: 320m
+    cpus: 1.2
+
+  worker-asplit-io:
+    <<: *python-common
+    profiles: [topo-a-split]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "8",
+        "--queues", "io", "maintenance",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: dramatiq
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: io,maintenance
+    mem_limit: 192m
+    cpus: 0.8
+
+  # A1: Truly isolated interactive + cpu.heavy + io (+ optional maintenance) within EXACT 512m / 2.0 CPU parity
+  worker-a1-int:
+    <<: *python-common
+    profiles: [topo-a1]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "${A1_INT_THREADS:-2}",
+        "--queues", "interactive",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_DRAMATIQ_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: interactive
+      dramatiq_queue_prefetch: "${A1_INT_PREFETCH:-1}"
+    mem_limit: 128m
+    cpus: 0.5
+
+  worker-a1-heavy:
+    <<: *python-common
+    profiles: [topo-a1]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "${A1_HEAVY_PROCS:-1}",
+        "--threads", "${A1_HEAVY_THREADS:-1}",
+        "--queues", "cpu.heavy",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_DRAMATIQ_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: cpu.heavy
+      dramatiq_queue_prefetch: "${A1_HEAVY_PREFETCH:-1}"
+    mem_limit: 256m
+    cpus: 1.0
+
+  worker-a1-io:
+    <<: *python-common
+    profiles: [topo-a1]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "${A1_IO_THREADS:-8}",
+        "--queues", "io", "maintenance",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_DRAMATIQ_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: io,maintenance
+      dramatiq_queue_prefetch: "${A1_IO_PREFETCH:-4}"
+    mem_limit: 128m
+    cpus: 0.5
+
+  worker-a1-maint:
+    <<: *python-common
+    profiles: [topo-a1-maint]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "2",
+        "--queues", "maintenance",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: "${TOPO_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_DRAMATIQ_NAMESPACE:-dramatiq}"
+      TOPO_EXEC_ROLE: central_local
+      TOPO_DEVICE_ID: dev-01
+      TOPO_QUEUES: maintenance
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 96m
+    cpus: 0.25
+
+  # ==================== CENTRAL REMOTE WORKERS (REDIS / VALKEY / RABBITMQ) ====================
+  worker-remote-int:
+    <<: *python-common
+    profiles: [topo-remote-workers]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "2",
+        "--queues", "${TOPO_REMOTE_INT_QUEUE:-remote.interactive}",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: "${TOPO_REMOTE_BROKER_TYPE:-redis}"
+      TOPO_BROKER_URL: "${TOPO_REMOTE_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_REMOTE_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_remote
+      TOPO_QUEUES: "${TOPO_REMOTE_INT_QUEUE:-remote.interactive}"
+      TOPO_FRAMEWORK_LABEL: "${TOPO_REMOTE_FW_LABEL:-dramatiq-remote}"
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 128m
+    cpus: 0.5
+
+  worker-remote-heavy:
+    <<: *python-common
+    profiles: [topo-remote-workers]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "2",
+        "--threads", "1",
+        "--queues", "${TOPO_REMOTE_HEAVY_QUEUE:-remote.cpu.heavy}",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: "${TOPO_REMOTE_BROKER_TYPE:-redis}"
+      TOPO_BROKER_URL: "${TOPO_REMOTE_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_REMOTE_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_remote
+      TOPO_QUEUES: "${TOPO_REMOTE_HEAVY_QUEUE:-remote.cpu.heavy}"
+      TOPO_FRAMEWORK_LABEL: "${TOPO_REMOTE_FW_LABEL:-dramatiq-remote}"
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 256m
+    cpus: 1.0
+
+  worker-remote-io:
+    <<: *python-common
+    profiles: [topo-remote-workers]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "8",
+        "--queues", "${TOPO_REMOTE_IO_QUEUE:-remote.io}", "${TOPO_REMOTE_MAINT_QUEUE:-remote.maintenance}",
+      ]
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: "${TOPO_REMOTE_BROKER_TYPE:-redis}"
+      TOPO_BROKER_URL: "${TOPO_REMOTE_BROKER_URL:-redis://:toporedis@redis-central:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_REMOTE_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: central_remote
+      TOPO_QUEUES: "${TOPO_REMOTE_IO_QUEUE:-remote.io},${TOPO_REMOTE_MAINT_QUEUE:-remote.maintenance}"
+      TOPO_FRAMEWORK_LABEL: "${TOPO_REMOTE_FW_LABEL:-dramatiq-remote}"
+      dramatiq_queue_prefetch: "4"
+    mem_limit: 128m
+    cpus: 0.5
+
+  # ==================== CENTRAL-BROKER LOCAL AGENTS (GATEWAY LEASE OVER NET-PROXY) ====================
+  local-agent-1:
+    <<: *python-common
+    profiles: [topo-local-agent-lease]
+    command: ["python3", "-m", "topology.adapters.local_agent_daemon"]
+    environment:
+      <<: *common-env
+      TOPO_AGENT_MODE: gateway_lease
+      TOPO_GATEWAY_URL: http://net-proxy:18000
+      TOPO_DEVICE_ID: dev-01
+      TOPO_USER_ID: user-01
+      TOPO_TENANT_ID: org-a
+      TOPO_WORKSPACE_ID: ws-org-a-main
+      TOPO_ALLOWED_PROJECTS: proj-org-a-001,proj-bench-001
+      TOPO_AGENT_POLL_S: "0.02"
+    mem_limit: 192m
+    cpus: 0.75
+    depends_on:
+      gateway:
+        condition: service_healthy
+      net-proxy:
+        condition: service_healthy
+
+  local-agent-2:
+    <<: *python-common
+    profiles: [topo-local-agent-lease-2]
+    command: ["python3", "-m", "topology.adapters.local_agent_daemon"]
+    environment:
+      <<: *common-env
+      TOPO_AGENT_MODE: gateway_lease
+      TOPO_GATEWAY_URL: http://net-proxy:18000
+      TOPO_DEVICE_ID: dev-02
+      TOPO_USER_ID: user-02
+      TOPO_TENANT_ID: org-a
+      TOPO_WORKSPACE_ID: ws-org-a-main
+      TOPO_ALLOWED_PROJECTS: proj-org-a-001,proj-bench-001
+      TOPO_AGENT_POLL_S: "0.02"
+    mem_limit: 192m
+    cpus: 0.75
+    depends_on:
+      gateway:
+        condition: service_healthy
+      net-proxy:
+        condition: service_healthy
+
+  # ==================== AUTONOMOUS LOCAL RUNTIME #1 (B2, C2, E1, V1) ====================
+  worker-local1-int:
+    <<: *python-common
+    profiles: [topo-local-autonomous-1]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "2",
+        "--queues", "interactive",
+      ]
+    volumes:
+      - ..:/app:rw
+      - topobench_local1_state:/local1:rw
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: "${TOPO_LOCAL1_BROKER_TYPE:-redis}"
+      TOPO_BROKER_URL: "${TOPO_LOCAL1_BROKER_URL:-redis://:toporedis@redis-local-1:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_LOCAL1_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: local_autonomous
+      TOPO_DEVICE_ID: dev-01
+      TOPO_LOCAL_DB_PATH: /local1/local_runtime.sqlite
+      TOPO_QUEUES: interactive
+      TOPO_FRAMEWORK_LABEL: "${TOPO_LOCAL1_FW_LABEL:-dramatiq-local-redis}"
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 128m
+    cpus: 0.5
+
+  worker-local1-heavy:
+    <<: *python-common
+    profiles: [topo-local-autonomous-1]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "1",
+        "--queues", "cpu.heavy", "io", "maintenance",
+      ]
+    volumes:
+      - ..:/app:rw
+      - topobench_local1_state:/local1:rw
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: "${TOPO_LOCAL1_BROKER_TYPE:-redis}"
+      TOPO_BROKER_URL: "${TOPO_LOCAL1_BROKER_URL:-redis://:toporedis@redis-local-1:6379/0}"
+      TOPO_DRAMATIQ_NAMESPACE: "${TOPO_LOCAL1_NAMESPACE:-dramatiq}"
+      TOPO_MAINTENANCE_CHANCE: "100000"
+      TOPO_HEARTBEAT_TIMEOUT_MS: "5000"
+      TOPO_EXEC_ROLE: local_autonomous
+      TOPO_DEVICE_ID: dev-01
+      TOPO_LOCAL_DB_PATH: /local1/local_runtime.sqlite
+      TOPO_QUEUES: cpu.heavy,io,maintenance
+      TOPO_FRAMEWORK_LABEL: "${TOPO_LOCAL1_FW_LABEL:-dramatiq-local-redis}"
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 256m
+    cpus: 1.0
+
+  local1-sync:
+    <<: *python-common
+    profiles: [topo-local-autonomous-1]
+    command: ["python3", "-m", "topology.adapters.local_agent_daemon"]
+    volumes:
+      - ..:/app:rw
+      - topobench_local1_state:/local1:rw
+    environment:
+      <<: *common-env
+      TOPO_AGENT_MODE: autonomous_sync
+      TOPO_GATEWAY_URL: http://net-proxy:18000
+      TOPO_DEVICE_ID: dev-01
+      TOPO_USER_ID: user-01
+      TOPO_TENANT_ID: org-a
+      TOPO_WORKSPACE_ID: ws-org-a-main
+      TOPO_ALLOWED_PROJECTS: proj-org-a-001,proj-bench-001
+      TOPO_LOCAL_DB_PATH: /local1/local_runtime.sqlite
+    mem_limit: 96m
+    cpus: 0.25
+
+  # Autonomous Local Runtime #2 & #3 (real multi-client N=2, N=3 containers!)
+  worker-local2:
+    <<: *python-common
+    profiles: [topo-local-autonomous-2]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "2",
+        "--queues", "interactive", "cpu.heavy", "io", "maintenance",
+      ]
+    volumes:
+      - ..:/app:rw
+      - topobench_local2_state:/local2:rw
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: redis://:toporedis@redis-local-2:6379/0
+      TOPO_EXEC_ROLE: local_autonomous
+      TOPO_DEVICE_ID: dev-02
+      TOPO_LOCAL_DB_PATH: /local2/local_runtime.sqlite
+      TOPO_QUEUES: interactive,cpu.heavy,io,maintenance
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 192m
+    cpus: 0.5
+
+  local2-sync:
+    <<: *python-common
+    profiles: [topo-local-autonomous-2]
+    command: ["python3", "-m", "topology.adapters.local_agent_daemon"]
+    volumes:
+      - ..:/app:rw
+      - topobench_local2_state:/local2:rw
+    environment:
+      <<: *common-env
+      TOPO_AGENT_MODE: autonomous_sync
+      TOPO_GATEWAY_URL: http://net-proxy:18000
+      TOPO_DEVICE_ID: dev-02
+      TOPO_USER_ID: user-02
+      TOPO_TENANT_ID: org-a
+      TOPO_WORKSPACE_ID: ws-org-a-main
+      TOPO_ALLOWED_PROJECTS: proj-org-a-001,proj-bench-001
+      TOPO_LOCAL_DB_PATH: /local2/local_runtime.sqlite
+    mem_limit: 96m
+    cpus: 0.25
+
+  worker-local3:
+    <<: *python-common
+    profiles: [topo-local-autonomous-3]
+    command:
+      [
+        "dramatiq",
+        "topology.adapters.dramatiq_worker_app",
+        "--processes", "1",
+        "--threads", "2",
+        "--queues", "interactive", "cpu.heavy", "io", "maintenance",
+      ]
+    volumes:
+      - ..:/app:rw
+      - topobench_local3_state:/local3:rw
+    environment:
+      <<: *common-env
+      TOPO_BROKER_TYPE: redis
+      TOPO_BROKER_URL: redis://:toporedis@redis-local-3:6379/0
+      TOPO_EXEC_ROLE: local_autonomous
+      TOPO_DEVICE_ID: dev-03
+      TOPO_LOCAL_DB_PATH: /local3/local_runtime.sqlite
+      TOPO_QUEUES: interactive,cpu.heavy,io,maintenance
+      dramatiq_queue_prefetch: "1"
+    mem_limit: 192m
+    cpus: 0.5
+
+  local3-sync:
+    <<: *python-common
+    profiles: [topo-local-autonomous-3]
+    command: ["python3", "-m", "topology.adapters.local_agent_daemon"]
+    volumes:
+      - ..:/app:rw
+      - topobench_local3_state:/local3:rw
+    environment:
+      <<: *common-env
+      TOPO_AGENT_MODE: autonomous_sync
+      TOPO_GATEWAY_URL: http://net-proxy:18000
+      TOPO_DEVICE_ID: dev-03
+      TOPO_USER_ID: user-03
+      TOPO_TENANT_ID: org-b
+      TOPO_WORKSPACE_ID: ws-org-b-main
+      TOPO_ALLOWED_PROJECTS: proj-org-b-001
+      TOPO_LOCAL_DB_PATH: /local3/local_runtime.sqlite
+    mem_limit: 96m
+    cpus: 0.25
+
+  # ==================== NATS JETSTREAM + TASKIQ WORKERS (D0 / D1) ====================
+  worker-nats-remote:
+    <<: *python-common
+    profiles: [topo-nats-workers]
+    command: ["python3", "-m", "topology.adapters.nats_worker_app"]
+    environment:
+      <<: *common-env
+      TOPO_NATS_URL: "${TOPO_NATS_URL:-nats://nats-accounts:4222}"
+      TOPO_NATS_USER: "${TOPO_NATS_REMOTE_USER:-remote_nats}"
+      TOPO_NATS_PASS: "${TOPO_NATS_REMOTE_PASS:-toponatsremote}"
+      TOPO_NATS_STREAM: "${TOPO_NATS_REMOTE_STREAM:-TOPO_REMOTE_JS}"
+      TOPO_NATS_PREFIX: "${TOPO_NATS_REMOTE_PREFIX:-topo.remote}"
+      TOPO_EXEC_TARGET: remote
+    mem_limit: 256m
+    cpus: 1.0
+
+  worker-nats-local:
+    <<: *python-common
+    profiles: [topo-nats-workers]
+    command: ["python3", "-m", "topology.adapters.nats_worker_app"]
+    environment:
+      <<: *common-env
+      TOPO_NATS_URL: "${TOPO_NATS_URL:-nats://nats-accounts:4222}"
+      TOPO_NATS_USER: "${TOPO_NATS_LOCAL_USER:-local_nats}"
+      TOPO_NATS_PASS: "${TOPO_NATS_LOCAL_PASS:-toponatslocal}"
+      TOPO_NATS_STREAM: "${TOPO_NATS_LOCAL_STREAM:-TOPO_LOCAL_JS}"
+      TOPO_NATS_PREFIX: "${TOPO_NATS_LOCAL_PREFIX:-topo.local}"
+      TOPO_EXEC_TARGET: local
+      TOPO_DEVICE_ID: dev-01
+    mem_limit: 256m
+    cpus: 1.0
