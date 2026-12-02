@@ -12,6 +12,31 @@ Isolated empirical architecture laboratory, canonical contract specifications, i
 |---|---|---|---|---|---|
 | **01** | **Compute Engine Architecture** *(Python vs .NET 10)* | `exp-01-compute-engine` | 4 variants: Initial PoC Python (`A`), Refined Python Candidate (`B`), Hybrid Python + .NET 10 (`C`), Full .NET (`D` ref) | **Variant B (`4.353`) won 100% of 10k Monte Carlo perturbations** (`13.9×-90.9×` gain from initial PoC to refined Python; IPC/JSON erased .NET gains E2E on 5/7 cases). **Proposed:** Adopt refined Python core first. | [Report](results/BENCHMARK_REPORT.md) · [ADR](docs/ADR-COMPUTE-ARCHITECTURE.md) · [Criteria](docs/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](results/benchmark_results.json) |
 | **02** | **Local-First Message Broker & Task Execution** *(Variants A-G)* | `exp-02-messaging-brokers` | 7 stacks + `A_split` control + `G1`/`G2`/`G3`: Redis+Dramatiq (`A`), Redis+RQ (`B`), Redis Streams+Taskiq (`C`), RabbitMQ+Dramatiq (`D`), NATS JetStream+Taskiq (`E`), PostgreSQL+Procrastinate (`F`), Hybrid Redis+Dramatiq+Taskiq (`G`) | **Statistical tie at top:** `E` (`4.208`) ≈ `A` (`4.183`, #1 Minimal Desktop `+0.147`, `-90 MiB` RAM, #1 CPU & Cache) ≈ `C` (`4.167`). `G2` (`3.839`, 0% MC wins) lost to single-framework `A` & `A_split` (`3.951`). `B` & `F` failed cancel gate `G-06`. **Proposed (`PROPOSED`):** Retain hardened **Variant A** (BSD-3-Clause Redis 7.2 / Valkey 8 + Dramatiq); keep **Variant E** as P2/P3 Shared Workspace / `.NET` path. | [Guide](messaging/README.md) · [Report](messaging/BENCHMARK_REPORT.md) · [ADR](messaging/ADR-MESSAGING-ARCHITECTURE.md) · [Criteria](messaging/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](messaging/results/benchmark_results.json) |
+| **03** | **Local & Remote Broker Topology, Queue Isolation & Multi-Tenant Execution** *(MSG-BENCH-02)* | `exp-03-compute-topology` | 10 Level 0-1 isolation configs (`A0`, `A_split`, `A1` sweeps + `A1_tuned_poll25`) + 11 Level 2-7 topologies (`B1`, `B2`, `B2_central_ctrl`, `B3`, `B3_db`, `C0`, `C1`, `C2`, `D0`, `D1`, `E1`, `V1` Valkey `7.2.11`) across Levels 0-7, 26 FI, 26 SEC & 12 oracles | **`A1_tuned_poll25` cut interactive p95 `-97.1%`** (`1,590.0 → 46.85 ms`, `< 100 ms` target met). **`B2` (`4.598`) won #1 overall, 11/11 stakeholder profiles, `0` OAT flips & `100.0%` of 10k MC draws** (`26/26` SEC, `26/26` FI, `5/5` offline, `-79.5%` central messages, `184.5 MiB` client RAM). **`E1` (`4.448`)** ranked #2 as clean enterprise/remote-vhost + `.NET` upgrade path. Valkey `7.2.11` (`V1`) verified as BSD-3-Clause drop-in. **Proposed (`PROPOSED`):** **Topology `B2`** (Valkey/Redis + isolated Dramatiq pools) for P1; **`E1`** behind `BrokerAdapter` for enterprise multi-org / `.NET` remote. | [Guide](topology/README.md) · [Report](topology/TOPOLOGY_BENCHMARK_REPORT.md) · [ADR](topology/ADR-COMPUTE-TOPOLOGY.md) · [Criteria](topology/PRE_REGISTERED_CRITERIA.md) · [Consolidated JSON](topology/reports/raw/consolidated_topology_analysis.json) |
+
+---
+
+## Experiment 03 - Local & Remote Broker Topology, Queue Isolation & Multi-Tenant Execution (`topology/`)
+
+Full lab guide: [`topology/README.md`](topology/README.md)  
+Full empirical report (Levels 0-7, 16 charts, Cost Model, Pareto & 10k MC Sensitivity): [`topology/TOPOLOGY_BENCHMARK_REPORT.md`](topology/TOPOLOGY_BENCHMARK_REPORT.md)  
+Proposed ADR (Status: `PROPOSED`): [`topology/ADR-COMPUTE-TOPOLOGY.md`](topology/ADR-COMPUTE-TOPOLOGY.md)
+
+| Topology | Broker Architecture | Gates (`Univ` / `G-14` Offline / `G-15` Client) | Frozen Score | Pareto | Local Int p95 (L2 / WAN-250) | Client / Server Idle RAM | Central Msgs (22u/1,320j) | Security / Faults |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| **`B2`** | Autonomous Local Redis + Remote Redis (Dramatiq) | **PASS / PASS / PASS** | **4.598** | **Yes** | `108.6` / **`81.0 ms`** | `184.5` / **`406.1 MiB`** | **`270`** (-79.5%) | **26/26** · **26/26** |
+| **`E1`** | Autonomous Local Redis + Remote RabbitMQ VHosts (Dramatiq) | **PASS / PASS / PASS** | **4.448** | **Yes** | `131.7` / **`99.3 ms`** | `190.5` / `652.4 MiB` | **`270`** (-79.5%) | **26/26** · **26/26** |
+| **`C2`** | Autonomous Local RabbitMQ + Remote RabbitMQ (Dramatiq) | **PASS / PASS / PASS** | **4.431** | **Yes** | **`97.2`** / **`55.1 ms`** | `380.2` / `565.6 MiB` | **`270`** (-79.5%) | **26/26** · **26/26** |
+| **`C1`** | 1 Central RabbitMQ + Virtual Hosts (`/local`, `/remote`, `/remote/org-*`) | PASS / `ONLINE_ONLY` / PASS | `3.629` | **Yes** | `232.2` / `1,396.6 ms` | `42.6` / `595.9 MiB` | `1,320` | **26/26** · `22/26` |
+| **`D1`** | 1 Central NATS `2.11` JetStream + Accounts + Taskiq | PASS / `ONLINE_ONLY` / PASS | `3.616` | **Yes** | `330.4` / `1,384.0 ms` | `42.9` / **`320.8 MiB`** | `1,320` | **26/26** · `21/26` |
+| **`V1`** | 1 Central Valkey `7.2.11` + Namespace & ACL (Dramatiq) | PASS / `ONLINE_ONLY` / PASS | `3.585` | **Yes** | `312.5` / `1,363.0 ms` | **`42.2`** / `436.1 MiB` | `1,320` | **26/26** · `22/26` |
+| **`B3`** | 1 Central Redis `7.2` + Namespace & ACL (Dramatiq) | PASS / `ONLINE_ONLY` / PASS | `3.558` | **Yes** | `330.2` / `1,059.0 ms` | `42.9` / `437.3 MiB` | `1,320` | **26/26** · `22/26` |
+| **`B1`** | 1 Central Redis `7.2` + Gateway Device Leasing (Dramatiq) | PASS / `ONLINE_ONLY` / PASS | `3.538` | **Yes** | `204.4` / `981.1 ms` | `42.4` / `417.6 MiB` | `1,320` | **26/26** · `22/26` |
+| **`C0`** | 1 Central RabbitMQ single `/` vhost *(control)* | PASS / `ONLINE_ONLY` / PASS | `3.265` | *Dom* | `465.1` / `1,520.9 ms` | `42.7` / `592.7 MiB` | `1,320` | **26/26** · `22/26` |
+
+![Experiment 03 Decision Matrix and Composite Scores](topology/reports/charts/15_decision_matrix_heatmap.png)
+
+*All 16 charts are published in [`topology/reports/charts/`](topology/reports/charts/), covering Level 1 isolation (`46.85 ms` tuned p95), real multi-client `N=1..3` scaling, 7 network profiles (`B2` vs `B2_central_ctrl` locality proof), Jain fairness, recovery times, artifact sync, Pareto frontier, modeled cost, and 10k Monte Carlo sensitivity.*
 
 ---
 
@@ -85,6 +110,20 @@ infratwin-compute-lab/
     ├── PRE_REGISTERED_CRITERIA.md        # Frozen hard gates, 10-criteria weights & rubrics
     ├── BENCHMARK_REPORT.md               # Full empirical report across Variants A-G
     └── ADR-MESSAGING-ARCHITECTURE.md     # Proposed ADR (Status: PROPOSED)
+└── topology/                             # Experiment 03: Local & Remote Broker Topology Lab (MSG-BENCH-02)
+    ├── adapters/                         # Dramatiq/NATS workers, BrokerAdapters, Gateway, Local Agent & Sync
+    ├── benchmarks/                       # Levels 0-7 drivers, stats_utils & 16-chart Pareto/MC analyzer
+    ├── configurations/                   # Pinned manifest.json, Redis/Valkey ACL, RabbitMQ, NATS, Caddyfile
+    ├── fault_injection/                  # FI-01..FI-26 chaos, OOM/partition overload & container crash probes
+    ├── network_profiles/                 # Deterministic TCP proxy (7 profiles: Loopback -> Offline)
+    ├── oracles/                          # 12 independent reference oracles (parity, device, sync, fairness, no-fallback)
+    ├── security/                         # SEC-01..SEC-26 negative security suite + live ACL/VHost/Account checks
+    ├── reports/                          # raw/ JSONs, 3 CSV tables & 16 PNG charts
+    ├── tests/                            # Unit, contract, hygiene & published-artifact pytest suite
+    ├── compose.yaml                      # Strictly isolated Compose (0 host ports, single stack at a time)
+    ├── PRE_REGISTERED_CRITERIA.md        # Frozen G-01..G-15, 9-criteria weights, 11 profiles & H01..H15
+    ├── TOPOLOGY_BENCHMARK_REPORT.md      # Full empirical report across Levels 0-7 & 11 topologies
+    └── ADR-COMPUTE-TOPOLOGY.md           # Proposed ADR (Status: PROPOSED)
 ```
 
 ---
@@ -151,6 +190,22 @@ See [`messaging/README.md`](messaging/README.md) for complete instructions:
 docker build -t infratwin-msg-bench-worker:latest -f messaging/deploy/Dockerfile.worker .
 docker run --rm -v "$(pwd):/app" infratwin-msg-bench-worker:latest pytest -o cache_dir=/tmp/pytest_cache -v /app/messaging/tests/
 python messaging/run_orchestrator.py --phase all
+```
+
+---
+
+## Quickstart: Reproducing Experiment 03 (Broker Topology & Multi-Tenant Execution)
+
+See [`topology/README.md`](topology/README.md) for full details and multi-host execution instructions:
+
+```bash
+docker run --rm -v "$(pwd):/app" infratwin-msg-bench-worker:latest pytest -o cache_dir=/tmp/pytest_cache -v /app/topology/tests/ /app/messaging/tests/
+python topology/run_orchestrator.py --phase level01
+python topology/run_orchestrator.py --phase level25
+python topology/run_orchestrator.py --phase multiclient
+python topology/run_orchestrator.py --phase level6
+python topology/run_orchestrator.py --phase level7 --variants B2 E1 C2 C1 V1
+docker run --rm -e PYTHONPATH=/app -v "$(pwd):/app" infratwin-msg-bench-worker:latest python3 /app/topology/benchmarks/analyze_and_plot.py
 ```
 
 ---
