@@ -1,0 +1,406 @@
+{
+  "frozen_weights_pct": {
+    "compute_performance_heavy_and_e2e": 16.0,
+    "memory_footprint_and_headroom": 12.0,
+    "local_first_compat_and_packaging": 12.0,
+    "total_maintenance_cost_1_vs_2_ecosystems": 12.0,
+    "dev_velocity_and_feature_ease": 10.0,
+    "integration_and_serialization_overhead": 8.0,
+    "migration_cost_and_timeline_risk": 7.0,
+    "determinism_type_safety_and_correctness": 7.0,
+    "security_and_process_boundary": 5.0,
+    "regression_and_operational_risk": 4.0,
+    "library_ecosystem_fit": 4.0,
+    "deployment_complexity_and_oss_dx": 3.0
+  },
+  "evidence_scores": {
+    "Variant A (Initial PoC Python)": {
+      "compute_performance_heavy_and_e2e": 1.5,
+      "memory_footprint_and_headroom": 2.0,
+      "local_first_compat_and_packaging": 4.5,
+      "total_maintenance_cost_1_vs_2_ecosystems": 4.0,
+      "dev_velocity_and_feature_ease": 3.5,
+      "integration_and_serialization_overhead": 5.0,
+      "migration_cost_and_timeline_risk": 5.0,
+      "determinism_type_safety_and_correctness": 3.0,
+      "security_and_process_boundary": 4.0,
+      "regression_and_operational_risk": 3.5,
+      "library_ecosystem_fit": 5.0,
+      "deployment_complexity_and_oss_dx": 4.5
+    },
+    "Variant B (Refined Python)": {
+      "compute_performance_heavy_and_e2e": 4.0,
+      "memory_footprint_and_headroom": 4.2,
+      "local_first_compat_and_packaging": 4.5,
+      "total_maintenance_cost_1_vs_2_ecosystems": 4.5,
+      "dev_velocity_and_feature_ease": 4.5,
+      "integration_and_serialization_overhead": 5.0,
+      "migration_cost_and_timeline_risk": 4.2,
+      "determinism_type_safety_and_correctness": 4.0,
+      "security_and_process_boundary": 4.2,
+      "regression_and_operational_risk": 4.0,
+      "library_ecosystem_fit": 5.0,
+      "deployment_complexity_and_oss_dx": 4.5
+    },
+    "Variant C (Hybrid Python + C#/.NET)": {
+      "compute_performance_heavy_and_e2e": 4.2,
+      "memory_footprint_and_headroom": 3.0,
+      "local_first_compat_and_packaging": 2.5,
+      "total_maintenance_cost_1_vs_2_ecosystems": 2.0,
+      "dev_velocity_and_feature_ease": 2.8,
+      "integration_and_serialization_overhead": 2.0,
+      "migration_cost_and_timeline_risk": 2.2,
+      "determinism_type_safety_and_correctness": 4.3,
+      "security_and_process_boundary": 3.8,
+      "regression_and_operational_risk": 2.5,
+      "library_ecosystem_fit": 4.5,
+      "deployment_complexity_and_oss_dx": 2.2
+    },
+    "Variant D (Full .NET - Reference Only)": {
+      "compute_performance_heavy_and_e2e": 4.8,
+      "memory_footprint_and_headroom": 4.0,
+      "local_first_compat_and_packaging": 3.0,
+      "total_maintenance_cost_1_vs_2_ecosystems": 3.0,
+      "dev_velocity_and_feature_ease": 2.5,
+      "integration_and_serialization_overhead": 4.5,
+      "migration_cost_and_timeline_risk": 1.0,
+      "determinism_type_safety_and_correctness": 4.8,
+      "security_and_process_boundary": 4.2,
+      "regression_and_operational_risk": 1.5,
+      "library_ecosystem_fit": 2.5,
+      "deployment_complexity_and_oss_dx": 3.0
+    }
+  },
+  "baseline_weighted_scores": {
+    "Variant A (Initial PoC Python)": 3.485,
+    "Variant B (Refined Python)": 4.353,
+    "Variant C (Hybrid Python + C#/.NET)": 3.003,
+    "Variant D (Full .NET - Reference Only)": 3.444
+  },
+  "baseline_ranking": [
+    {
+      "variant": "Variant B (Refined Python)",
+      "score": 4.353
+    },
+    {
+      "variant": "Variant A (Initial PoC Python)",
+      "score": 3.485
+    },
+    {
+      "variant": "Variant D (Full .NET - Reference Only)",
+      "score": 3.444
+    },
+    {
+      "variant": "Variant C (Hybrid Python + C#/.NET)",
+      "score": 3.003
+    }
+  ],
+  "baseline_winner": "Variant B (Refined Python)",
+  "baseline_margin_b_over_c": 1.35,
+  "baseline_margin_b_over_runner_up": 0.868,
+  "one_at_a_time_pm20_cases": 24,
+  "one_at_a_time_winner_flips": 0,
+  "monte_carlo_10k_pm20_win_counts": {
+    "Variant A (Initial PoC Python)": 0,
+    "Variant B (Refined Python)": 10000,
+    "Variant C (Hybrid Python + C#/.NET)": 0,
+    "Variant D (Full .NET - Reference Only)": 0
+  },
+  "monte_carlo_10k_min_margin": 0.7505,
+  "future_ultra_heavy_stress_scenario_scores": {
+    "Variant A (Initial PoC Python)": 3.485,
+    "Variant B (Refined Python)": 4.113,
+    "Variant C (Hybrid Python + C#/.NET)": 3.371,
+    "Variant D (Full .NET - Reference Only)": 3.444
+  },
+  "oat_details": [
+    {
+      "criterion": "compute_performance_heavy_and_e2e",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8141,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.5506,
+        "Variant B (Refined Python)": 4.3647,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9634,
+        "Variant D (Full .NET - Reference Only)": 3.3992
+      }
+    },
+    {
+      "criterion": "compute_performance_heavy_and_e2e",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8561,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4234,
+        "Variant B (Refined Python)": 4.3421,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0401,
+        "Variant D (Full .NET - Reference Only)": 3.486
+      }
+    },
+    {
+      "criterion": "memory_footprint_and_headroom",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8353,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.5215,
+        "Variant B (Refined Python)": 4.3568,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0031,
+        "Variant D (Full .NET - Reference Only)": 3.4303
+      }
+    },
+    {
+      "criterion": "memory_footprint_and_headroom",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8924,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4502,
+        "Variant B (Refined Python)": 4.3494,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0029,
+        "Variant D (Full .NET - Reference Only)": 3.457
+      }
+    },
+    {
+      "criterion": "local_first_compat_and_packaging",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8894,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.46,
+        "Variant B (Refined Python)": 4.3494,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0154,
+        "Variant D (Full .NET - Reference Only)": 3.4549
+      }
+    },
+    {
+      "criterion": "local_first_compat_and_packaging",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8476,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.5088,
+        "Variant B (Refined Python)": 4.3564,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9912,
+        "Variant D (Full .NET - Reference Only)": 3.4336
+      }
+    },
+    {
+      "criterion": "total_maintenance_cost_1_vs_2_ecosystems",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8771,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4723,
+        "Variant B (Refined Python)": 4.3494,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0277,
+        "Variant D (Full .NET - Reference Only)": 3.4549
+      }
+    },
+    {
+      "criterion": "total_maintenance_cost_1_vs_2_ecosystems",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8593,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4971,
+        "Variant B (Refined Python)": 4.3564,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9795,
+        "Variant D (Full .NET - Reference Only)": 3.4336
+      }
+    },
+    {
+      "criterion": "dev_velocity_and_feature_ease",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8653,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4847,
+        "Variant B (Refined Python)": 4.35,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0071,
+        "Variant D (Full .NET - Reference Only)": 3.4633
+      }
+    },
+    {
+      "criterion": "dev_velocity_and_feature_ease",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8706,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4853,
+        "Variant B (Refined Python)": 4.3559,
+        "Variant C (Hybrid Python + C#/.NET)": 2.999,
+        "Variant D (Full .NET - Reference Only)": 3.4255
+      }
+    },
+    {
+      "criterion": "integration_and_serialization_overhead",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8821,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4604,
+        "Variant B (Refined Python)": 4.3425,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0193,
+        "Variant D (Full .NET - Reference Only)": 3.4268
+      }
+    },
+    {
+      "criterion": "integration_and_serialization_overhead",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8543,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.5089,
+        "Variant B (Refined Python)": 4.3632,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9872,
+        "Variant D (Full .NET - Reference Only)": 3.4606
+      }
+    },
+    {
+      "criterion": "migration_cost_and_timeline_risk",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8765,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4635,
+        "Variant B (Refined Python)": 4.3552,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0144,
+        "Variant D (Full .NET - Reference Only)": 3.4787
+      }
+    },
+    {
+      "criterion": "migration_cost_and_timeline_risk",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.845,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.5059,
+        "Variant B (Refined Python)": 4.3509,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9919,
+        "Variant D (Full .NET - Reference Only)": 3.4103
+      }
+    },
+    {
+      "criterion": "determinism_type_safety_and_correctness",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8661,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4919,
+        "Variant B (Refined Python)": 4.358,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9846,
+        "Variant D (Full .NET - Reference Only)": 3.4247
+      }
+    },
+    {
+      "criterion": "determinism_type_safety_and_correctness",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8698,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4783,
+        "Variant B (Refined Python)": 4.3481,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0209,
+        "Variant D (Full .NET - Reference Only)": 3.4627
+      }
+    },
+    {
+      "criterion": "security_and_process_boundary",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8747,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4798,
+        "Variant B (Refined Python)": 4.3545,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9949,
+        "Variant D (Full .NET - Reference Only)": 3.4364
+      }
+    },
+    {
+      "criterion": "security_and_process_boundary",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8614,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4901,
+        "Variant B (Refined Python)": 4.3515,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0109,
+        "Variant D (Full .NET - Reference Only)": 3.4515
+      }
+    },
+    {
+      "criterion": "regression_and_operational_risk",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8709,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4849,
+        "Variant B (Refined Python)": 4.3558,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0071,
+        "Variant D (Full .NET - Reference Only)": 3.4597
+      }
+    },
+    {
+      "criterion": "regression_and_operational_risk",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8651,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4851,
+        "Variant B (Refined Python)": 4.3502,
+        "Variant C (Hybrid Python + C#/.NET)": 2.999,
+        "Variant D (Full .NET - Reference Only)": 3.4286
+      }
+    },
+    {
+      "criterion": "library_ecosystem_fit",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.875,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4728,
+        "Variant B (Refined Python)": 4.3478,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9909,
+        "Variant D (Full .NET - Reference Only)": 3.4516
+      }
+    },
+    {
+      "criterion": "library_ecosystem_fit",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8611,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.497,
+        "Variant B (Refined Python)": 4.3581,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0149,
+        "Variant D (Full .NET - Reference Only)": 3.4365
+      }
+    },
+    {
+      "criterion": "deployment_complexity_and_oss_dx",
+      "delta_pct": -20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8732,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4789,
+        "Variant B (Refined Python)": 4.3521,
+        "Variant C (Hybrid Python + C#/.NET)": 3.0078,
+        "Variant D (Full .NET - Reference Only)": 3.4467
+      }
+    },
+    {
+      "criterion": "deployment_complexity_and_oss_dx",
+      "delta_pct": 20,
+      "winner": "Variant B (Refined Python)",
+      "margin_over_runner_up": 0.8628,
+      "scores": {
+        "Variant A (Initial PoC Python)": 3.4911,
+        "Variant B (Refined Python)": 4.3539,
+        "Variant C (Hybrid Python + C#/.NET)": 2.9982,
+        "Variant D (Full .NET - Reference Only)": 3.4414
+      }
+    }
+  ]
+}

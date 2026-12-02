@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+
+# .NET
+**/bin/
+**/obj/
+.dotnet_home/
+BenchmarkDotNet.Artifacts/
+*.user
+
+# Raw temporary scratch / local secrets
+tmp/
+.env
+*.local

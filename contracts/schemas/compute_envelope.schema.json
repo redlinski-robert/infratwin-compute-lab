@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infratwin.local/schemas/compute_envelope/1.0.0/schema.json",
+  "title": "InfraTwin Compute Contract Envelope (19 Canonical Domains)",
+  "description": "Single canonical language-independent schema covering all 19 InfraTwin compute domains, 8 disjoint data states, exact Decimal encoding, and 12-field result versioning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "task_id", "operation", "snapshot", "config"],
+  "properties": {
+    "contract_version": { "type": "string", "const": "1.0.0" },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9_.:-]+$" },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "graph_build_and_traverse",
+        "failure_propagation",
+        "des_events",
+        "security_scenarios",
+        "population_cohorts",
+        "rule_ast_eval",
+        "state_dedup",
+        "full_poc_suite"
+      ]
+    },
+    "snapshot": { "$ref": "#/$defs/Snapshot" },
+    "config": { "$ref": "#/$defs/SimulationConfig" },
+    "model": { "$ref": "#/$defs/SimulationModelSpec" },
+    "initial_events": { "type": "array", "maxItems": 2000000, "items": { "$ref": "#/$defs/SimulationEvent" } },
+    "rules": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/TransitionRule" } },
+    "populations": { "type": "array", "maxItems": 1000, "items": { "$ref": "#/$defs/PopulationSpec" } },
+    "profiles": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/ActorProfile" } },
+    "data_assets": { "type": "array", "maxItems": 50000, "items": { "$ref": "#/$defs/DataAsset" } },
+    "scenarios": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/ScenarioSpec" } },
+    "parameters": { "type": "array", "maxItems": 500, "items": { "$ref": "#/$defs/ParameterSpec" } },
+    "constraints": { "type": "array", "maxItems": 1000, "items": { "$ref": "#/$defs/ConstraintSpec" } }
+  },
+  "$defs": {
+    "DataPresenceState": {
+      "type": "string",
+      "enum": [
+        "value",
+        "zero",
+        "null",
+        "unknown",
+        "not_applicable",
+        "not_calculated",
+        "disabled",
+        "incomplete",
+        "limit_reached"
+      ]
+    },
+    "TriState": {
+      "type": "string",
+      "enum": ["TRUE", "FALSE", "UNKNOWN"]
+    },
+    "ExactDecimal": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+      "maxLength": 40
+    },
+    "OptionalNumericValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["presence"],
+      "properties": {
+        "presence": { "$ref": "#/$defs/DataPresenceState" },
+        "decimal_value": { "oneOf": [{ "$ref": "#/$defs/ExactDecimal" }, { "type": "null" }] },
+        "unit": { "type": ["string", "null"], "maxLength": 32 }
+      }
+    },
+    "ComponentState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["availability", "security"],
+      "properties": {
+        "availability": { "type": "string", "enum": ["OPERATIONAL", "DEGRADED", "UNAVAILABLE", "UNKNOWN"] },
+        "execution": { "type": "string", "enum": ["RUNNING", "IMPAIRED", "STOPPED", "UNKNOWN"], "default": "RUNNING" },
+        "connectivity": { "type": "string", "enum": ["CONNECTED", "PARTITIONED", "ISOLATED", "UNKNOWN"], "default": "CONNECTED" },
+        "capacity": { "type": "string", "enum": ["NORMAL", "SATURATED", "EXHAUSTED", "UNKNOWN"], "default": "NORMAL" },
+        "security": { "type": "string", "enum": ["CLEAN", "EXPOSED", "COMPROMISED", "UNKNOWN"] },
+        "integrity": { "type": "string", "enum": ["INTACT", "SUSPECT", "CORRUPTED", "UNKNOWN"], "default": "INTACT" },
+        "confidentiality": { "type": "string", "enum": ["PROTECTED", "AT_RISK", "DISCLOSED", "UNKNOWN"], "default": "PROTECTED" },
+        "configuration": { "type": "string", "enum": ["VALID", "MISCONFIGURED", "UNKNOWN"], "default": "VALID" },
+        "control_enforcement": { "type": "string", "enum": ["ENFORCING", "BYPASSED", "DISABLED", "UNKNOWN"], "default": "ENFORCING" },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "enum": ["AVAILABLE", "DEGRADED", "UNAVAILABLE", "UNKNOWN", "NOT_APPLICABLE"] }
+        }
+      }
+    },
+    "Component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uid", "type_key", "state"],
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_.:-]+$" },
+        "type_key": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "failure_domain": { "type": ["string", "null"], "maxLength": 64 },
+        "exposed_public": { "type": "boolean", "default": false },
+        "blocking_controls": { "type": "array", "maxItems": 32, "items": { "type": "string", "maxLength": 64 } },
+        "state": { "$ref": "#/$defs/ComponentState" },
+        "quantities": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/OptionalNumericValue" }
+        },
+        "properties": { "type": "object" }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source_uid", "target_uid", "type_key"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "source_uid": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "target_uid": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "type_key": {
+          "type": "string",
+          "enum": [
+            "REQUIRES", "HOSTED_ON", "ROUTES_TO", "CALLS_API", "CONNECTS_TO",
+            "READS_FROM", "WRITES_TO", "READS_WRITES", "AUTHENTICATES_VIA",
+            "FAILOVER_TO", "REPLICATES_TO", "MONITORED_BY", "PROTECTED_BY",
+            "BACKED_UP_BY", "BELONGS_TO_ZONE", "OPTIONAL"
+          ]
+        },
+        "dependency_group": { "type": ["string", "null"], "maxLength": 64 },
+        "dependency_op": { "type": ["string", "null"], "enum": ["AND", "OR", "K_OF_N", "QUORUM", null] },
+        "k_required": { "type": ["integer", "null"], "minimum": 1 },
+        "propagates_availability": { "type": ["boolean", "null"] },
+        "propagates_lateral": { "type": ["boolean", "null"] }
+      }
+    },
+    "Snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "components", "relationships"],
+      "properties": {
+        "snapshot_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "model_version": { "type": "string", "default": "1.0.0" },
+        "components": { "type": "array", "maxItems": 200000, "items": { "$ref": "#/$defs/Component" } },
+        "relationships": { "type": "array", "maxItems": 1000000, "items": { "$ref": "#/$defs/Relationship" } }
+      }
+    },
+    "SimulationConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "limits"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["STATIC", "DISCRETE_TIME"] },
+        "unknown_data_policy": {
+          "type": "string",
+          "enum": ["CONSERVATIVE_INDETERMINATE", "OPTIMISTIC_ASSUME_SAFE", "PESSIMISTIC_ASSUME_EXPOSED"],
+          "default": "CONSERVATIVE_INDETERMINATE"
+        },
+        "conflict_policy": {
+          "type": "string",
+          "enum": ["ERROR_ON_CONFLICT", "MARK_INDETERMINATE", "PRIORITY_WINS", "MOST_SEVERE_WINS"],
+          "default": "MOST_SEVERE_WINS"
+        },
+        "probabilistic_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": { "type": "string", "enum": ["disabled", "deterministic_prng"], "default": "disabled" },
+            "prng_algorithm": { "type": "string", "enum": ["none", "xoshiro256starstar_splitmix64"], "default": "none" },
+            "seed": { "type": ["integer", "null"] }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_steps", "max_events", "max_depth", "max_paths", "max_cohorts", "time_limit_ms"],
+          "properties": {
+            "max_steps": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+            "max_events": { "type": "integer", "minimum": 1, "maximum": 2000000 },
+            "max_depth": { "type": "integer", "minimum": 1, "maximum": 128 },
+            "max_paths": { "type": "integer", "minimum": 1, "maximum": 100000 },
+            "max_cohorts": { "type": "integer", "minimum": 1, "maximum": 500000 },
+            "time_limit_ms": { "type": "integer", "minimum": 1, "maximum": 600000 }
+          }
+        }
+      }
+    },
+    "SimulationModelSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "version", "method"],
+      "properties": {
+        "model_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "method": { "type": "string", "enum": ["deterministic", "statistical", "probabilistic", "hybrid"] }
+      }
+    },
+    "SimulationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "event_type", "target_uid", "occurred_at_ms", "priority"],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "event_type": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "target_uid": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "source_uid": { "type": ["string", "null"], "maxLength": 64 },
+        "rule_id": { "type": ["string", "null"], "maxLength": 100 },
+        "occurred_at_ms": { "type": "integer", "minimum": 0 },
+        "delay_ms": { "type": "integer", "minimum": 0, "default": 0 },
+        "duration_ms": { "type": ["integer", "null"], "minimum": 1 },
+        "priority": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "internal_kind": { "type": "string", "enum": ["revert_effects", "apply_delayed_effects", "domain"], "default": "domain" },
+        "cancelled": { "type": "boolean", "default": false },
+        "payload": { "type": "object" }
+      }
+    },
+    "ConditionExpr": {
+      "type": "object",
+      "required": ["op"],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": ["const", "eq", "neq", "gt", "gte", "lt", "lte", "and", "or", "not", "in", "has_control", "add", "sub", "mul", "div"]
+        },
+        "path": { "type": "string", "maxLength": 128, "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,127}$" },
+        "value": {},
+        "left": { "$ref": "#/$defs/ConditionExpr" },
+        "right": { "$ref": "#/$defs/ConditionExpr" },
+        "args": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/ConditionExpr" } }
+      }
+    },
+    "EffectSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "value"],
+      "properties": {
+        "dimension": { "type": "string", "enum": ["availability", "security", "integrity", "confidentiality", "capacity", "execution", "connectivity", "configuration", "control_enforcement"] },
+        "value": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "delay_ms": { "type": "integer", "minimum": 0, "default": 0 },
+        "emit_event_type": { "type": ["string", "null"], "maxLength": 64 }
+      }
+    },
+    "TransitionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule_id", "version", "event_type", "priority", "condition", "effects"],
+      "properties": {
+        "rule_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "event_type": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "target_type_key": { "type": ["string", "null"], "maxLength": 64 },
+        "priority": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "condition": { "$ref": "#/$defs/ConditionExpr" },
+        "effects": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/EffectSpec" } }
+      }
+    },
+    "PopulationSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population_id", "total_count", "cohorts", "steps", "split_ratios"],
+      "properties": {
+        "population_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "total_count": { "type": "integer", "minimum": 0, "maximum": 100000000 },
+        "cohorts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cohort_id", "profile_id", "size", "state", "retry_count", "wait_ms"],
+            "properties": {
+              "cohort_id": { "type": "string" },
+              "profile_id": { "type": "string" },
+              "size": { "type": "integer", "minimum": 0 },
+              "state": { "type": "string", "enum": ["ACTIVE", "WAITING", "RETRYING", "ABANDONED", "RETURNING", "BLOCKED", "INACTIVE"] },
+              "retry_count": { "type": "integer", "minimum": 0 },
+              "wait_ms": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "steps": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "split_ratios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["next_state", "ratio_decimal"],
+            "properties": {
+              "next_state": { "type": "string" },
+              "ratio_decimal": { "$ref": "#/$defs/ExactDecimal" },
+              "delta_retry": { "type": "integer", "default": 0 },
+              "delta_wait_ms": { "type": "integer", "default": 0 }
+            }
+          }
+        },
+        "enable_merge": { "type": "boolean", "default": true }
+      }
+    },
+    "ActorProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile_id", "kind", "capabilities"],
+      "properties": {
+        "profile_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["human", "automated", "attacker"] },
+        "capabilities": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "DataAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "host_uid", "subject_count", "classification"],
+      "properties": {
+        "asset_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "host_uid": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subject_count": { "type": "integer", "minimum": 0 },
+        "classification": { "type": "string" }
+      }
+    },
+    "ScenarioSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario_id", "kind", "entry_uids"],
+      "properties": {
+        "scenario_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["attack_reachability", "failure_cascade", "des_mixed", "population_outage"] },
+        "entry_uids": { "type": "array", "items": { "type": "string" } },
+        "target_uids": { "type": "array", "items": { "type": "string" } },
+        "required_control": { "type": ["string", "null"] }
+      }
+    },
+    "ParameterSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "value": { "$ref": "#/$defs/OptionalNumericValue" }
+      }
+    },
+    "ConstraintSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["constraint_id", "severity", "condition"],
+      "properties": {
+        "constraint_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "severity": { "type": "string", "enum": ["info", "warning", "error", "hard_block"] },
+        "condition": { "$ref": "#/$defs/ConditionExpr" }
+      }
+    },
+    "TraceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step", "time_ms", "component_uid", "event_type", "outcome"],
+      "properties": {
+        "step": { "type": "integer", "minimum": 0 },
+        "time_ms": { "type": "integer", "minimum": 0 },
+        "component_uid": { "type": "string" },
+        "event_type": { "type": "string" },
+        "outcome": { "type": "string" }
+      }
+    },
+    "ErrorRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "category", "message", "retryable"],
+      "properties": {
+        "code": { "type": "string" },
+        "category": { "type": "string", "enum": ["validation", "limit", "security", "conflict", "runtime", "cancelled"] },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" }
+      }
+    },
+    "ComputeResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version", "engine_version", "execution_implementation_id",
+        "model_version", "input_snapshot_id", "rules_version",
+        "parameters", "computation_method", "limits", "probabilistic_config",
+        "completeness_status", "validation_info", "summary", "state_digest"
+      ],
+      "properties": {
+        "contract_version": { "type": "string", "const": "1.0.0" },
+        "engine_version": { "type": "string" },
+        "execution_implementation_id": { "type": "string" },
+        "model_version": { "type": "string" },
+        "input_snapshot_id": { "type": "string" },
+        "rules_version": { "type": "string" },
+        "parameters": { "type": "object" },
+        "computation_method": { "type": "string" },
+        "limits": { "type": "object" },
+        "probabilistic_config": { "type": "object" },
+        "completeness_status": { "type": "string", "enum": ["complete", "incomplete", "limit_reached"] },
+        "validation_info": { "type": "object" },
+        "state_digest": { "type": "string" },
+        "summary": { "type": "object" },
+        "trace": { "type": "array", "items": { "$ref": "#/$defs/TraceEntry" } },
+        "errors": { "type": "array", "items": { "$ref": "#/$defs/ErrorRecord" } }
+      }
+    }
+  }
+}
