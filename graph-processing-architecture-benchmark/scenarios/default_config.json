@@ -1,0 +1,84 @@
+{
+  "study_id": "GRAPH-BENCH-01",
+  "seed": 20261204,
+  "compose_project": "infratwin-graph-bench",
+  "images": {
+    "python_base": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "dotnet_base": "mcr.microsoft.com/dotnet/sdk:10.0",
+    "neo4j": "neo4j:5.26-community@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0",
+    "postgres": "postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b"
+  },
+  "sizes": {
+    "XS": { "nodes": 100, "edges": 300 },
+    "S": { "nodes": 1000, "edges": 3000 },
+    "M": { "nodes": 10000, "edges": 30000 },
+    "L": { "nodes": 100000, "edges": 300000 },
+    "XL": { "nodes": 1000000, "edges": 3000000 }
+  },
+  "topologies": [
+    "infratwin_it",
+    "hierarchical",
+    "random",
+    "scale_free",
+    "chain",
+    "cluster",
+    "mesh"
+  ],
+  "densities": {
+    "sparse": 1.5,
+    "standard": 3.0,
+    "dense": 8.0
+  },
+  "property_profiles": {
+    "small": 4,
+    "medium": 12,
+    "large": 40
+  },
+  "change_intensities_pct": [0.0, 0.1, 1.0, 5.0, 10.0, 25.0, 50.0],
+  "refresh_intervals_s": [0, 1, 5, 15, 30, 60, 300, 900],
+  "network": {
+    "rtt_ms_sweep": [0, 1, 5, 10, 20, 50, 100, 200],
+    "bandwidth_mbps_sweep": [10, 50, 100, 300, 1000],
+    "packet_loss_pct_sweep": [0.0, 0.1, 1.0],
+    "combined_profiles": [
+      { "name": "local_loopback", "client_rtt_ms": 0, "client_bw_mbps": 0, "client_loss_pct": 0.0, "db_rtt_ms": 0, "db_bw_mbps": 0, "db_loss_pct": 0.0 },
+      { "name": "lan_colocated_db", "client_rtt_ms": 1, "client_bw_mbps": 1000, "client_loss_pct": 0.0, "db_rtt_ms": 0, "db_bw_mbps": 0, "db_loss_pct": 0.0 },
+      { "name": "wan_fast_colocated_db", "client_rtt_ms": 20, "client_bw_mbps": 300, "client_loss_pct": 0.0, "db_rtt_ms": 0, "db_bw_mbps": 0, "db_loss_pct": 0.0 },
+      { "name": "wan_standard_colocated_db", "client_rtt_ms": 50, "client_bw_mbps": 100, "client_loss_pct": 0.1, "db_rtt_ms": 0, "db_bw_mbps": 0, "db_loss_pct": 0.0 },
+      { "name": "wan_standard_split_db_2ms", "client_rtt_ms": 50, "client_bw_mbps": 100, "client_loss_pct": 0.1, "db_rtt_ms": 2, "db_bw_mbps": 1000, "db_loss_pct": 0.0 },
+      { "name": "wan_standard_split_db_10ms", "client_rtt_ms": 50, "client_bw_mbps": 100, "client_loss_pct": 0.1, "db_rtt_ms": 10, "db_bw_mbps": 300, "db_loss_pct": 0.0 },
+      { "name": "wan_slow_lossy_split_db", "client_rtt_ms": 100, "client_bw_mbps": 50, "client_loss_pct": 1.0, "db_rtt_ms": 5, "db_bw_mbps": 300, "db_loss_pct": 0.0 },
+      { "name": "wan_mobile_200ms", "client_rtt_ms": 200, "client_bw_mbps": 10, "client_loss_pct": 1.0, "db_rtt_ms": 2, "db_bw_mbps": 1000, "db_loss_pct": 0.0 }
+    ]
+  },
+  "concurrency_levels": [1, 5, 10, 25, 50, 100],
+  "modes": {
+    "short": {
+      "warmup": 2,
+      "repeats": 7,
+      "local_sizes": ["XS", "S", "M"],
+      "remote_sizes": ["XS", "S", "M"],
+      "load_duration_s": 5
+    },
+    "standard": {
+      "warmup": 3,
+      "repeats": 15,
+      "local_sizes": ["XS", "S", "M", "L"],
+      "remote_sizes": ["XS", "S", "M"],
+      "load_duration_s": 8
+    },
+    "extended": {
+      "warmup": 5,
+      "repeats": 25,
+      "local_sizes": ["XS", "S", "M", "L", "XL"],
+      "remote_sizes": ["XS", "S", "M", "L"],
+      "load_duration_s": 15
+    }
+  },
+  "limits": {
+    "operation_timeout_s": 120,
+    "neo4j_batch_size": 2000,
+    "neo4j_pool_size": 50,
+    "min_free_vm_ram_mib_for_xl": 3500
+  }
+}

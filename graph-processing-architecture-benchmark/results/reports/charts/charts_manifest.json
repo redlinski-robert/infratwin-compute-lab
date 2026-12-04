@@ -1,0 +1,308 @@
+{
+  "experiment_id": "EXP-04",
+  "config_version": "GRAPH-BENCH-01-v1.0",
+  "config_sha256": "cc685c5d25128f0eece3776b9441ab6387bb6ec6b0c2974a415f3b5abce03493",
+  "chart_count": 15,
+  "charts": [
+    {
+      "chart_id": "01",
+      "title": "Python Native vs C# Native Performance by Graph Size (XS..L & XL CSR)",
+      "data_source": "raw/stage1_local.json + raw/stage1_extended_L_and_XL.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "01_python_vs_csharp_by_size.png",
+          "bytes": 80653,
+          "sha256": "072e5f69312828c1ef895d17cd2214230ce2622c929afb6d5e7543c200d5562c"
+        },
+        {
+          "format": "svg",
+          "filename": "01_python_vs_csharp_by_size.svg",
+          "bytes": 97928,
+          "sha256": "e27ecf90320dc76d2b8ec6cd1dc82d6b85990c44802403b1dcebab397ece3cdf"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "02",
+      "title": "Native In-Memory vs Neo4j Latency by Graph Size",
+      "data_source": "raw/stage1_local.json + raw/stage1_extended_L_and_XL.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "02_native_vs_neo4j_by_size.png",
+          "bytes": 95832,
+          "sha256": "da56db5222b42b668ff3705a937771e02c1287a4516778d3895d0ba449f98c9e"
+        },
+        {
+          "format": "svg",
+          "filename": "02_native_vs_neo4j_by_size.svg",
+          "bytes": 104214,
+          "sha256": "2c08d88a2516191aee5d6069f3a09957a9df3a551abed4f412853f0d840504bc"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "03",
+      "title": "Bootstrap 95% CIs & Cliff's Delta Across Controlled RTT (0..200 ms)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "03_csharp_vs_python_by_rtt_and_cliffs_delta.png",
+          "bytes": 152038,
+          "sha256": "63ca8f197ac45af63870361ac56998ac9970e8e71e99f5cb67284812b59ace07"
+        },
+        {
+          "format": "svg",
+          "filename": "03_csharp_vs_python_by_rtt_and_cliffs_delta.svg",
+          "bytes": 117347,
+          "sha256": "aadff75870a0e4abe55f0649627536baa68ca80dae51083b364e4076b87c6638"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "04",
+      "title": "Multi-User Concurrency Throughput & p95 Latency (1..100 Clients)",
+      "data_source": "raw/stage7_load.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "04_latency_and_rps_by_clients.png",
+          "bytes": 157645,
+          "sha256": "03f960d602b5930b5c7e318c7112b3dc1039a1cf6fb8174e086ccba456bbc56a"
+        },
+        {
+          "format": "svg",
+          "filename": "04_latency_and_rps_by_clients.svg",
+          "bytes": 102291,
+          "sha256": "b2658feaeb4583210fc8c1a68e081763f1cc1499ca9680fd32dce697c8ba54c1"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "05",
+      "title": "Multi-Graph Server RAM Scaling & Python Multi-Worker Duplication",
+      "data_source": "raw/stage3_remote.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "05_ram_multi_graph_and_processes.png",
+          "bytes": 136810,
+          "sha256": "f099427cc7ff17fd31c6be1ce07c28791991b5c3300931579a9a538274503cb8"
+        },
+        {
+          "format": "svg",
+          "filename": "05_ram_multi_graph_and_processes.svg",
+          "bytes": 96209,
+          "sha256": "fc833f3a593c251efd885d933124b294f19a09882ee080461b2d87b64bdf4acc"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "06",
+      "title": "Refresh Interval Cost, Incremental Churn & Delta Sync Trade-Offs",
+      "data_source": "raw/stage4_refresh.json + raw/stage5_sync.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "06_refresh_and_sync_tradeoffs.png",
+          "bytes": 205335,
+          "sha256": "1e722c65dca5510f3038dfc45563f9c3e09e52f00434ed2fd7e58d88e0af5675"
+        },
+        {
+          "format": "svg",
+          "filename": "06_refresh_and_sync_tradeoffs.svg",
+          "bytes": 138193,
+          "sha256": "6b5f222a0c136db803a11a5651be8a7ddc777cc8b7fe5a0a09a4c1747fd5b5e7"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "07",
+      "title": "Local Engine Idle RAM, Cold Startup & Restart Recovery",
+      "data_source": "raw/stage1_local.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "07_local_resources_and_startup.png",
+          "bytes": 93211,
+          "sha256": "4420b382cee811a861fa756e2b0105ec7483b472a5a087adff91fa46027c428a"
+        },
+        {
+          "format": "svg",
+          "filename": "07_local_resources_and_startup.svg",
+          "bytes": 89284,
+          "sha256": "74d4e89f7d71773e47eb14c70725c8fd10a8724993021be6597c83cdb855ede5"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "08",
+      "title": "Empirical Measurement Distributions (with explicit N/A for failures)",
+      "data_source": "raw/stage1_local.json + raw/stage6_network.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "08_empirical_distributions.png",
+          "bytes": 122317,
+          "sha256": "9c7c8a091c1495ea1052ce78d89dc38c00b7384ce0eb8cd088d8ddcab76a67a2"
+        },
+        {
+          "format": "svg",
+          "filename": "08_empirical_distributions.svg",
+          "bytes": 96111,
+          "sha256": "83b3aeae35039f12cfa304fb4444770d0e3da289d1e6c992a7cd681531b50498"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "09",
+      "title": "Monte Carlo Convergence Analysis (MC-01 / dirichlet_alpha_25)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "09_mc_convergence.png",
+          "bytes": 138888,
+          "sha256": "41f914c7b3363a094353974254d585f2bb8b8c022f96459e10363174e634d19e"
+        },
+        {
+          "format": "svg",
+          "filename": "09_mc_convergence.svg",
+          "bytes": 103630,
+          "sha256": "9e7cf07a6c34fc1daf8038ae33e59823402ee30e8b1c93e3f72432320344fdd4"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "10",
+      "title": "Monte Carlo Rank Position Distribution (MC-03)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "10_rank_distribution.png",
+          "bytes": 89160,
+          "sha256": "e37a01eee8ada30057bf4f147c7ec0be9c32c82b7ad8c56aa6de8e5014b29a8f"
+        },
+        {
+          "format": "svg",
+          "filename": "10_rank_distribution.svg",
+          "bytes": 104046,
+          "sha256": "7c4bb4126b0d17b093633775a762c9ef87fdd8fbee0ba68671074724ed39a263"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "11",
+      "title": "Final Weighted Score Distributions (MC-03)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "11_score_distributions.png",
+          "bytes": 108521,
+          "sha256": "20c26e197e20115ee751bba04b68d713c2c918998bdba1563535d766999f86af"
+        },
+        {
+          "format": "svg",
+          "filename": "11_score_distributions.svg",
+          "bytes": 83190,
+          "sha256": "19a359efc2aa8d0ae90b890a615417a125446894c6995d00dd81a384a6987ffa"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "12",
+      "title": "Winner Stability Heatmap across Scenarios & Profiles",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "12_ranking_stability_heatmap.png",
+          "bytes": 161679,
+          "sha256": "173c54004997c6fdb3eb1ddb720a9044ac39af48a7b0ec99bc7e4a7387cb198f"
+        },
+        {
+          "format": "svg",
+          "filename": "12_ranking_stability_heatmap.svg",
+          "bytes": 158789,
+          "sha256": "ef5a2f1a561e8357a5d74e3b9677b767da94a3122f5a29ccdb68d08f6c1d3727"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "13",
+      "title": "OAT Weight Sensitivity & Exact Crossover Points",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "13_oat_sensitivity_crossovers.png",
+          "bytes": 307337,
+          "sha256": "71f9089cfe47fc3246306483d052c129192359e6a8f52f1229f5cac2f99681e2"
+        },
+        {
+          "format": "svg",
+          "filename": "13_oat_sensitivity_crossovers.svg",
+          "bytes": 239098,
+          "sha256": "c743dde64be4775f28e722499065f024c8b2a6287256b7c78657493cceeb03a9"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "14",
+      "title": "Comparison of Uncertainty Models (MC-01 to MC-04, Uniform vs Dirichlet)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "14_uncertainty_models_comparison.png",
+          "bytes": 79838,
+          "sha256": "4fc5fe5c3168cd172a3fb4113721020fe05b9aba86adc5372ff543893b3a56ef"
+        },
+        {
+          "format": "svg",
+          "filename": "14_uncertainty_models_comparison.svg",
+          "bytes": 81079,
+          "sha256": "262385975661f6a12b0ae0f8948037442bce1b86f24121264bfb2649a7e14250"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "15",
+      "title": "Pareto Frontier (2D Projection vs 4D Macro vs Full 11D)",
+      "data_source": "processed/consolidated_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "15_pareto_frontier.png",
+          "bytes": 109969,
+          "sha256": "e96bca1f1543510d9ef54e1715988dd11341cf1bd90281b53c120e8e2eb8a79b"
+        },
+        {
+          "format": "svg",
+          "filename": "15_pareto_frontier.svg",
+          "bytes": 79996,
+          "sha256": "c05a68c6adb33a28fb9a2cfa5e20209b9fde3cf344dc418fe747bdbeb9e7714a"
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

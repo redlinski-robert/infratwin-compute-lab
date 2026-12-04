@@ -1,0 +1,67 @@
+{
+  "created_at": "2026-12-06T19:34:00Z",
+  "completed": {
+    "smoke": {
+      "finished_at": "2026-12-06T19:34:51Z",
+      "info": {
+        "passed": true
+      }
+    },
+    "validate": {
+      "finished_at": "2026-12-06T19:37:29Z",
+      "info": {
+        "passed": true
+      }
+    },
+    "stage1": {
+      "finished_at": "2026-12-06T20:07:59Z",
+      "info": {
+        "file": "stage1_local.json"
+      }
+    },
+    "stage2": {
+      "finished_at": "2026-12-06T20:33:16Z",
+      "info": {
+        "file": "stage2_local_persistence.json"
+      }
+    },
+    "stage3": {
+      "finished_at": "2026-12-06T20:41:21Z",
+      "info": {
+        "file": "stage3_remote.json"
+      }
+    },
+    "stage4": {
+      "finished_at": "2026-12-06T20:55:04Z",
+      "info": {
+        "file": "stage4_refresh.json"
+      }
+    },
+    "stage5": {
+      "finished_at": "2026-12-06T20:55:47Z",
+      "info": {
+        "file": "stage5_sync.json"
+      }
+    },
+    "stage6": {
+      "finished_at": "2026-12-06T21:08:21Z",
+      "info": {
+        "file": "stage6_network.json"
+      }
+    },
+    "stage7": {
+      "finished_at": "2026-12-06T21:15:02Z",
+      "info": {
+        "file": "stage7_load.json"
+      }
+    },
+    "analyze": {
+      "finished_at": "2026-12-06T21:15:15Z",
+      "info": {
+        "charts_and_tables": "generated",
+        "processed_dir": "results/processed",
+        "charts_dir": "results/reports/charts"
+      }
+    }
+  }
+}

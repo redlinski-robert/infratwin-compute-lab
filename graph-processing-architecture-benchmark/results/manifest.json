@@ -1,0 +1,259 @@
+{
+  "run_label": "EXP-04",
+  "config_version": "GRAPH-BENCH-01-v1.0",
+  "config_sha256": "cc685c5d25128f0eece3776b9441ab6387bb6ec6b0c2974a415f3b5abce03493",
+  "chart_manifest": "reports/charts/charts_manifest.json",
+  "file_count": 50,
+  "files": [
+    {
+      "path": "raw/checkpoint.json",
+      "bytes": 1499,
+      "sha256": "af2a9f07014407d5c129a1a83e4c252ad98e6b2980fab789a791fc889744bd67"
+    },
+    {
+      "path": "raw/smoke_results.json",
+      "bytes": 1252,
+      "sha256": "79ed38c61eec04e04b73ff765c4231f1110aab901f0039ed34dd422a164c5f2a"
+    },
+    {
+      "path": "raw/stage1_extended_L_and_XL.json",
+      "bytes": 12381,
+      "sha256": "bd6a85a1868ced0a5f07274701e229653c4446dbdaca417b6a9a6653ea7a1396"
+    },
+    {
+      "path": "raw/stage1_local.json",
+      "bytes": 277289,
+      "sha256": "cda39ae731f6063078849032693fcf98e1736dbc0fce6ad63eaf83e3963b7980"
+    },
+    {
+      "path": "raw/stage2_local_persistence.json",
+      "bytes": 9997,
+      "sha256": "749e238daf20e50b922bac329fb8324bb5fa513a387b9df4c095ddcc6650bca2"
+    },
+    {
+      "path": "raw/stage3_remote.json",
+      "bytes": 506489,
+      "sha256": "af2863d5b4ecc54220f7309621e841cb18b9bc6b9c5d7ba0e52c0870bb36e674"
+    },
+    {
+      "path": "raw/stage4_refresh.json",
+      "bytes": 118792,
+      "sha256": "e9899ff6589cac67a1ec68bbdc153dc80aa103914ed00e43209ebda06d94d0b2"
+    },
+    {
+      "path": "raw/stage5_sync.json",
+      "bytes": 18779,
+      "sha256": "b5ca8b0a0159281d245bb744675ac135a4d9aca9c6ef4648c723f2e268fbf2bf"
+    },
+    {
+      "path": "raw/stage6_network.json",
+      "bytes": 609808,
+      "sha256": "62c7a519f3ae3c039435677be46ffab4e764ede1b9592030cb7008f1d0fd5217"
+    },
+    {
+      "path": "raw/stage7_load.json",
+      "bytes": 433130,
+      "sha256": "2dad90fda38aaf888b16806a26095feadbfcd4fa26153ebfdf717ef020f3cf3b"
+    },
+    {
+      "path": "raw/validation_results.json",
+      "bytes": 4586,
+      "sha256": "4c3fc5cf86e8097396469a4eb5289a06b192a5f44683c11e7ede0d92c68d7ea5"
+    },
+    {
+      "path": "processed/consolidated_analysis.json",
+      "bytes": 1360660,
+      "sha256": "ef4584e7dd1296208a107d8624d0209ca3977aa556277bf4fe928b008620f169"
+    },
+    {
+      "path": "processed/crossover_points.csv",
+      "bytes": 3391,
+      "sha256": "158275bfd591578af20f3193c3c2321bd460e8d9572236324ba09975257ff7a5"
+    },
+    {
+      "path": "processed/csharp_attenuation_by_rtt.csv",
+      "bytes": 10190,
+      "sha256": "950e16a72c26353b2a74b5414ebf5a1808bf7f71a6b61578d8aa3955f9bb86f7"
+    },
+    {
+      "path": "processed/decision_matrix_scores.csv",
+      "bytes": 1485,
+      "sha256": "6bb9c0183269edfdb5d693723d7b64e161cb613669ff811feecb43b50a626a49"
+    },
+    {
+      "path": "processed/local_performance_summary.csv",
+      "bytes": 19990,
+      "sha256": "27322124e2bbe23af752efea4be9d38ed68e8a5dee15fd4ddcbcfa56d4473f16"
+    },
+    {
+      "path": "processed/mc_convergence.csv",
+      "bytes": 7711,
+      "sha256": "6a366b99fd68c1e234c55926222a69b822ebd6ea3e1a09ab81a2a4683a825de2"
+    },
+    {
+      "path": "processed/oat_sensitivity.csv",
+      "bytes": 799,
+      "sha256": "ae8572c5550ef30fde67b0d29789530e937b761edc21870bd535e31e547f3f9d"
+    },
+    {
+      "path": "processed/remote_decomposition_summary.csv",
+      "bytes": 21156,
+      "sha256": "4b821473d2cc489aa4653a821e729ea3accf25d85a2a9d9e0b27c12b6529808f"
+    },
+    {
+      "path": "reports/charts/01_python_vs_csharp_by_size.png",
+      "bytes": 80653,
+      "sha256": "072e5f69312828c1ef895d17cd2214230ce2622c929afb6d5e7543c200d5562c"
+    },
+    {
+      "path": "reports/charts/01_python_vs_csharp_by_size.svg",
+      "bytes": 97928,
+      "sha256": "e27ecf90320dc76d2b8ec6cd1dc82d6b85990c44802403b1dcebab397ece3cdf"
+    },
+    {
+      "path": "reports/charts/02_native_vs_neo4j_by_size.png",
+      "bytes": 95832,
+      "sha256": "da56db5222b42b668ff3705a937771e02c1287a4516778d3895d0ba449f98c9e"
+    },
+    {
+      "path": "reports/charts/02_native_vs_neo4j_by_size.svg",
+      "bytes": 104214,
+      "sha256": "2c08d88a2516191aee5d6069f3a09957a9df3a551abed4f412853f0d840504bc"
+    },
+    {
+      "path": "reports/charts/03_csharp_vs_python_by_rtt_and_cliffs_delta.png",
+      "bytes": 152038,
+      "sha256": "63ca8f197ac45af63870361ac56998ac9970e8e71e99f5cb67284812b59ace07"
+    },
+    {
+      "path": "reports/charts/03_csharp_vs_python_by_rtt_and_cliffs_delta.svg",
+      "bytes": 117347,
+      "sha256": "aadff75870a0e4abe55f0649627536baa68ca80dae51083b364e4076b87c6638"
+    },
+    {
+      "path": "reports/charts/04_latency_and_rps_by_clients.png",
+      "bytes": 157645,
+      "sha256": "03f960d602b5930b5c7e318c7112b3dc1039a1cf6fb8174e086ccba456bbc56a"
+    },
+    {
+      "path": "reports/charts/04_latency_and_rps_by_clients.svg",
+      "bytes": 102291,
+      "sha256": "b2658feaeb4583210fc8c1a68e081763f1cc1499ca9680fd32dce697c8ba54c1"
+    },
+    {
+      "path": "reports/charts/05_ram_multi_graph_and_processes.png",
+      "bytes": 136810,
+      "sha256": "f099427cc7ff17fd31c6be1ce07c28791991b5c3300931579a9a538274503cb8"
+    },
+    {
+      "path": "reports/charts/05_ram_multi_graph_and_processes.svg",
+      "bytes": 96209,
+      "sha256": "fc833f3a593c251efd885d933124b294f19a09882ee080461b2d87b64bdf4acc"
+    },
+    {
+      "path": "reports/charts/06_refresh_and_sync_tradeoffs.png",
+      "bytes": 205335,
+      "sha256": "1e722c65dca5510f3038dfc45563f9c3e09e52f00434ed2fd7e58d88e0af5675"
+    },
+    {
+      "path": "reports/charts/06_refresh_and_sync_tradeoffs.svg",
+      "bytes": 138193,
+      "sha256": "6b5f222a0c136db803a11a5651be8a7ddc777cc8b7fe5a0a09a4c1747fd5b5e7"
+    },
+    {
+      "path": "reports/charts/07_local_resources_and_startup.png",
+      "bytes": 93211,
+      "sha256": "4420b382cee811a861fa756e2b0105ec7483b472a5a087adff91fa46027c428a"
+    },
+    {
+      "path": "reports/charts/07_local_resources_and_startup.svg",
+      "bytes": 89284,
+      "sha256": "74d4e89f7d71773e47eb14c70725c8fd10a8724993021be6597c83cdb855ede5"
+    },
+    {
+      "path": "reports/charts/08_empirical_distributions.png",
+      "bytes": 122317,
+      "sha256": "9c7c8a091c1495ea1052ce78d89dc38c00b7384ce0eb8cd088d8ddcab76a67a2"
+    },
+    {
+      "path": "reports/charts/08_empirical_distributions.svg",
+      "bytes": 96111,
+      "sha256": "83b3aeae35039f12cfa304fb4444770d0e3da289d1e6c992a7cd681531b50498"
+    },
+    {
+      "path": "reports/charts/09_mc_convergence.png",
+      "bytes": 138888,
+      "sha256": "41f914c7b3363a094353974254d585f2bb8b8c022f96459e10363174e634d19e"
+    },
+    {
+      "path": "reports/charts/09_mc_convergence.svg",
+      "bytes": 103630,
+      "sha256": "9e7cf07a6c34fc1daf8038ae33e59823402ee30e8b1c93e3f72432320344fdd4"
+    },
+    {
+      "path": "reports/charts/10_rank_distribution.png",
+      "bytes": 89160,
+      "sha256": "e37a01eee8ada30057bf4f147c7ec0be9c32c82b7ad8c56aa6de8e5014b29a8f"
+    },
+    {
+      "path": "reports/charts/10_rank_distribution.svg",
+      "bytes": 104046,
+      "sha256": "7c4bb4126b0d17b093633775a762c9ef87fdd8fbee0ba68671074724ed39a263"
+    },
+    {
+      "path": "reports/charts/11_score_distributions.png",
+      "bytes": 108521,
+      "sha256": "20c26e197e20115ee751bba04b68d713c2c918998bdba1563535d766999f86af"
+    },
+    {
+      "path": "reports/charts/11_score_distributions.svg",
+      "bytes": 83190,
+      "sha256": "19a359efc2aa8d0ae90b890a615417a125446894c6995d00dd81a384a6987ffa"
+    },
+    {
+      "path": "reports/charts/12_ranking_stability_heatmap.png",
+      "bytes": 161679,
+      "sha256": "173c54004997c6fdb3eb1ddb720a9044ac39af48a7b0ec99bc7e4a7387cb198f"
+    },
+    {
+      "path": "reports/charts/12_ranking_stability_heatmap.svg",
+      "bytes": 158789,
+      "sha256": "ef5a2f1a561e8357a5d74e3b9677b767da94a3122f5a29ccdb68d08f6c1d3727"
+    },
+    {
+      "path": "reports/charts/13_oat_sensitivity_crossovers.png",
+      "bytes": 307337,
+      "sha256": "71f9089cfe47fc3246306483d052c129192359e6a8f52f1229f5cac2f99681e2"
+    },
+    {
+      "path": "reports/charts/13_oat_sensitivity_crossovers.svg",
+      "bytes": 239098,
+      "sha256": "c743dde64be4775f28e722499065f024c8b2a6287256b7c78657493cceeb03a9"
+    },
+    {
+      "path": "reports/charts/14_uncertainty_models_comparison.png",
+      "bytes": 79838,
+      "sha256": "4fc5fe5c3168cd172a3fb4113721020fe05b9aba86adc5372ff543893b3a56ef"
+    },
+    {
+      "path": "reports/charts/14_uncertainty_models_comparison.svg",
+      "bytes": 81079,
+      "sha256": "262385975661f6a12b0ae0f8948037442bce1b86f24121264bfb2649a7e14250"
+    },
+    {
+      "path": "reports/charts/15_pareto_frontier.png",
+      "bytes": 109969,
+      "sha256": "e96bca1f1543510d9ef54e1715988dd11341cf1bd90281b53c120e8e2eb8a79b"
+    },
+    {
+      "path": "reports/charts/15_pareto_frontier.svg",
+      "bytes": 79996,
+      "sha256": "c05a68c6adb33a28fb9a2cfa5e20209b9fde3cf344dc418fe747bdbeb9e7714a"
+    },
+    {
+      "path": "reports/charts/charts_manifest.json",
+      "bytes": 10053,
+      "sha256": "2b207a6efa480a223f5c9b7ab261d3c27e2d920b29ae90947358216a4d240d8c"
+    }
+  ]
+}

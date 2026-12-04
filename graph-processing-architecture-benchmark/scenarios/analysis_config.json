@@ -1,0 +1,297 @@
+{
+  "config_version": "GRAPH-BENCH-01-v1.0",
+  "experiment_id": "EXP-04",
+  "study_id": "GRAPH-BENCH-01",
+  "seeds": {
+    "primary": 20261204,
+    "convergence_seeds": [20261204, 20261205, 20261206, 20261207, 20261208]
+  },
+  "precision": {
+    "tie_tolerance": 1e-9,
+    "practical_tie_tolerance_check": 0.02,
+    "display_decimals_scores": 4,
+    "display_decimals_pct": 2,
+    "display_decimals_ms": 3
+  },
+  "statistics": {
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 2000,
+    "block_bootstrap_enabled": true,
+    "outlier_rule": "tukey_1.5_iqr_flag_only",
+    "practical_rel_thresholds_pct": [15.0, 10.0, 5.0, 1.0],
+    "practical_abs_thresholds_ms": [1.0, 5.0, 10.0, 25.0, 50.0]
+  },
+  "missing_data": {
+    "decision_matrix_policy": "strict_error",
+    "pareto_policy": "exclude",
+    "chart_na_label": "N/A",
+    "never_coerce_missing_to_zero": true
+  },
+  "criteria": [
+    {
+      "code": "local_perf",
+      "name": "Local Performance",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "ms (geomean S & M warm latency)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "remote_perf",
+      "name": "Remote Performance",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "ms (open-loop 50 RPS p95 / WAN cache-effective latency)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "client_res",
+      "name": "Client Resources",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "MiB (50% idle RAM + 50% active M peak RSS)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "server_res",
+      "name": "Server Resources",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "composite (25-graph server RAM + WAN CPU ms/1k req)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "scalability",
+      "name": "Scalability",
+      "direction": "maximize",
+      "provenance": "modeled",
+      "unit": "composite (Stage VII throughput + Stage III multi-worker + Stage V cache offload)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.25
+    },
+    {
+      "code": "durability",
+      "name": "Data Durability",
+      "direction": "maximize",
+      "provenance": "estimated",
+      "unit": "score 1..5 (anchored on Stage II durability class D0..D3)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.35
+    },
+    {
+      "code": "freshness",
+      "name": "Data Freshness",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "ms (Stage IV update/propagation latency & Stage V sync latency)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "reliability",
+      "name": "Reliability & Correctness",
+      "direction": "maximize",
+      "provenance": "estimated",
+      "unit": "score 1..5 (oracle parity, error rate, single vs dual engine drift risk)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.35
+    },
+    {
+      "code": "deploy_cx",
+      "name": "Deployment Complexity",
+      "direction": "maximize",
+      "provenance": "expert",
+      "unit": "rubric 1..5 (higher = simpler deployment)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.50
+    },
+    {
+      "code": "maint_cx",
+      "name": "Maintenance Complexity",
+      "direction": "maximize",
+      "provenance": "expert",
+      "unit": "rubric 1..5 (higher = simpler maintenance)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.50
+    },
+    {
+      "code": "migration_cost",
+      "name": "Migration Cost (from InfraTwin)",
+      "direction": "maximize",
+      "provenance": "expert",
+      "unit": "rubric 1..5 (higher = lower migration cost)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.50
+    }
+  ],
+  "alternative_normalizations": ["log_minmax", "linear_minmax", "rank"],
+  "baseline_weights": {
+    "local_perf": 12.0,
+    "remote_perf": 12.0,
+    "client_res": 11.0,
+    "server_res": 10.0,
+    "scalability": 10.0,
+    "durability": 9.0,
+    "freshness": 8.0,
+    "reliability": 8.0,
+    "deploy_cx": 7.0,
+    "maint_cx": 7.0,
+    "migration_cost": 6.0
+  },
+  "decision_profiles": {
+    "Balanced (Pre-Registered)": {
+      "local_perf": 12.0,
+      "remote_perf": 12.0,
+      "client_res": 11.0,
+      "server_res": 10.0,
+      "scalability": 10.0,
+      "durability": 9.0,
+      "freshness": 8.0,
+      "reliability": 8.0,
+      "deploy_cx": 7.0,
+      "maint_cx": 7.0,
+      "migration_cost": 6.0
+    },
+    "Local-First Desktop": {
+      "local_perf": 16.0,
+      "remote_perf": 5.0,
+      "client_res": 20.0,
+      "server_res": 5.0,
+      "scalability": 5.0,
+      "durability": 10.0,
+      "freshness": 6.0,
+      "reliability": 10.0,
+      "deploy_cx": 11.0,
+      "maint_cx": 7.0,
+      "migration_cost": 5.0
+    },
+    "Enterprise Multi-User Server": {
+      "local_perf": 5.0,
+      "remote_perf": 16.0,
+      "client_res": 5.0,
+      "server_res": 16.0,
+      "scalability": 18.0,
+      "durability": 14.0,
+      "freshness": 10.0,
+      "reliability": 8.0,
+      "deploy_cx": 3.0,
+      "maint_cx": 3.0,
+      "migration_cost": 2.0
+    },
+    "Lean Team / Low Maintenance": {
+      "local_perf": 8.0,
+      "remote_perf": 8.0,
+      "client_res": 8.0,
+      "server_res": 8.0,
+      "scalability": 8.0,
+      "durability": 8.0,
+      "freshness": 6.0,
+      "reliability": 10.0,
+      "deploy_cx": 12.0,
+      "maint_cx": 14.0,
+      "migration_cost": 10.0
+    },
+    "Maximum Compute Performance": {
+      "local_perf": 22.0,
+      "remote_perf": 22.0,
+      "client_res": 8.0,
+      "server_res": 12.0,
+      "scalability": 14.0,
+      "durability": 6.0,
+      "freshness": 8.0,
+      "reliability": 4.0,
+      "deploy_cx": 2.0,
+      "maint_cx": 1.0,
+      "migration_cost": 1.0
+    },
+    "Low-Latency WAN": {
+      "local_perf": 14.0,
+      "remote_perf": 22.0,
+      "client_res": 10.0,
+      "server_res": 8.0,
+      "scalability": 10.0,
+      "durability": 8.0,
+      "freshness": 14.0,
+      "reliability": 6.0,
+      "deploy_cx": 3.0,
+      "maint_cx": 3.0,
+      "migration_cost": 2.0
+    }
+  },
+  "monte_carlo": {
+    "convergence_iterations": [1000, 5000, 10000, 25000, 50000],
+    "target_max_mcse": 0.005,
+    "target_max_delta": 0.005,
+    "weight_perturbation_ranges": [0.10, 0.20, 0.25, 0.50],
+    "dirichlet_concentrations": [100.0, 50.0, 25.0, 10.0],
+    "primary_weight_perturbation": 0.25,
+    "primary_dirichlet_concentration": 50.0,
+    "score_uncertainty_distribution": "triangular",
+    "single_obs_hypothetical_cv": 0.05,
+    "hypothetical_model_disclosure": "For criteria based on expert judgment (deploy_cx, maint_cx, migration_cost), rubric scores (durability, reliability), or single-shot measurements (n=1 RAM/CPU snapshots), uncertainty bounds represent an explicit hypothetical sensitivity model rather than an empirical error distribution."
+  },
+  "oat": {
+    "perturbation_deltas": [-0.50, -0.25, -0.20, -0.10, 0.10, 0.20, 0.25, 0.50],
+    "grid_points": 101
+  },
+  "pareto": {
+    "macro_objectives": {
+      "performance": ["local_perf", "remote_perf", "scalability"],
+      "resource_efficiency": ["client_res", "server_res"],
+      "data_guarantees": ["durability", "freshness", "reliability"],
+      "operational_simplicity": ["deploy_cx", "maint_cx", "migration_cost"]
+    },
+    "projection_2d": {
+      "x_objective": "performance",
+      "y_objective": "operational_simplicity",
+      "x_direction": "maximize",
+      "y_direction": "maximize"
+    }
+  },
+  "export": {
+    "chart_formats": ["png", "svg"],
+    "chart_dpi": 150,
+    "export_csv": true,
+    "export_json": true
+  },
+  "charts": {
+    "style": "analysis/visualization/research.mplstyle",
+    "architecture_labels": {
+      "ARCH-A": "Py Native Local + Py Native Remote",
+      "ARCH-B": "C# Native Local + C# Native Remote",
+      "ARCH-C": "Py+Neo4j Local + Py+Neo4j Remote",
+      "ARCH-D": "C#+Neo4j Local + C#+Neo4j Remote",
+      "ARCH-E": "C# Native Local + Py+Neo4j Remote",
+      "ARCH-F": "Py Native Local + Py+Neo4j Remote",
+      "ARCH-G": "C# Native Local + C#+Neo4j Remote",
+      "ARCH-H": "Py Native Cache/Delta + Remote Neo4j",
+      "ARCH-I": "Py Native + Shared RAM + Delta/Cache"
+    }
+  }
+}

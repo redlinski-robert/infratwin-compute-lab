@@ -13,6 +13,19 @@ Isolated empirical architecture laboratory, canonical contract specifications, i
 | **01** | **Compute Engine Architecture** *(Python vs .NET 10)* | `exp-01-compute-engine` | 4 variants: Initial PoC Python (`A`), Refined Python Candidate (`B`), Hybrid Python + .NET 10 (`C`), Full .NET (`D` ref) | **Variant B (`4.353`) won 100% of 10k Monte Carlo perturbations** (`13.9×-90.9×` gain from initial PoC to refined Python; IPC/JSON erased .NET gains E2E on 5/7 cases). **Proposed:** Adopt refined Python core first. | [Report](results/BENCHMARK_REPORT.md) · [ADR](docs/ADR-COMPUTE-ARCHITECTURE.md) · [Criteria](docs/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](results/benchmark_results.json) |
 | **02** | **Local-First Message Broker & Task Execution** *(Variants A-G)* | `exp-02-messaging-brokers` | 7 stacks + `A_split` control + `G1`/`G2`/`G3`: Redis+Dramatiq (`A`), Redis+RQ (`B`), Redis Streams+Taskiq (`C`), RabbitMQ+Dramatiq (`D`), NATS JetStream+Taskiq (`E`), PostgreSQL+Procrastinate (`F`), Hybrid Redis+Dramatiq+Taskiq (`G`) | **Statistical tie at top:** `E` (`4.208`) ≈ `A` (`4.183`, #1 Minimal Desktop `+0.147`, `-90 MiB` RAM, #1 CPU & Cache) ≈ `C` (`4.167`). `G2` (`3.839`, 0% MC wins) lost to single-framework `A` & `A_split` (`3.951`). `B` & `F` failed cancel gate `G-06`. **Proposed (`PROPOSED`):** Retain hardened **Variant A** (BSD-3-Clause Redis 7.2 / Valkey 8 + Dramatiq); keep **Variant E** as P2/P3 Shared Workspace / `.NET` path. | [Guide](messaging/README.md) · [Report](messaging/BENCHMARK_REPORT.md) · [ADR](messaging/ADR-MESSAGING-ARCHITECTURE.md) · [Criteria](messaging/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](messaging/results/benchmark_results.json) |
 | **03** | **Local & Remote Broker Topology, Queue Isolation & Multi-Tenant Execution** *(MSG-BENCH-02)* | `exp-03-compute-topology` | 10 Level 0-1 isolation configs (`A0`, `A_split`, `A1` sweeps + `A1_tuned_poll25`) + 11 Level 2-7 topologies (`B1`, `B2`, `B2_central_ctrl`, `B3`, `B3_db`, `C0`, `C1`, `C2`, `D0`, `D1`, `E1`, `V1` Valkey `7.2.11`) across Levels 0-7, 26 FI, 26 SEC & 12 oracles | **`A1_tuned_poll25` cut interactive p95 `-97.1%`** (`1,590.0 → 46.85 ms`, `< 100 ms` target met). **`B2` (`4.598`) won #1 overall, 11/11 stakeholder profiles, `0` OAT flips & `100.0%` of 10k MC draws** (`26/26` SEC, `26/26` FI, `5/5` offline, `-79.5%` central messages, `184.5 MiB` client RAM). **`E1` (`4.448`)** ranked #2 as clean enterprise/remote-vhost + `.NET` upgrade path. Valkey `7.2.11` (`V1`) verified as BSD-3-Clause drop-in. **Proposed (`PROPOSED`):** **Topology `B2`** (Valkey/Redis + isolated Dramatiq pools) for P1; **`E1`** behind `BrokerAdapter` for enterprise multi-org / `.NET` remote. | [Guide](topology/README.md) · [Report](topology/TOPOLOGY_BENCHMARK_REPORT.md) · [ADR](topology/ADR-COMPUTE-TOPOLOGY.md) · [Criteria](topology/PRE_REGISTERED_CRITERIA.md) · [Consolidated JSON](topology/reports/raw/consolidated_topology_analysis.json) |
+| **04** | **Local & Distributed Graph Processing Architectures with Periodic Synchronization** *(GRAPH-BENCH-01)* | `exp-04-graph-processing` | 4 implementations (`A: Python Native`, `B: C#/.NET 10 Native`, `C: Python+Neo4j 5.26`, `D: C#+Neo4j 5.26`, `equiv` & `opt`), Stages I-VII (`L01-L04`, `R01-R04`, `S01-S08`, `C01-C07`), 7 topologies, kernel `tc/netem` (`0-200 ms` RTT, `10-1000 Mb/s`, `0-1%` loss), `1-100` clients, `ARCH-A..ARCH-I`, shared `analysis/` package (MC-01..MC-05, Dirichlet, OAT crossovers, 11D/4D/2D Pareto, Cliff's Delta) | **Local Neo4j removal confirmed:** `-91%` to `-93%` idle RAM (`43.7` vs `472.7 MiB`), `-86%` startup (`3.41` vs `24.89 s`), `978x` faster blast-radius queries on `S`. **C# advantage attenuates in WAN/Neo4j:** `< 1%` E2E gap at `100-200 ms` RTT (`Cliff's Delta = +0.08..+0.10`), comparable LAN/WAN RPS at `c=25..100` (`96.8` vs `95.8`), while C# keeps `-38%` to `-41%` server CPU/1k req and `29.5x` faster compact-CSR `XL` build (`107.1 ms`, `117.6 MiB`). **Delta sync `C05`:** `-82.0%` transfer, `0.018 ms` local queries (`>= 4` query break-even). **`ARCH-I` (`4.5175`) ranked #1 across `6/6` profiles, 3 normalizations, `100%` `MC-03 ±25%`, and `99.32%` `MC-03 Dir(25)`** (all 9 Pareto-optimal in 11D; `ARCH-A`/`ARCH-B`/`ARCH-I` in 4D macro; nearest OAT flip `freshness @30.32% -> ARCH-B`). **Proposed (`Proposed`):** Adopt **`ARCH-I`** with documented freshness/correlation caveats. | [Guide](graph-processing-architecture-benchmark/README.md) · [Report](graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md) · [ADR](graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md) · [Methodology](graph-processing-architecture-benchmark/PRE_REGISTERED_METHODOLOGY.md) · [Consolidated JSON](graph-processing-architecture-benchmark/results/processed/consolidated_analysis.json) |
+
+---
+
+## Experiment 04 - Local & Distributed Graph Processing Architectures (`graph-processing-architecture-benchmark/`, `GRAPH-BENCH-01`)
+
+Full lab guide: [`graph-processing-architecture-benchmark/README.md`](graph-processing-architecture-benchmark/README.md)  
+Full empirical report (Stages I-VII, 15 PNG+SVG charts, MC-01..MC-05, OAT crossovers & 11D/4D/2D Pareto): [`graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md`](graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md)  
+Proposed ADR (Status: `Proposed`): [`graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md`](graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md)
+
+![Experiment 04 Winner Stability Heatmap across Scenarios and Profiles](graph-processing-architecture-benchmark/results/reports/charts/12_ranking_stability_heatmap.png)
+
+*All 15 charts (PNG + SVG) are published in [`graph-processing-architecture-benchmark/results/reports/charts/`](graph-processing-architecture-benchmark/results/reports/charts/), alongside raw JSON measurements ([`results/raw/`](graph-processing-architecture-benchmark/results/raw/)) and 7 processed CSV tables ([`results/processed/`](graph-processing-architecture-benchmark/results/processed/)).*
 
 ---
 
@@ -86,11 +99,12 @@ This benchmark empirically evaluated four compute architecture variants - **Vari
 
 ```text
 infratwin-compute-lab/
+├── analysis/                             # Shared analytical layer (validation, config, stats, MC, OAT, Pareto, Matplotlib visualization)
 ├── Dockerfile.bench                      # Experiment 01: Linux container (.NET 10 SDK + Python 3.12)
 ├── contracts/                            # Experiment 01: Draft 2020-12 JSON Schema & Python/TS/C# codegen
 ├── dotnet/                               # Experiment 01: Pure-BCL .NET 10 compute core & CLI runner
 ├── python/poc/                           # Experiment 01: Variant A/B engines, adapters, generators, benchmarks
-├── tests/                                # Experiment 01: 38 contract, oracle, differential & security tests
+├── tests/                                # Experiment 01 tests + tests/analysis/ (deterministic analytical & regression tests)
 ├── docs/                                 # Experiment 01: Pre-registered criteria, determinism spec & ADR
 ├── results/                              # Experiment 01: Benchmark report, raw JSON & sensitivity output
 └── messaging/                            # Experiment 02: Local-first Message Broker & Task Execution Lab (A-G)
@@ -124,6 +138,16 @@ infratwin-compute-lab/
     ├── PRE_REGISTERED_CRITERIA.md        # Frozen G-01..G-15, 9-criteria weights, 11 profiles & H01..H15
     ├── TOPOLOGY_BENCHMARK_REPORT.md      # Full empirical report across Levels 0-7 & 11 topologies
     └── ADR-COMPUTE-TOPOLOGY.md           # Proposed ADR (Status: PROPOSED)
+└── graph-processing-architecture-benchmark/ # Experiment 04: Local & Distributed Graph Processing Lab
+    ├── contracts/                        # Graph JSON Schema, canonical hash & shared cypher_queries.json
+    ├── generators/                       # Deterministic Xoshiro256**, 7 topologies, rules & change streams
+    ├── implementations/                  # A: Python Native, B: C# Native, C: Python+Neo4j, D: C#+Neo4j
+    ├── synchronization/                  # Client sync engine C01-C07 + SSE push
+    ├── network/                          # Dual-link Linux kernel tc/netem controller
+    ├── load-testing/                     # Shared async load generator (1-100 clients, open/closed loop)
+    ├── oracles/ & validation/            # Independent reference oracle, 14 pytest tests & 4-way live parity
+    ├── benchmarks/ & infrastructure/     # Checkpointed orchestrator, Dockerfiles & isolated compose.yaml
+    └── results/                          # raw/ JSONs, processed/ CSVs, 15 PNG+SVG charts, Report & Proposed ADR
 ```
 
 ---

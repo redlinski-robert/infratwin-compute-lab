@@ -1,0 +1,12 @@
+criterion,baseline_weight_pct,stable_lo_pct,stable_hi_pct,min_abs_shift_pp,min_rel_shift_pct,crossover_count,crossover_summary
+client_res,11.00,0.00,100.00,N/A,N/A,0,NONE
+deploy_cx,7.00,0.00,88.01,81.01,1157.35,1,@88.01%: ARCH-I -> ARCH-A
+durability,9.00,0.00,71.00,62.00,688.87,1,@71.00%: ARCH-I -> ARCH-H
+freshness,8.00,0.00,30.32,22.32,279.05,1,@30.32%: ARCH-I -> ARCH-B
+local_perf,12.00,0.00,68.36,56.36,469.67,1,@68.36%: ARCH-I -> ARCH-B
+maint_cx,7.00,0.00,71.41,64.41,920.17,1,@71.41%: ARCH-I -> ARCH-A
+migration_cost,6.00,0.00,78.54,72.54,1208.95,2,@78.54%: ARCH-I -> ARCH-A; @81.46%: ARCH-A -> ARCH-C
+reliability,8.00,0.00,100.00,N/A,N/A,0,NONE
+remote_perf,12.00,0.00,100.00,N/A,N/A,0,NONE
+scalability,10.00,0.00,100.00,N/A,N/A,0,NONE
+server_res,10.00,0.00,100.00,N/A,N/A,0,NONE

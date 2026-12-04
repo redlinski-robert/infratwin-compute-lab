@@ -1,0 +1,629 @@
+{
+  "timestamp_utc": "2026-12-06T20:55:05Z",
+  "conditions": {
+    "lan_0ms": {
+      "variant": "R01_python_native",
+      "size": "S",
+      "strategies": {
+        "C01": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 38.9044,
+            "p95": 44.3773,
+            "p99": 45.235,
+            "mean": 38.1156,
+            "min": 32.7099,
+            "max": 45.4494
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0192,
+            "p95": 0.3771,
+            "p99": 0.7151,
+            "mean": 0.0988,
+            "min": 0.0005,
+            "max": 0.8197
+          },
+          "summary": {
+            "strategy": "C01",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 5810075,
+            "round_trips": 6,
+            "full_fetches": 6,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C02": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 1.0356,
+            "p95": 1.9312,
+            "p99": 2.517,
+            "mean": 1.17,
+            "min": 0.7211,
+            "max": 2.6287
+          },
+          "summary": {
+            "strategy": "C02",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 0,
+            "local_state_hash": "",
+            "bytes_received": 359812,
+            "round_trips": 100,
+            "full_fetches": 0,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 0,
+            "remote_queries": 100,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C03": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 33.7992,
+            "p95": 46.198,
+            "p99": 48.6653,
+            "mean": 36.6409,
+            "min": 33.0977,
+            "max": 49.2821
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0184,
+            "p95": 0.4031,
+            "p99": 0.7354,
+            "mean": 0.0967,
+            "min": 0.0004,
+            "max": 0.7429
+          },
+          "summary": {
+            "strategy": "C03",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 5810075,
+            "round_trips": 6,
+            "full_fetches": 6,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C04": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 35.6064,
+            "p95": 38.0825,
+            "p99": 38.5143,
+            "mean": 22.7223,
+            "min": 1.6455,
+            "max": 38.6223
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0251,
+            "p95": 0.3879,
+            "p99": 0.8623,
+            "mean": 0.1086,
+            "min": 0.0006,
+            "max": 0.892
+          },
+          "summary": {
+            "strategy": "C04",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 3873597,
+            "round_trips": 9,
+            "full_fetches": 4,
+            "delta_fetches": 0,
+            "version_checks": 5,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C05": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 16.9112,
+            "p95": 18.9524,
+            "p99": 19.173,
+            "mean": 11.4812,
+            "min": 1.6309,
+            "max": 19.2281
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0211,
+            "p95": 0.3448,
+            "p99": 0.5609,
+            "mean": 0.0901,
+            "min": 0.0006,
+            "max": 0.5964
+          },
+          "summary": {
+            "strategy": "C05",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1047390,
+            "round_trips": 6,
+            "full_fetches": 1,
+            "delta_fetches": 5,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C07": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 17.3268,
+            "p95": 18.044,
+            "p99": 18.1295,
+            "mean": 11.078,
+            "min": 1.036,
+            "max": 18.1509
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.1703,
+            "p95": 1.2388,
+            "p99": 1.8032,
+            "mean": 0.3518,
+            "min": 0.0011,
+            "max": 1.8032
+          },
+          "summary": {
+            "strategy": "C07",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1063246,
+            "round_trips": 26,
+            "full_fetches": 1,
+            "delta_fetches": 5,
+            "version_checks": 0,
+            "local_queries": 80,
+            "remote_queries": 20,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C06": {
+          "strategy": "C06_SSE_PUSH",
+          "deltas_pushed": 3,
+          "versions_received": [
+            2,
+            3,
+            4
+          ],
+          "final_local_version": 4,
+          "final_local_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+          "propagation_delays_ms": [
+            24.444,
+            19.829,
+            21.81
+          ],
+          "summary": {
+            "strategy": "C06",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1047176,
+            "round_trips": 4,
+            "full_fetches": 1,
+            "delta_fetches": 3,
+            "version_checks": 0,
+            "local_queries": 0,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        }
+      },
+      "delta_vs_full_transfer": {
+        "0.0": {
+          "full_bytes": 997710,
+          "full_total_ms": 51.9971,
+          "delta_bytes": 332,
+          "delta_total_ms": 18.0386,
+          "bytes_saving_pct": 99.97,
+          "hash_match": true
+        },
+        "0.1": {
+          "full_bytes": 998106,
+          "full_total_ms": 33.7431,
+          "delta_bytes": 848,
+          "delta_total_ms": 18.3157,
+          "bytes_saving_pct": 99.92,
+          "hash_match": true
+        },
+        "1.0": {
+          "full_bytes": 993855,
+          "full_total_ms": 35.6716,
+          "delta_bytes": 3537,
+          "delta_total_ms": 19.1714,
+          "bytes_saving_pct": 99.64,
+          "hash_match": true
+        },
+        "5.0": {
+          "full_bytes": 979808,
+          "full_total_ms": 57.1277,
+          "delta_bytes": 16973,
+          "delta_total_ms": 24.4775,
+          "bytes_saving_pct": 98.27,
+          "hash_match": true
+        },
+        "10.0": {
+          "full_bytes": 964320,
+          "full_total_ms": 33.5558,
+          "delta_bytes": 33682,
+          "delta_total_ms": 19.6616,
+          "bytes_saving_pct": 96.51,
+          "hash_match": true
+        },
+        "25.0": {
+          "full_bytes": 912916,
+          "full_total_ms": 31.2824,
+          "delta_bytes": 82116,
+          "delta_total_ms": 20.6062,
+          "bytes_saving_pct": 91.01,
+          "hash_match": true
+        },
+        "50.0": {
+          "full_bytes": 831034,
+          "full_total_ms": 40.0419,
+          "delta_bytes": 159949,
+          "delta_total_ms": 45.8661,
+          "bytes_saving_pct": 80.75,
+          "hash_match": true
+        }
+      },
+      "verified_rtt": {
+        "samples": 8,
+        "p50_ms": 0.45,
+        "mean_ms": 1.424,
+        "min_ms": 0.302,
+        "max_ms": 8.315
+      }
+    },
+    "wan_50ms_100mbps": {
+      "variant": "R01_python_native",
+      "size": "S",
+      "strategies": {
+        "C01": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 175.955,
+            "p95": 182.2795,
+            "p99": 182.6389,
+            "mean": 174.6107,
+            "min": 166.3503,
+            "max": 182.7288
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0207,
+            "p95": 0.3865,
+            "p99": 0.7895,
+            "mean": 0.11,
+            "min": 0.0004,
+            "max": 1.5721
+          },
+          "summary": {
+            "strategy": "C01",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 5810075,
+            "round_trips": 6,
+            "full_fetches": 6,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C02": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 52.9032,
+            "p95": 54.5401,
+            "p99": 56.0963,
+            "mean": 53.0518,
+            "min": 51.7073,
+            "max": 57.1391
+          },
+          "summary": {
+            "strategy": "C02",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 0,
+            "local_state_hash": "",
+            "bytes_received": 359812,
+            "round_trips": 100,
+            "full_fetches": 0,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 0,
+            "remote_queries": 100,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C03": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 175.674,
+            "p95": 185.5753,
+            "p99": 186.5894,
+            "mean": 174.6537,
+            "min": 164.7875,
+            "max": 186.8429
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0229,
+            "p95": 0.3886,
+            "p99": 0.7339,
+            "mean": 0.1011,
+            "min": 0.0005,
+            "max": 0.9063
+          },
+          "summary": {
+            "strategy": "C03",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 5810075,
+            "round_trips": 6,
+            "full_fetches": 6,
+            "delta_fetches": 0,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C04": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 214.8137,
+            "p95": 216.95,
+            "p99": 217.1609,
+            "mean": 150.4094,
+            "min": 51.8993,
+            "max": 217.2136
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0202,
+            "p95": 0.56,
+            "p99": 0.8396,
+            "mean": 0.1122,
+            "min": 0.0004,
+            "max": 0.9397
+          },
+          "summary": {
+            "strategy": "C04",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 3873597,
+            "round_trips": 9,
+            "full_fetches": 4,
+            "delta_fetches": 0,
+            "version_checks": 5,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C05": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 69.4894,
+            "p95": 70.2881,
+            "p99": 70.3108,
+            "mean": 62.8835,
+            "min": 52.1713,
+            "max": 70.3165
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.0177,
+            "p95": 0.3385,
+            "p99": 0.6022,
+            "mean": 0.095,
+            "min": 0.0004,
+            "max": 1.13
+          },
+          "summary": {
+            "strategy": "C05",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1047390,
+            "round_trips": 6,
+            "full_fetches": 1,
+            "delta_fetches": 5,
+            "version_checks": 0,
+            "local_queries": 100,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C07": {
+          "refresh_ms": {
+            "n": 5,
+            "p50": 68.6943,
+            "p95": 71.511,
+            "p99": 71.8785,
+            "mean": 62.938,
+            "min": 51.7654,
+            "max": 71.9704
+          },
+          "query_ms": {
+            "n": 100,
+            "p50": 0.3194,
+            "p95": 52.8012,
+            "p99": 53.4216,
+            "mean": 10.7477,
+            "min": 0.0019,
+            "max": 53.5593
+          },
+          "summary": {
+            "strategy": "C07",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1063246,
+            "round_trips": 26,
+            "full_fetches": 1,
+            "delta_fetches": 5,
+            "version_checks": 0,
+            "local_queries": 80,
+            "remote_queries": 20,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        },
+        "C06": {
+          "strategy": "C06_SSE_PUSH",
+          "deltas_pushed": 3,
+          "versions_received": [
+            2,
+            3,
+            4
+          ],
+          "final_local_version": 4,
+          "final_local_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+          "propagation_delays_ms": [
+            178.809,
+            136.948,
+            72.08
+          ],
+          "summary": {
+            "strategy": "C06",
+            "project_id": "s5-R01_python_native-S",
+            "local_version": 4,
+            "local_state_hash": "cba7bdda3b7aaeae3307c51172fa5b01fc8c056b4336b07ebb525cf8f795652d",
+            "bytes_received": 1047176,
+            "round_trips": 4,
+            "full_fetches": 1,
+            "delta_fetches": 3,
+            "version_checks": 0,
+            "local_queries": 0,
+            "remote_queries": 0,
+            "fallback_resyncs": 0,
+            "duplicate_deltas_ignored": 0
+          }
+        }
+      },
+      "delta_vs_full_transfer": {
+        "0.0": {
+          "full_bytes": 997710,
+          "full_total_ms": 186.2392,
+          "delta_bytes": 332,
+          "delta_total_ms": 73.219,
+          "bytes_saving_pct": 99.97,
+          "hash_match": true
+        },
+        "0.1": {
+          "full_bytes": 998106,
+          "full_total_ms": 170.7264,
+          "delta_bytes": 848,
+          "delta_total_ms": 70.8187,
+          "bytes_saving_pct": 99.92,
+          "hash_match": true
+        },
+        "1.0": {
+          "full_bytes": 993855,
+          "full_total_ms": 169.2745,
+          "delta_bytes": 3537,
+          "delta_total_ms": 71.1123,
+          "bytes_saving_pct": 99.64,
+          "hash_match": true
+        },
+        "5.0": {
+          "full_bytes": 979808,
+          "full_total_ms": 187.1951,
+          "delta_bytes": 16973,
+          "delta_total_ms": 72.0227,
+          "bytes_saving_pct": 98.27,
+          "hash_match": true
+        },
+        "10.0": {
+          "full_bytes": 964320,
+          "full_total_ms": 172.4947,
+          "delta_bytes": 33682,
+          "delta_total_ms": 81.783,
+          "bytes_saving_pct": 96.51,
+          "hash_match": true
+        },
+        "25.0": {
+          "full_bytes": 912916,
+          "full_total_ms": 174.6832,
+          "delta_bytes": 82116,
+          "delta_total_ms": 82.4969,
+          "bytes_saving_pct": 91.01,
+          "hash_match": true
+        },
+        "50.0": {
+          "full_bytes": 831034,
+          "full_total_ms": 153.4574,
+          "delta_bytes": 159949,
+          "delta_total_ms": 87.2353,
+          "bytes_saving_pct": 80.75,
+          "hash_match": true
+        }
+      },
+      "verified_rtt": {
+        "samples": 8,
+        "p50_ms": 50.682,
+        "mean_ms": 51.756,
+        "min_ms": 50.616,
+        "max_ms": 58.858
+      }
+    }
+  }
+}

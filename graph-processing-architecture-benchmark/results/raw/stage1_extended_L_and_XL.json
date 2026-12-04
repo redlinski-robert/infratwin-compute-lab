@@ -1,0 +1,510 @@
+{
+  "full_contract_L_3584m": {
+    "L01_python_native_equiv": {
+      "runtime": "python-native",
+      "track": "equiv",
+      "nodes": 100000,
+      "edges": 300000,
+      "cold_ms": {
+        "build_graph": 8265.9128,
+        "get_node": 0.0133,
+        "get_neighbors": 0.0375,
+        "get_dependencies": 0.2536,
+        "get_reverse_dependencies": 0.0066,
+        "shortest_path": 18.6174,
+        "extract_subgraph": 50.9092,
+        "filter_graph": 44.0134,
+        "detect_cycles": 1441.2172,
+        "get_graph": 52.5131
+      },
+      "warm_ms": {
+        "build_graph": [
+          4952.6803,
+          6047.1382,
+          5657.0287
+        ],
+        "get_node": [
+          0.0009,
+          0.0004,
+          0.0004
+        ],
+        "get_neighbors": [
+          0.0046,
+          0.0022,
+          0.0027
+        ],
+        "get_dependencies": [
+          0.0397,
+          0.0354,
+          0.0343
+        ],
+        "get_reverse_dependencies": [
+          0.0016,
+          0.0011,
+          0.0012
+        ],
+        "shortest_path": [
+          21.8389,
+          26.7547,
+          22.3548
+        ],
+        "extract_subgraph": [
+          62.3918,
+          60.1856,
+          61.2463
+        ],
+        "filter_graph": [
+          46.3626,
+          45.8132,
+          45.6697
+        ],
+        "detect_cycles": [
+          1102.2613,
+          1359.455,
+          1384.6582
+        ],
+        "get_graph": [
+          49.2209,
+          51.5294,
+          49.8947
+        ],
+        "update_properties": [
+          2187.4628,
+          2149.2059,
+          2213.1104
+        ]
+      },
+      "persistence": {
+        "json": {
+          "save_ms": 2826.4024,
+          "load_ms": 16624.1753,
+          "bytes": 99856295,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 1226.5498,
+          "load_ms": 13539.4931,
+          "bytes": 8838235,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 2340.042,
+          "load_ms": 14073.0183,
+          "bytes": 91430912,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "rss_mib": 1673.699,
+      "peak_rss_mib": 2026.797,
+      "cpu_time_s": 100.72,
+      "total_elapsed_s": 102.3229,
+      "status": "OK"
+    },
+    "L01_python_native_opt": {
+      "runtime": "python-native",
+      "track": "opt",
+      "nodes": 100000,
+      "edges": 300000,
+      "cold_ms": {
+        "build_graph": 5951.763,
+        "get_node": 0.0128,
+        "get_neighbors": 0.038,
+        "get_dependencies": 0.3572,
+        "get_reverse_dependencies": 0.0828,
+        "shortest_path": 22.8685,
+        "extract_subgraph": 57.5605,
+        "filter_graph": 52.4231,
+        "detect_cycles": 1534.4914,
+        "get_graph": 74.8517
+      },
+      "warm_ms": {
+        "build_graph": [
+          5744.5788,
+          5404.2043,
+          5793.4922
+        ],
+        "get_node": [
+          0.0008,
+          0.0004,
+          0.0003
+        ],
+        "get_neighbors": [
+          0.0029,
+          0.0018,
+          0.0016
+        ],
+        "get_dependencies": [
+          0.1017,
+          0.0883,
+          0.0802
+        ],
+        "get_reverse_dependencies": [
+          0.0566,
+          0.0561,
+          0.056
+        ],
+        "shortest_path": [
+          17.5158,
+          19.1345,
+          19.1143
+        ],
+        "extract_subgraph": [
+          54.1668,
+          52.6764,
+          64.0882
+        ],
+        "filter_graph": [
+          45.2177,
+          43.6755,
+          43.3934
+        ],
+        "detect_cycles": [
+          1337.695,
+          999.1964,
+          1317.7361
+        ],
+        "get_graph": [
+          52.9255,
+          51.2545,
+          53.0632
+        ],
+        "update_properties": [
+          2667.4822,
+          2184.9554,
+          2395.9183
+        ]
+      },
+      "persistence": {
+        "json": {
+          "save_ms": 796.4021,
+          "load_ms": 7334.7612,
+          "bytes": 99856295,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 617.1428,
+          "load_ms": 9367.4218,
+          "bytes": 8838235,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 2221.4801,
+          "load_ms": 7571.0556,
+          "bytes": 91430912,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "rss_mib": 1777.566,
+      "peak_rss_mib": 2199.453,
+      "cpu_time_s": 74.71,
+      "total_elapsed_s": 75.3194,
+      "status": "OK"
+    },
+    "L02_csharp_native_equiv": {
+      "status": "ERROR",
+      "returncode": 139,
+      "stderr": "Out of memory.\n"
+    },
+    "L02_csharp_native_opt": {
+      "status": "ERROR",
+      "returncode": 139,
+      "stderr": "Out of memory.\n"
+    }
+  },
+  "neo4j_1536m_heap_M_and_L": {
+    "L03_python_neo4j_M": {
+      "runtime": "python-neo4j",
+      "track": "equiv",
+      "nodes": 10000,
+      "edges": 30000,
+      "cold_ms": {
+        "build_graph": 6017.4545,
+        "get_node": 101.9869,
+        "get_neighbors": 473.0661,
+        "get_dependencies": 614.1632,
+        "get_reverse_dependencies": 294.3574,
+        "shortest_path": 385.7678,
+        "extract_subgraph": 891.4953,
+        "filter_graph": 224.5274,
+        "detect_cycles": 847.8384,
+        "get_graph": 1237.453
+      },
+      "warm_ms": {
+        "build_graph": [
+          4480.976,
+          4253.0442,
+          4417.5835,
+          5047.0912,
+          4642.2881
+        ],
+        "get_node": [
+          5.06,
+          10.4776,
+          7.1248,
+          4.3282,
+          7.3768
+        ],
+        "get_neighbors": [
+          6.1268,
+          5.3076,
+          4.7331,
+          22.8796,
+          7.0803
+        ],
+        "get_dependencies": [
+          10.8378,
+          12.0238,
+          10.6446,
+          8.1507,
+          9.3634
+        ],
+        "get_reverse_dependencies": [
+          7.6822,
+          26.1268,
+          7.7434,
+          6.4183,
+          6.1471
+        ],
+        "shortest_path": [
+          6.6722,
+          5.5515,
+          4.8889,
+          5.2491,
+          7.4315
+        ],
+        "extract_subgraph": [
+          39.4199,
+          44.3258,
+          46.569,
+          62.7315,
+          44.1521
+        ],
+        "filter_graph": [
+          30.5816,
+          37.4064,
+          30.0921,
+          30.179,
+          31.3355
+        ],
+        "detect_cycles": [
+          558.8356,
+          607.8631,
+          563.3702,
+          617.9016,
+          714.9608
+        ],
+        "get_graph": [
+          960.1876,
+          1019.2776,
+          1041.2601,
+          1022.0277,
+          940.1897
+        ],
+        "update_properties": [
+          1185.7755,
+          1222.1572,
+          1224.3269,
+          1415.3209,
+          1224.9129
+        ]
+      },
+      "persistence": {},
+      "rss_mib": 139.34,
+      "peak_rss_mib": 176.934,
+      "cpu_time_s": 26.4,
+      "total_elapsed_s": 58.2907,
+      "status": "OK"
+    },
+    "L04_csharp_neo4j_M": {
+      "runtime": "csharp-neo4j",
+      "track": "equiv",
+      "nodes": 10000,
+      "edges": 30000,
+      "cold_ms": {
+        "build_graph": 3135.8593,
+        "get_node": 18.3277,
+        "get_neighbors": 9.6818,
+        "get_dependencies": 14.2435,
+        "get_reverse_dependencies": 12.0818,
+        "shortest_path": 12.9198,
+        "extract_subgraph": 42.0808,
+        "filter_graph": 39.2719,
+        "detect_cycles": 202.3059,
+        "get_graph": 391.3031
+      },
+      "warm_ms": {
+        "build_graph": [
+          2852.7005,
+          2320.1123,
+          2275.8997,
+          2355.4808,
+          2250.7276
+        ],
+        "get_node": [
+          5.8951,
+          5.2118,
+          4.0822,
+          5.9459,
+          6.1204
+        ],
+        "get_neighbors": [
+          8.0342,
+          17.1826,
+          4.4619,
+          6.2557,
+          5.8542
+        ],
+        "get_dependencies": [
+          9.37,
+          18.1252,
+          5.8513,
+          7.8411,
+          5.5084
+        ],
+        "get_reverse_dependencies": [
+          5.0798,
+          15.3591,
+          5.1325,
+          4.441,
+          5.8209
+        ],
+        "shortest_path": [
+          6.9217,
+          12.965,
+          5.739,
+          5.5077,
+          4.6846
+        ],
+        "extract_subgraph": [
+          24.7776,
+          72.819,
+          33.573,
+          32.3229,
+          31.0937
+        ],
+        "filter_graph": [
+          33.3044,
+          41.0707,
+          35.4173,
+          24.8505,
+          28.0651
+        ],
+        "detect_cycles": [
+          142.0932,
+          157.0852,
+          138.2801,
+          162.2516,
+          294.5854
+        ],
+        "get_graph": [
+          457.8815,
+          312.0365,
+          330.0954,
+          295.0301,
+          330.1486
+        ],
+        "update_properties": [
+          420.9357,
+          401.7502,
+          410.9211,
+          443.371,
+          346.6572
+        ]
+      },
+      "persistence": {},
+      "rss_mib": 646.566,
+      "peak_rss_mib": 724.59,
+      "cpu_time_s": 14.0277,
+      "total_elapsed_s": 25.6789,
+      "status": "OK"
+    },
+    "L03_python_neo4j_L": {
+      "status": "ERROR",
+      "returncode": 1,
+      "stderr": ")\n                                  ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/neo4j/_sync/io/_bolt.py\", line 864, in fetch_message\n    res = self._process_message(tag, fields)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/neo4j/_sync/io/_bolt5.py\", line 1208, in _process_message\n    response.on_failure(summary_metadata or {})\n  File \"/usr/local/lib/python3.12/site-packages/neo4j/_sync/io/_common.py\", line 254, in on_failure\n    raise self._hydrate_error(metadata)\nneo4j.exceptions.TransientError: {code: Neo.TransientError.General.MemoryPoolOutOfMemoryError} {message: The allocation of an extra 24.0 MiB would use more than the limit 1.0 GiB. Currently using 1.0 GiB. dbms.memory.transaction.total.max threshold reached}\n"
+    },
+    "L04_csharp_neo4j_L": {
+      "status": "ERROR",
+      "returncode": 139,
+      "stderr": "Out of memory.\n"
+    }
+  },
+  "compact_csr_XL_1M_3M": {
+    "python_compact_csr": {
+      "runtime": "python-native-compact-csr",
+      "nodes": 1000000,
+      "edges": 3000000,
+      "gen_ms": 2584.403,
+      "build_csr_ms": 3161.979,
+      "rev_deps_d4_ms": [
+        0.138,
+        0.132,
+        0.131,
+        0.173,
+        0.151
+      ],
+      "rev_deps_d4_reached": 418,
+      "deps_d4_ms": [
+        0.036,
+        0.037,
+        0.034,
+        0.046,
+        0.04
+      ],
+      "deps_d4_reached": 85,
+      "shortest_path_ms": [
+        54.55,
+        45.123,
+        50.246,
+        47.284,
+        52.501
+      ],
+      "shortest_path_len": 11,
+      "rss_mib": 95.96,
+      "peak_rss_mib": 97.59,
+      "total_s": 6.049,
+      "status": "OK"
+    },
+    "csharp_compact_csr": {
+      "runtime": "csharp-native-compact-csr",
+      "nodes": 1000000,
+      "edges": 3000000,
+      "gen_ms": 41.01,
+      "build_csr_ms": 107.094,
+      "rev_deps_d4_ms": [
+        2.19,
+        6.976,
+        1.812,
+        0.917,
+        0.846
+      ],
+      "rev_deps_d4_reached": 418,
+      "deps_d4_ms": [
+        0.502,
+        1.32,
+        2.304,
+        0.867,
+        0.822
+      ],
+      "deps_d4_reached": 85,
+      "shortest_path_ms": [
+        5.756,
+        6.689,
+        7.193,
+        7.588,
+        6.107
+      ],
+      "shortest_path_len": 11,
+      "rss_mib": 117.58,
+      "peak_rss_mib": 117.58,
+      "total_s": 0.214,
+      "status": "OK"
+    }
+  }
+}
