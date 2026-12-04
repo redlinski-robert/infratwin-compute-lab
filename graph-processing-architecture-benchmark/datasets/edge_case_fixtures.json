@@ -1,0 +1,213 @@
+{
+  "empty": {
+    "project_id": "fixture-empty",
+    "nodes": [],
+    "edges": [],
+    "state_hash": "53c98f5bd08d5231e64fbc487e582710a2579d7d8a36929522dd97fd1d2eea63"
+  },
+  "disconnected_isolated": {
+    "project_id": "fixture-disconnected",
+    "nodes": [
+      {
+        "id": "a",
+        "name": "A",
+        "type_key": "app_basic",
+        "layer": "application",
+        "parent_id": null,
+        "properties": {
+          "zone": "dmz",
+          "criticality": 5
+        }
+      },
+      {
+        "id": "b",
+        "name": "B",
+        "type_key": "database_basic",
+        "layer": "data",
+        "parent_id": null,
+        "properties": {
+          "zone": "internal",
+          "criticality": 5
+        }
+      },
+      {
+        "id": "c",
+        "name": "C",
+        "type_key": "app_basic",
+        "layer": "application",
+        "parent_id": null,
+        "properties": {
+          "zone": "internal",
+          "criticality": 2
+        }
+      },
+      {
+        "id": "iso",
+        "name": "ISO",
+        "type_key": "server_basic",
+        "layer": "physical",
+        "parent_id": null,
+        "properties": {
+          "zone": "restricted",
+          "criticality": 1
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "a",
+        "target": "b",
+        "rel_type": "READS_WRITES",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      }
+    ],
+    "state_hash": "6aa4d3e5f107050ce2122b6f3a50790d05108270e0169add41bd2c637da26910"
+  },
+  "cyclic_multiedge_diamond": {
+    "project_id": "fixture-cyclic-diamond",
+    "nodes": [
+      {
+        "id": "n0",
+        "name": "Gateway",
+        "type_key": "proxy_basic",
+        "layer": "network",
+        "parent_id": null,
+        "properties": {
+          "zone": "dmz",
+          "criticality": 5
+        }
+      },
+      {
+        "id": "n1",
+        "name": "App-Left",
+        "type_key": "app_basic",
+        "layer": "application",
+        "parent_id": null,
+        "properties": {
+          "zone": "internal",
+          "criticality": 4
+        }
+      },
+      {
+        "id": "n2",
+        "name": "App-Right",
+        "type_key": "app_basic",
+        "layer": "application",
+        "parent_id": null,
+        "properties": {
+          "zone": "internal",
+          "criticality": 4
+        }
+      },
+      {
+        "id": "n3",
+        "name": "DB-Primary",
+        "type_key": "database_basic",
+        "layer": "data",
+        "parent_id": null,
+        "properties": {
+          "zone": "restricted",
+          "criticality": 5
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Monitor",
+        "type_key": "monitor_agent",
+        "layer": "observability",
+        "parent_id": null,
+        "properties": {
+          "zone": "management",
+          "criticality": 2
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e01",
+        "source": "n0",
+        "target": "n1",
+        "rel_type": "ROUTES_TO",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e02",
+        "source": "n0",
+        "target": "n2",
+        "rel_type": "ROUTES_TO",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e13a",
+        "source": "n1",
+        "target": "n3",
+        "rel_type": "READS_WRITES",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e13b",
+        "source": "n1",
+        "target": "n3",
+        "rel_type": "REQUIRES",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 2
+        }
+      },
+      {
+        "id": "e23",
+        "source": "n2",
+        "target": "n3",
+        "rel_type": "CALLS_API",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e31",
+        "source": "n3",
+        "target": "n1",
+        "rel_type": "CALLS_API",
+        "propagates_availability": true,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e22",
+        "source": "n2",
+        "target": "n2",
+        "rel_type": "OPTIONAL",
+        "propagates_availability": false,
+        "properties": {
+          "weight": 1
+        }
+      },
+      {
+        "id": "e34",
+        "source": "n3",
+        "target": "n4",
+        "rel_type": "MONITORED_BY",
+        "propagates_availability": false,
+        "properties": {
+          "weight": 1
+        }
+      }
+    ],
+    "state_hash": "b977d88b1c3b4a5e343afe58ab052b19103e7d1a93e53bc6cbf41dbdfe6b2b5f"
+  }
+}

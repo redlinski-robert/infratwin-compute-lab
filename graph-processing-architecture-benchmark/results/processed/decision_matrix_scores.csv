@@ -1,0 +1,10 @@
+arch_id,label,baseline_score,pareto_optimal,mc_10k_win_pct,mc_10k_top2_pct
+ARCH-I,Python Native Local + Shared RAM Server + Delta/Cache (No Neo4j),4.5948,True,100.0,100.0
+ARCH-A,Python Native Local + Python Native Remote (No Neo4j),4.3948,True,0.0,100.0
+ARCH-B,C# Native Local + C# Native Remote (No Neo4j),4.168,True,0.0,0.0
+ARCH-H,Python Native Local Cache + Delta Sync + Remote Neo4j,3.8632,False,0.0,0.0
+ARCH-F,Python Native Local + Python + Neo4j Remote,3.6102,False,0.0,0.0
+ARCH-G,C# Native Local + C# + Neo4j Remote,3.4546,False,0.0,0.0
+ARCH-E,C# Native Local + Python + Neo4j Remote,3.138,False,0.0,0.0
+ARCH-D,C# + Neo4j Local + C# + Neo4j Remote,2.8831,False,0.0,0.0
+ARCH-C,Python + Neo4j Local + Python + Neo4j Remote,2.743,False,0.0,0.0

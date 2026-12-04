@@ -1,0 +1,60 @@
+{
+  "timestamp_utc": "2026-12-04T08:54:11Z",
+  "ready_seconds": {
+    "runner": 0.12,
+    "cs-native": 1.353,
+    "py-neo4j": 1.462,
+    "cs-neo4j": 1.567,
+    "py-native": 2.169,
+    "neo4j-local": 23.297
+  },
+  "idle_stats": {
+    "neo4j-local": {
+      "mem_mib": 380.7,
+      "mem_raw": "380.7MiB",
+      "cpu_pct": 61.93,
+      "mem_pct": 59.48
+    },
+    "py-native": {
+      "mem_mib": 40.39,
+      "mem_raw": "40.39MiB",
+      "cpu_pct": 9.48,
+      "mem_pct": 5.26
+    },
+    "cs-native": {
+      "mem_mib": 30.01,
+      "mem_raw": "30.01MiB",
+      "cpu_pct": 5.27,
+      "mem_pct": 3.91
+    },
+    "py-neo4j": {
+      "mem_mib": 79.11,
+      "mem_raw": "79.11MiB",
+      "cpu_pct": 10.26,
+      "mem_pct": 10.3
+    },
+    "cs-neo4j": {
+      "mem_mib": 47.37,
+      "mem_raw": "47.37MiB",
+      "cpu_pct": 6.28,
+      "mem_pct": 6.17
+    }
+  },
+  "netem_verification": {
+    "baseline_rtt": {
+      "samples": 6,
+      "p50_ms": 0.641,
+      "mean_ms": 2.678,
+      "min_ms": 0.524,
+      "max_ms": 12.92
+    },
+    "target_20ms_rtt": {
+      "samples": 6,
+      "p50_ms": 21.41,
+      "mean_ms": 25.258,
+      "min_ms": 20.948,
+      "max_ms": 45.013
+    }
+  },
+  "passed": true
+}

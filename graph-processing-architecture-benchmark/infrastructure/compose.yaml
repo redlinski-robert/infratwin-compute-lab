@@ -1,0 +1,213 @@
+name: infratwin-graph-bench
+
+# Strictly isolated Docker Compose stack for Graph Processing Architecture Benchmark.
+# - Dedicated project name, networks, and volumes (never interferes with other projects).
+# - ZERO exposed public host ports.
+# - Dual isolated networks:
+#     graphbench_client_net (10.244.10.0/24): runner <-> backend API
+#     graphbench_db_net     (10.244.20.0/24): backend API <-> neo4j / postgres
+# - Real Linux kernel tc/netem supported via NET_ADMIN capability.
+
+networks:
+  graphbench_client_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.244.10.0/24
+  graphbench_db_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.244.20.0/24
+
+volumes:
+  graphbench_neo4j_server_data:
+  graphbench_neo4j_local_data:
+  graphbench_pg_data:
+  graphbench_py_store:
+  graphbench_cs_store:
+
+services:
+  runner:
+    image: infratwin-graph-bench-python:latest
+    profiles: [base]
+    command: ["sleep", "infinity"]
+    cap_add: [NET_ADMIN]
+    networks: [graphbench_client_net]
+    volumes:
+      - ..:/app:rw
+    mem_limit: 768m
+    cpus: 2.0
+
+  neo4j-server:
+    image: infratwin-graph-bench-neo4j:latest
+    profiles: [neo4j-server]
+    cap_add: [NET_ADMIN]
+    networks:
+      graphbench_db_net:
+        aliases: [neo4j]
+    environment:
+      NEO4J_AUTH: neo4j/graphbenchpass
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 192m
+      NEO4J_dbms_usage__report_enabled: "false"
+    volumes:
+      - graphbench_neo4j_server_data:/data
+    mem_limit: 1024m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p graphbenchpass 'RETURN 1' >/dev/null 2>&1"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+      start_period: 10s
+
+  neo4j-local:
+    image: infratwin-graph-bench-neo4j:latest
+    profiles: [neo4j-local]
+    cap_add: [NET_ADMIN]
+    networks:
+      graphbench_db_net:
+        aliases: [neo4j]
+    environment:
+      NEO4J_AUTH: neo4j/graphbenchpass
+      NEO4J_server_memory_heap_initial__size: 128m
+      NEO4J_server_memory_heap_max__size: 256m
+      NEO4J_server_memory_pagecache_size: 96m
+      NEO4J_dbms_usage__report_enabled: "false"
+    volumes:
+      - graphbench_neo4j_local_data:/data
+    mem_limit: 640m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p graphbenchpass 'RETURN 1' >/dev/null 2>&1"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+      start_period: 10s
+
+  postgres:
+    image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    profiles: [postgres]
+    networks: [graphbench_db_net]
+    environment:
+      POSTGRES_USER: graphbench
+      POSTGRES_PASSWORD: graphbenchpass
+      POSTGRES_DB: graphbench
+    volumes:
+      - graphbench_pg_data:/var/lib/postgresql/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U graphbench -d graphbench"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  py-native:
+    image: infratwin-graph-bench-python:latest
+    profiles: [py-native]
+    cap_add: [NET_ADMIN]
+    networks: [graphbench_client_net]
+    volumes:
+      - ..:/app:rw
+      - graphbench_py_store:/store:rw
+    environment:
+      GRAPH_BACKEND_MODE: python-native
+      GRAPH_TRACK: ${GRAPH_TRACK:-equiv}
+      GRAPH_STORAGE_DIR: /store
+    command:
+      - uvicorn
+      - server:app
+      - --app-dir
+      - /app/implementations/python-native
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --log-level
+      - warning
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  cs-native:
+    image: infratwin-graph-bench-csharp:latest
+    profiles: [cs-native]
+    cap_add: [NET_ADMIN]
+    networks: [graphbench_client_net]
+    volumes:
+      - ..:/app:rw
+      - graphbench_cs_store:/store:rw
+    environment:
+      GRAPH_BACKEND_MODE: csharp-native
+      GRAPH_TRACK: ${GRAPH_TRACK:-equiv}
+      GRAPH_STORAGE_DIR: /store
+      GRAPH_PORT: "8000"
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  py-neo4j:
+    image: infratwin-graph-bench-python:latest
+    profiles: [py-neo4j]
+    cap_add: [NET_ADMIN]
+    networks: [graphbench_client_net, graphbench_db_net]
+    volumes:
+      - ..:/app:rw
+    environment:
+      GRAPH_BACKEND_MODE: python-neo4j
+      GRAPH_TRACK: ${GRAPH_TRACK:-equiv}
+      GRAPH_NEO4J_URI: bolt://neo4j:7687
+      GRAPH_NEO4J_USER: neo4j
+      GRAPH_NEO4J_PASSWORD: graphbenchpass
+    command:
+      - uvicorn
+      - server:app
+      - --app-dir
+      - /app/implementations/python-native
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --log-level
+      - warning
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  cs-neo4j:
+    image: infratwin-graph-bench-csharp:latest
+    profiles: [cs-neo4j]
+    cap_add: [NET_ADMIN]
+    networks: [graphbench_client_net, graphbench_db_net]
+    volumes:
+      - ..:/app:rw
+    environment:
+      GRAPH_BACKEND_MODE: csharp-neo4j
+      GRAPH_TRACK: ${GRAPH_TRACK:-equiv}
+      GRAPH_NEO4J_URI: bolt://neo4j:7687
+      GRAPH_NEO4J_USER: neo4j
+      GRAPH_NEO4J_PASSWORD: graphbenchpass
+      GRAPH_CYPHER_SPEC: /app/contracts/cypher_queries.json
+      GRAPH_PORT: "8000"
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

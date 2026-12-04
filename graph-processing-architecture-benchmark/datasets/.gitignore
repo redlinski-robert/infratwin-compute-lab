@@ -1,0 +1,4 @@
+# Keep manifests and small fixtures tracked; ignore large generated datasets
+*.json
+!manifest.json
+!edge_case_fixtures.json

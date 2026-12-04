@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infratwin.local/schemas/graph-benchmark-contract-v1.json",
+  "title": "InfraTwin Graph Benchmark Common Contract v1",
+  "type": "object",
+  "definitions": {
+    "Node": {
+      "type": "object",
+      "required": ["id", "name", "type_key", "layer", "properties"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "type_key": { "type": "string" },
+        "layer": { "type": "string" },
+        "parent_id": { "type": ["string", "null"] },
+        "properties": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "Edge": {
+      "type": "object",
+      "required": ["id", "source", "target", "rel_type", "propagates_availability", "properties"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 },
+        "rel_type": { "type": "string", "minLength": 1 },
+        "propagates_availability": { "type": "boolean" },
+        "properties": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "GraphDelta": {
+      "type": "object",
+      "required": ["base_version", "target_version", "mutation_kind", "timestamp_ms"],
+      "properties": {
+        "delta_id": { "type": "string" },
+        "base_version": { "type": "integer", "minimum": 0 },
+        "target_version": { "type": "integer", "minimum": 1 },
+        "mutation_kind": { "enum": ["none", "property_only", "topology_only", "mixed"] },
+        "timestamp_ms": { "type": "integer" },
+        "added_nodes": { "type": "array", "items": { "$ref": "#/definitions/Node" } },
+        "removed_node_ids": { "type": "array", "items": { "type": "string" } },
+        "updated_nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "properties_patch"],
+            "properties": {
+              "id": { "type": "string" },
+              "properties_patch": { "type": "object" }
+            }
+          }
+        },
+        "added_edges": { "type": "array", "items": { "$ref": "#/definitions/Edge" } },
+        "removed_edge_ids": { "type": "array", "items": { "type": "string" } },
+        "updated_edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "properties_patch"],
+            "properties": {
+              "id": { "type": "string" },
+              "properties_patch": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "GraphVersionInfo": {
+      "type": "object",
+      "required": ["project_id", "version", "node_count", "edge_count", "state_hash"],
+      "properties": {
+        "project_id": { "type": "string" },
+        "version": { "type": "integer" },
+        "node_count": { "type": "integer" },
+        "edge_count": { "type": "integer" },
+        "updated_at_ms": { "type": "integer" },
+        "state_hash": { "type": "string" }
+      }
+    }
+  }
+}

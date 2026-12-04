@@ -1,0 +1,86 @@
+{
+  "seed": 20261204,
+  "datasets": {
+    "infratwin_it_XS": {
+      "file": "infratwin_it_XS.json",
+      "nodes": 100,
+      "edges": 300,
+      "bytes": 99667,
+      "state_hash": "dbc45090745fd63fc35f644c3e3f4635ea855dde33eeae232d18cf96bfad8627",
+      "file_sha256": "aa0da5fb3fae61b0e2d15713a54073e6b80ff3247dbcf9b67f892bb8a3893cf6"
+    },
+    "infratwin_it_S": {
+      "file": "infratwin_it_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 997983,
+      "state_hash": "28ffb847ec69813040ac5825bf4ab6044da1112700692459523ccbcba1ebb231",
+      "file_sha256": "f2aeacbd8935579ee25ed60613215cd3224bcf84330fd08c8881ac676e68dac9"
+    },
+    "infratwin_it_M": {
+      "file": "infratwin_it_M.json",
+      "nodes": 10000,
+      "edges": 30000,
+      "bytes": 9985128,
+      "state_hash": "6994e784850f4e7a4dc1beead824aa7ef527cdaf26e2546c63e69c60f0cf1af7",
+      "file_sha256": "47610110b572c2ac51398cfff7e144630fd7d78696d9a57ea5bd68ecfdf496bc"
+    },
+    "infratwin_it_L": {
+      "file": "infratwin_it_L.json",
+      "nodes": 100000,
+      "edges": 300000,
+      "bytes": 99856629,
+      "state_hash": "180a46b1d5fbe9c25217a651a5c06a5379e61f6bf312c5d9609b71f60cba70c6",
+      "file_sha256": "84a8cdb5727aae1a5d469aca53c232b22fc20708f6fa4ed5f49afaeef618eefe"
+    },
+    "hierarchical_S": {
+      "file": "hierarchical_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 951807,
+      "state_hash": "07a5b68351094e65940ce6ad807c75633cb2317d4ea29c287cb2bc403794c912",
+      "file_sha256": "0504dfd60e98625f2d8ba20d028719beddfe8588d34dbc02880b9ea83ecb7b6c"
+    },
+    "random_S": {
+      "file": "random_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 949783,
+      "state_hash": "eb2b55cf4522d18b37216f143b40f1d77073de65a6e570b413d1a02284894ee0",
+      "file_sha256": "b10a90b2aac82a4bfedc70796e41441121b5fbc6b7643b34d46f283f9f4b5afa"
+    },
+    "scale_free_S": {
+      "file": "scale_free_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 949790,
+      "state_hash": "7d26fd79be9c31d3d899cbbd461702e27024263e05daed4cbdb4dc8090becbc9",
+      "file_sha256": "3d135c72254a60475698bdacaee1e74f2edb9302cf15541ecdae6994f9f71f87"
+    },
+    "chain_S": {
+      "file": "chain_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 942458,
+      "state_hash": "f0e22ce0bd9a8ae659ef42b023d67ddac093dfaa442ffb37bc3524160c7f09a4",
+      "file_sha256": "a10d7adde773561e43cf350b8c5e317f45a04ab3e3a4f0f0eac5e8ace25b53af"
+    },
+    "cluster_S": {
+      "file": "cluster_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 945397,
+      "state_hash": "d1b848fad41c1d0cac362dc315aa145109f736686253a4beb35fc3f507cd0c4e",
+      "file_sha256": "f64c7d11c50e9143ff74b232dcd1daa2764def1fffda520458605f5e019f20b9"
+    },
+    "mesh_S": {
+      "file": "mesh_S.json",
+      "nodes": 1000,
+      "edges": 3000,
+      "bytes": 949662,
+      "state_hash": "bdb624b9da14318a0cf1c641845f5487fff3733734ccbff8498b74dae2e6f9f8",
+      "file_sha256": "cbc86c0577197d48a4d66e389cb6111eb98968850e1c0052e5e2856be8868a8a"
+    }
+  },
+  "fixtures_file": "edge_case_fixtures.json"
+}

@@ -1,0 +1,336 @@
+{
+  "timestamp_utc": "2026-12-04T10:31:45Z",
+  "durability_comparison": {
+    "XS": {
+      "python_native_persistence": {
+        "json": {
+          "save_ms": 2.7803,
+          "load_ms": 2.3227,
+          "bytes": 99334,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 2.0893,
+          "load_ms": 2.6459,
+          "bytes": 10035,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 10.8506,
+          "load_ms": 3.6584,
+          "bytes": 122880,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "python_ram_peak_mib": 29.914,
+      "csharp_native_persistence": {
+        "json": {
+          "save_ms": 14.8859,
+          "load_ms": 7.2831,
+          "bytes": 99334,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 44.0909,
+          "load_ms": 12.4086,
+          "bytes": 11575,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 81.5538,
+          "load_ms": 11.4227,
+          "bytes": 122880,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "csharp_ram_peak_mib": 83.73,
+      "local_neo4j_build_cold_ms": 2568.3838,
+      "local_neo4j_container_mem_mib": 507.7
+    },
+    "S": {
+      "python_native_persistence": {
+        "json": {
+          "save_ms": 11.4877,
+          "load_ms": 24.2438,
+          "bytes": 997650,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 7.6226,
+          "load_ms": 25.1095,
+          "bytes": 87584,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 30.3415,
+          "load_ms": 42.6295,
+          "bytes": 937984,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "python_ram_peak_mib": 52.59,
+      "csharp_native_persistence": {
+        "json": {
+          "save_ms": 26.4167,
+          "load_ms": 63.4727,
+          "bytes": 997650,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 59.3092,
+          "load_ms": 48.4206,
+          "bytes": 108411,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 122.7677,
+          "load_ms": 51.0038,
+          "bytes": 937984,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "csharp_ram_peak_mib": 203.379,
+      "local_neo4j_build_cold_ms": 889.986,
+      "local_neo4j_container_mem_mib": 459.9
+    },
+    "M": {
+      "python_native_persistence": {
+        "json": {
+          "save_ms": 81.433,
+          "load_ms": 511.1079,
+          "bytes": 9984795,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 50.9775,
+          "load_ms": 435.5044,
+          "bytes": 872075,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 191.9741,
+          "load_ms": 632.4929,
+          "bytes": 9121792,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "python_ram_peak_mib": 301.41,
+      "csharp_native_persistence": {
+        "json": {
+          "save_ms": 98.038,
+          "load_ms": 370.7392,
+          "bytes": 9984795,
+          "durability_class": "D1_JSON_SNAPSHOT",
+          "hash_match": true
+        },
+        "binary": {
+          "save_ms": 137.487,
+          "load_ms": 339.9837,
+          "bytes": 1114415,
+          "durability_class": "D1_BINARY_MSGPACK_ZLIB",
+          "hash_match": true
+        },
+        "sqlite": {
+          "save_ms": 482.8395,
+          "load_ms": 322.1169,
+          "bytes": 9121792,
+          "durability_class": "D2_SQLITE_WAL",
+          "hash_match": true
+        }
+      },
+      "csharp_ram_peak_mib": 648.941,
+      "local_neo4j_build_cold_ms": null,
+      "local_neo4j_container_mem_mib": 449.3
+    },
+    "L": {
+      "python_native_persistence": {},
+      "python_ram_peak_mib": null,
+      "csharp_native_persistence": {},
+      "csharp_ram_peak_mib": null,
+      "local_neo4j_build_cold_ms": null,
+      "local_neo4j_container_mem_mib": 459.3
+    }
+  },
+  "postgresql_restore": {
+    "postgres_container_stats": {
+      "mem_mib": 41.83,
+      "mem_raw": "41.83MiB",
+      "cpu_pct": 2.52,
+      "mem_pct": 16.34
+    },
+    "sizes": {
+      "XS": {
+        "nodes": 100,
+        "edges": 300,
+        "save_pg_ms": 8.3164,
+        "load_pg_to_ram_p50_ms": 4.6189,
+        "load_pg_to_ram_samples_ms": [
+          4.2394,
+          4.6095,
+          4.6189,
+          4.6838,
+          4.8839
+        ],
+        "pg_relation_bytes": 221184,
+        "durability_class": "D2_POSTGRESQL_ACID",
+        "hash_match": true
+      },
+      "S": {
+        "nodes": 1000,
+        "edges": 3000,
+        "save_pg_ms": 23.0294,
+        "load_pg_to_ram_p50_ms": 44.113,
+        "load_pg_to_ram_samples_ms": [
+          41.9681,
+          42.1007,
+          44.113,
+          51.8015,
+          53.9979
+        ],
+        "pg_relation_bytes": 1998848,
+        "durability_class": "D2_POSTGRESQL_ACID",
+        "hash_match": true
+      },
+      "M": {
+        "nodes": 10000,
+        "edges": 30000,
+        "save_pg_ms": 193.8543,
+        "load_pg_to_ram_p50_ms": 661.6549,
+        "load_pg_to_ram_samples_ms": [
+          578.6172,
+          658.3551,
+          661.6549,
+          772.3562,
+          840.3897
+        ],
+        "pg_relation_bytes": 15228928,
+        "durability_class": "D2_POSTGRESQL_ACID",
+        "hash_match": true
+      }
+    }
+  },
+  "local_neo4j_disk_and_recovery": {
+    "M_graph_disk_bytes": 546053511,
+    "M_graph_container_stats": {
+      "mem_mib": 570.5,
+      "mem_raw": "570.5MiB",
+      "cpu_pct": 111.09,
+      "mem_pct": 89.15
+    },
+    "M_graph_restart_recovery_s": 20.897,
+    "durability_class": "D3_NEO4J_ACID"
+  },
+  "capability_matrix": [
+    {
+      "capability": "Offline operation (zero network)",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Persistent project saving across restart",
+      "ram_only": false,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Reopen saved graphs with state_hash integrity",
+      "ram_only": false,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Graph versioning & diffing",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Single-component ACID update without full rewrite",
+      "ram_only": true,
+      "json_snapshot": false,
+      "binary_snapshot": false,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Crash recovery without data loss (ACID WAL)",
+      "ram_only": false,
+      "json_snapshot": "atomic_save_only",
+      "binary_snapshot": "atomic_save_only",
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Referential edge integrity on node delete",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "All 18+5 graph contract queries (100% oracle pass)",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Multi-project isolation",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": true
+    },
+    {
+      "capability": "Import / Export portable artifact",
+      "ram_only": false,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": "dump_or_cypher_only"
+    },
+    {
+      "capability": "Zero JVM / zero separate DB daemon required",
+      "ram_only": true,
+      "json_snapshot": true,
+      "binary_snapshot": true,
+      "sqlite_wal": true,
+      "local_neo4j": false
+    },
+    {
+      "capability": "Declarative ad-hoc Cypher query language",
+      "ram_only": false,
+      "json_snapshot": false,
+      "binary_snapshot": false,
+      "sqlite_wal": false,
+      "local_neo4j": true
+    }
+  ]
+}

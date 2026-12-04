@@ -1,0 +1,26 @@
+ARG DOTNET_BASE_IMAGE=mcr.microsoft.com/dotnet/sdk:10.0
+FROM ${DOTNET_BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+    DOTNET_NOLOGO=1 \
+    DOTNET_GCServer=1 \
+    ASPNETCORE_ENVIRONMENT=Production
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        iproute2 \
+        iputils-ping \
+        procps \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY implementations/csharp-native /src/implementations/csharp-native
+COPY implementations/csharp-neo4j /src/implementations/csharp-neo4j
+COPY contracts/cypher_queries.json /app/contracts/cypher_queries.json
+
+RUN dotnet restore /src/implementations/csharp-native/GraphBench.csproj \
+    && dotnet publish /src/implementations/csharp-native/GraphBench.csproj -c Release -o /opt/graphbench --no-restore
+
+WORKDIR /app
+ENTRYPOINT ["dotnet", "/opt/graphbench/GraphBench.dll"]

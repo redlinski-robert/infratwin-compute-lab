@@ -1,0 +1,185 @@
+{
+  "timestamp_utc": "2026-12-04T09:04:44Z",
+  "pytest_passed": true,
+  "live_4way_parity": {
+    "all_backends_passed": true,
+    "backends": [
+      {
+        "backend": "py-native",
+        "url": "http://py-native:8000",
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "fixture:empty",
+            "pass": true
+          },
+          {
+            "check": "fixture:disconnected_isolated",
+            "pass": true
+          },
+          {
+            "check": "fixture:cyclic_multiedge_diamond",
+            "pass": true
+          },
+          {
+            "check": "rule_based_derivation",
+            "pass": true,
+            "derived_edges": 271
+          },
+          {
+            "check": "all_read_queries_parity",
+            "pass": true
+          },
+          {
+            "check": "crud_and_project_isolation",
+            "pass": true
+          },
+          {
+            "check": "delta_sync_conflict_gap_recovery",
+            "pass": true
+          },
+          {
+            "check": "c06_sse_push_sync",
+            "pass": true,
+            "propagation_ms": [
+              13.477,
+              7.383
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "cs-native",
+        "url": "http://cs-native:8000",
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "fixture:empty",
+            "pass": true
+          },
+          {
+            "check": "fixture:disconnected_isolated",
+            "pass": true
+          },
+          {
+            "check": "fixture:cyclic_multiedge_diamond",
+            "pass": true
+          },
+          {
+            "check": "rule_based_derivation",
+            "pass": true,
+            "derived_edges": 271
+          },
+          {
+            "check": "all_read_queries_parity",
+            "pass": true
+          },
+          {
+            "check": "crud_and_project_isolation",
+            "pass": true
+          },
+          {
+            "check": "delta_sync_conflict_gap_recovery",
+            "pass": true
+          },
+          {
+            "check": "c06_sse_push_sync",
+            "pass": true,
+            "propagation_ms": [
+              13.967,
+              7.947
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "py-neo4j",
+        "url": "http://py-neo4j:8000",
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "fixture:empty",
+            "pass": true
+          },
+          {
+            "check": "fixture:disconnected_isolated",
+            "pass": true
+          },
+          {
+            "check": "fixture:cyclic_multiedge_diamond",
+            "pass": true
+          },
+          {
+            "check": "rule_based_derivation",
+            "pass": true,
+            "derived_edges": 271
+          },
+          {
+            "check": "all_read_queries_parity",
+            "pass": true
+          },
+          {
+            "check": "crud_and_project_isolation",
+            "pass": true
+          },
+          {
+            "check": "delta_sync_conflict_gap_recovery",
+            "pass": true
+          },
+          {
+            "check": "c06_sse_push_sync",
+            "pass": true,
+            "propagation_ms": [
+              106.322,
+              50.421
+            ]
+          }
+        ]
+      },
+      {
+        "backend": "cs-neo4j",
+        "url": "http://cs-neo4j:8000",
+        "all_passed": true,
+        "checks": [
+          {
+            "check": "fixture:empty",
+            "pass": true
+          },
+          {
+            "check": "fixture:disconnected_isolated",
+            "pass": true
+          },
+          {
+            "check": "fixture:cyclic_multiedge_diamond",
+            "pass": true
+          },
+          {
+            "check": "rule_based_derivation",
+            "pass": true,
+            "derived_edges": 271
+          },
+          {
+            "check": "all_read_queries_parity",
+            "pass": true
+          },
+          {
+            "check": "crud_and_project_isolation",
+            "pass": true
+          },
+          {
+            "check": "delta_sync_conflict_gap_recovery",
+            "pass": true
+          },
+          {
+            "check": "c06_sse_push_sync",
+            "pass": true,
+            "propagation_ms": [
+              89.19,
+              97.313
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

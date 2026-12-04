@@ -13,6 +13,19 @@ Isolated empirical architecture laboratory, canonical contract specifications, i
 | **01** | **Compute Engine Architecture** *(Python vs .NET 10)* | `exp-01-compute-engine` | 4 variants: Initial PoC Python (`A`), Refined Python Candidate (`B`), Hybrid Python + .NET 10 (`C`), Full .NET (`D` ref) | **Variant B (`4.353`) won 100% of 10k Monte Carlo perturbations** (`13.9×-90.9×` gain from initial PoC to refined Python; IPC/JSON erased .NET gains E2E on 5/7 cases). **Proposed:** Adopt refined Python core first. | [Report](results/BENCHMARK_REPORT.md) · [ADR](docs/ADR-COMPUTE-ARCHITECTURE.md) · [Criteria](docs/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](results/benchmark_results.json) |
 | **02** | **Local-First Message Broker & Task Execution** *(Variants A-G)* | `exp-02-messaging-brokers` | 7 stacks + `A_split` control + `G1`/`G2`/`G3`: Redis+Dramatiq (`A`), Redis+RQ (`B`), Redis Streams+Taskiq (`C`), RabbitMQ+Dramatiq (`D`), NATS JetStream+Taskiq (`E`), PostgreSQL+Procrastinate (`F`), Hybrid Redis+Dramatiq+Taskiq (`G`) | **Statistical tie at top:** `E` (`4.208`) ≈ `A` (`4.183`, #1 Minimal Desktop `+0.147`, `-90 MiB` RAM, #1 CPU & Cache) ≈ `C` (`4.167`). `G2` (`3.839`, 0% MC wins) lost to single-framework `A` & `A_split` (`3.951`). `B` & `F` failed cancel gate `G-06`. **Proposed (`PROPOSED`):** Retain hardened **Variant A** (BSD-3-Clause Redis 7.2 / Valkey 8 + Dramatiq); keep **Variant E** as P2/P3 Shared Workspace / `.NET` path. | [Guide](messaging/README.md) · [Report](messaging/BENCHMARK_REPORT.md) · [ADR](messaging/ADR-MESSAGING-ARCHITECTURE.md) · [Criteria](messaging/PRE_REGISTERED_CRITERIA.md) · [Raw JSON](messaging/results/benchmark_results.json) |
 | **03** | **Local & Remote Broker Topology, Queue Isolation & Multi-Tenant Execution** *(MSG-BENCH-02)* | `exp-03-compute-topology` | 10 Level 0-1 isolation configs (`A0`, `A_split`, `A1` sweeps + `A1_tuned_poll25`) + 11 Level 2-7 topologies (`B1`, `B2`, `B2_central_ctrl`, `B3`, `B3_db`, `C0`, `C1`, `C2`, `D0`, `D1`, `E1`, `V1` Valkey `7.2.11`) across Levels 0-7, 26 FI, 26 SEC & 12 oracles | **`A1_tuned_poll25` cut interactive p95 `-97.1%`** (`1,590.0 → 46.85 ms`, `< 100 ms` target met). **`B2` (`4.598`) won #1 overall, 11/11 stakeholder profiles, `0` OAT flips & `100.0%` of 10k MC draws** (`26/26` SEC, `26/26` FI, `5/5` offline, `-79.5%` central messages, `184.5 MiB` client RAM). **`E1` (`4.448`)** ranked #2 as clean enterprise/remote-vhost + `.NET` upgrade path. Valkey `7.2.11` (`V1`) verified as BSD-3-Clause drop-in. **Proposed (`PROPOSED`):** **Topology `B2`** (Valkey/Redis + isolated Dramatiq pools) for P1; **`E1`** behind `BrokerAdapter` for enterprise multi-org / `.NET` remote. | [Guide](topology/README.md) · [Report](topology/TOPOLOGY_BENCHMARK_REPORT.md) · [ADR](topology/ADR-COMPUTE-TOPOLOGY.md) · [Criteria](topology/PRE_REGISTERED_CRITERIA.md) · [Consolidated JSON](topology/reports/raw/consolidated_topology_analysis.json) |
+| **04** | **Local & Distributed Graph Processing Architectures with Periodic Synchronization** | `exp-04-graph-processing` | 4 implementations (`A: Python Native`, `B: C#/.NET 10 Native`, `C: Python+Neo4j 5.26`, `D: C#+Neo4j 5.26`, `equiv` & `opt`), Stages I-VII (`L01-L04`, `R01-R04`, `S01-S08`, `C01-C07`), 7 topologies, kernel `tc/netem` (`0-200 ms` RTT, `10-1000 Mb/s`, `0-1%` loss), `1-100` clients, `ARCH-A..ARCH-I` | **Local Neo4j removal confirmed:** `-91%` idle RAM (`40.4` vs `449.5 MiB`), `-80%` startup (`2.84` vs `13.91 s`), `473x-1000x` faster blast-radius queries. **C# advantage attenuates in WAN/Neo4j:** `< 2-5%` E2E gap at `20-200 ms` RTT (`R03` vs `R04`) and `< 1%` at `10 Mb/s`, though C# wins LAN saturation (`226 RPS`) and compact-CSR `XL` (`1M/3M`) build (`12.4x`, `117 MiB`). **Delta sync `C05`:** `-82.0%` transfer, `0.022 ms` local queries (`>= 4` query break-even). **`ARCH-I` (`4.595`) won #1 overall, `5/5` profiles, `0` OAT flips & `100.0%` of 10k MC draws** (Pareto: `ARCH-I`, `ARCH-A`, `ARCH-B`). **Proposed (`Proposed`):** Adopt **`ARCH-I`** (unified Python Native local + shared RAM server + delta/cache + PG source of truth, no Neo4j). | [Guide](graph-processing-architecture-benchmark/README.md) · [Report](graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md) · [ADR](graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md) · [Methodology](graph-processing-architecture-benchmark/PRE_REGISTERED_METHODOLOGY.md) · [Consolidated JSON](graph-processing-architecture-benchmark/results/processed/consolidated_analysis.json) |
+
+---
+
+## Experiment 04 - Local & Distributed Graph Processing Architectures (`graph-processing-architecture-benchmark/`)
+
+Full lab guide: [`graph-processing-architecture-benchmark/README.md`](graph-processing-architecture-benchmark/README.md)  
+Full empirical report (Stages I-VII, H01-H11, C# attenuation, 9 crossovers, 12 charts): [`graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md`](graph-processing-architecture-benchmark/results/reports/BENCHMARK_REPORT.md)  
+Proposed ADR (Status: `Proposed`): [`graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md`](graph-processing-architecture-benchmark/results/reports/ADR-GRAPH-PROCESSING-ARCHITECTURE.md)
+
+![Experiment 04 Decision Matrix, Pareto Frontier and Sensitivity](graph-processing-architecture-benchmark/results/reports/charts/12_decision_matrix_pareto_sensitivity.png)
+
+*All 12 charts are published in [`graph-processing-architecture-benchmark/results/reports/charts/`](graph-processing-architecture-benchmark/results/reports/charts/), covering XS..L scaling (`equiv` vs `opt`), Native vs Neo4j (`M=1536m`), kernel `tc/netem` RTT attenuation, 1-100 client load scaling, multi-graph & multi-worker RAM, refresh intervals (`S01-S08`), delta sync (`C01-C07`), local Neo4j removal resources, startup/recovery, and ARCH-A..ARCH-I Pareto/sensitivity.*
 
 ---
 
@@ -124,6 +137,16 @@ infratwin-compute-lab/
     ├── PRE_REGISTERED_CRITERIA.md        # Frozen G-01..G-15, 9-criteria weights, 11 profiles & H01..H15
     ├── TOPOLOGY_BENCHMARK_REPORT.md      # Full empirical report across Levels 0-7 & 11 topologies
     └── ADR-COMPUTE-TOPOLOGY.md           # Proposed ADR (Status: PROPOSED)
+└── graph-processing-architecture-benchmark/ # Experiment 04: Local & Distributed Graph Processing Lab
+    ├── contracts/                        # Graph JSON Schema, canonical hash & shared cypher_queries.json
+    ├── generators/                       # Deterministic Xoshiro256**, 7 topologies, rules & change streams
+    ├── implementations/                  # A: Python Native, B: C# Native, C: Python+Neo4j, D: C#+Neo4j
+    ├── synchronization/                  # Client sync engine C01-C07 + SSE push
+    ├── network/                          # Dual-link Linux kernel tc/netem controller
+    ├── load-testing/                     # Shared async load generator (1-100 clients, open/closed loop)
+    ├── oracles/ & validation/            # Independent reference oracle, 14 pytest tests & 4-way live parity
+    ├── benchmarks/ & infrastructure/     # Checkpointed orchestrator, Dockerfiles & isolated compose.yaml
+    └── results/                          # raw/ JSONs, processed/ CSVs, 12 charts, Report & Proposed ADR
 ```
 
 ---

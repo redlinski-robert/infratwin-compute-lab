@@ -1,0 +1,8 @@
+FROM neo4j:5.26-community@sha256:c5fd91e41d44858ea678813fd53f8e60602e771a7656c502385247ffbcb0aec0
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        iproute2 \
+        iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+USER neo4j

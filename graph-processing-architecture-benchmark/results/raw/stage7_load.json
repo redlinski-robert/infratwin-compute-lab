@@ -1,0 +1,5075 @@
+{
+  "timestamp_utc": "2026-12-04T11:07:38Z",
+  "lan_0ms": {
+    "R01_python_native": {
+      "variant": "R01_python_native",
+      "size": "S",
+      "concurrency_max_throughput": {
+        "1": {
+          "mode": "max_throughput",
+          "concurrency": 1,
+          "duration_s": 5.007,
+          "total_requests": 348,
+          "ok_requests": 348,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 69.51,
+          "bytes_total": 3525117,
+          "e2e_ms": {
+            "n": 348,
+            "p50": 13.8902,
+            "p95": 18.5379,
+            "p99": 23.8924,
+            "mean": 14.3184,
+            "min": 10.1294,
+            "max": 25.5757
+          },
+          "backend_total_ms": {
+            "n": 348,
+            "p50": 0.0845,
+            "p95": 2.4357,
+            "p99": 2.9721,
+            "mean": 0.5447,
+            "min": 0.0397,
+            "max": 4.3856
+          },
+          "graph_op_ms": {
+            "n": 348,
+            "p50": 0.0296,
+            "p95": 1.9233,
+            "p99": 2.5644,
+            "mean": 0.4317,
+            "min": 0.0038,
+            "max": 3.576
+          },
+          "neo4j_ms": {
+            "n": 348,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 348,
+            "p50": 0.0394,
+            "p95": 0.437,
+            "p99": 0.5693,
+            "mean": 0.11,
+            "min": 0.0229,
+            "max": 0.8021
+          },
+          "deserialize_ms": {
+            "n": 348,
+            "p50": 0.0347,
+            "p95": 0.584,
+            "p99": 1.0249,
+            "mean": 0.1252,
+            "min": 0.0186,
+            "max": 1.15
+          },
+          "network_wire_ms": {
+            "n": 348,
+            "p50": 13.2534,
+            "p95": 17.1723,
+            "p99": 21.3931,
+            "mean": 13.6486,
+            "min": 10.0614,
+            "max": 23.444
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.59,
+          "server_cpu_ms_per_1k_req": 1695.402,
+          "server_rss_mib_before": 81.105,
+          "server_rss_mib_after": 81.211
+        },
+        "5": {
+          "mode": "max_throughput",
+          "concurrency": 5,
+          "duration_s": 5.077,
+          "total_requests": 280,
+          "ok_requests": 280,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 55.16,
+          "bytes_total": 3334770,
+          "e2e_ms": {
+            "n": 280,
+            "p50": 77.1253,
+            "p95": 145.531,
+            "p99": 408.4602,
+            "mean": 89.5176,
+            "min": 48.196,
+            "max": 472.0471
+          },
+          "backend_total_ms": {
+            "n": 280,
+            "p50": 0.1483,
+            "p95": 2.7841,
+            "p99": 3.54,
+            "mean": 0.6787,
+            "min": 0.0231,
+            "max": 3.9934
+          },
+          "graph_op_ms": {
+            "n": 280,
+            "p50": 0.0921,
+            "p95": 2.3467,
+            "p99": 3.0255,
+            "mean": 0.5387,
+            "min": 0.0018,
+            "max": 3.17
+          },
+          "neo4j_ms": {
+            "n": 280,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 280,
+            "p50": 0.0417,
+            "p95": 0.5342,
+            "p99": 0.8113,
+            "mean": 0.1371,
+            "min": 0.015,
+            "max": 0.9911
+          },
+          "deserialize_ms": {
+            "n": 280,
+            "p50": 0.0354,
+            "p95": 0.8315,
+            "p99": 1.1087,
+            "mean": 0.1675,
+            "min": 0.0172,
+            "max": 1.5599
+          },
+          "network_wire_ms": {
+            "n": 280,
+            "p50": 76.3536,
+            "p95": 145.4534,
+            "p99": 408.3953,
+            "mean": 88.6714,
+            "min": 48.0992,
+            "max": 468.6729
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.5,
+          "server_cpu_ms_per_1k_req": 1785.714,
+          "server_rss_mib_before": 81.211,
+          "server_rss_mib_after": 81.73
+        },
+        "10": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.184,
+          "total_requests": 138,
+          "ok_requests": 138,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 26.62,
+          "bytes_total": 1746367,
+          "e2e_ms": {
+            "n": 138,
+            "p50": 226.2407,
+            "p95": 1125.7258,
+            "p99": 1845.978,
+            "mean": 364.2404,
+            "min": 114.7381,
+            "max": 2233.2951
+          },
+          "backend_total_ms": {
+            "n": 138,
+            "p50": 0.1447,
+            "p95": 3.3507,
+            "p99": 5.5787,
+            "mean": 0.822,
+            "min": 0.0223,
+            "max": 6.0627
+          },
+          "graph_op_ms": {
+            "n": 138,
+            "p50": 0.0909,
+            "p95": 2.8662,
+            "p99": 4.2933,
+            "mean": 0.6375,
+            "min": 0.0038,
+            "max": 4.7266
+          },
+          "neo4j_ms": {
+            "n": 138,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 138,
+            "p50": 0.0493,
+            "p95": 0.7712,
+            "p99": 1.279,
+            "mean": 0.1811,
+            "min": 0.0114,
+            "max": 1.3279
+          },
+          "deserialize_ms": {
+            "n": 138,
+            "p50": 0.0434,
+            "p95": 0.907,
+            "p99": 1.5318,
+            "mean": 0.2164,
+            "min": 0.0175,
+            "max": 2.1944
+          },
+          "network_wire_ms": {
+            "n": 138,
+            "p50": 225.5293,
+            "p95": 1125.6607,
+            "p99": 1845.8641,
+            "mean": 363.2019,
+            "min": 114.2852,
+            "max": 2233.2097
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.31,
+          "server_cpu_ms_per_1k_req": 2246.377,
+          "server_rss_mib_before": 81.73,
+          "server_rss_mib_after": 82.043
+        },
+        "25": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.623,
+          "total_requests": 136,
+          "ok_requests": 136,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 24.18,
+          "bytes_total": 1200581,
+          "e2e_ms": {
+            "n": 136,
+            "p50": 662.6293,
+            "p95": 2755.5396,
+            "p99": 4521.8145,
+            "mean": 958.6774,
+            "min": 206.5377,
+            "max": 4678.8117
+          },
+          "backend_total_ms": {
+            "n": 136,
+            "p50": 0.1662,
+            "p95": 2.9692,
+            "p99": 3.1913,
+            "mean": 0.6057,
+            "min": 0.0312,
+            "max": 4.1398
+          },
+          "graph_op_ms": {
+            "n": 136,
+            "p50": 0.1139,
+            "p95": 2.3193,
+            "p99": 2.602,
+            "mean": 0.4759,
+            "min": 0.003,
+            "max": 3.3372
+          },
+          "neo4j_ms": {
+            "n": 136,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 136,
+            "p50": 0.0436,
+            "p95": 0.5073,
+            "p99": 0.8965,
+            "mean": 0.1267,
+            "min": 0.0157,
+            "max": 1.4961
+          },
+          "deserialize_ms": {
+            "n": 136,
+            "p50": 0.0415,
+            "p95": 0.7969,
+            "p99": 1.1207,
+            "mean": 0.1429,
+            "min": 0.0207,
+            "max": 1.4156
+          },
+          "network_wire_ms": {
+            "n": 136,
+            "p50": 662.5328,
+            "p95": 2755.2588,
+            "p99": 4521.2488,
+            "mean": 957.9288,
+            "min": 205.7786,
+            "max": 4678.6844
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.27,
+          "server_cpu_ms_per_1k_req": 1985.294,
+          "server_rss_mib_before": 82.043,
+          "server_rss_mib_after": 82.777
+        },
+        "50": {
+          "mode": "max_throughput",
+          "concurrency": 50,
+          "duration_s": 6.089,
+          "total_requests": 181,
+          "ok_requests": 181,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 29.73,
+          "bytes_total": 1928721,
+          "e2e_ms": {
+            "n": 181,
+            "p50": 1050.2621,
+            "p95": 4157.5958,
+            "p99": 4645.0672,
+            "mean": 1490.7174,
+            "min": 210.0544,
+            "max": 4828.578
+          },
+          "backend_total_ms": {
+            "n": 181,
+            "p50": 0.1315,
+            "p95": 2.8574,
+            "p99": 3.5434,
+            "mean": 0.6208,
+            "min": 0.0248,
+            "max": 3.7745
+          },
+          "graph_op_ms": {
+            "n": 181,
+            "p50": 0.0722,
+            "p95": 2.3211,
+            "p99": 2.9112,
+            "mean": 0.4844,
+            "min": 0.0019,
+            "max": 3.0981
+          },
+          "neo4j_ms": {
+            "n": 181,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 181,
+            "p50": 0.0437,
+            "p95": 0.6318,
+            "p99": 0.807,
+            "mean": 0.1333,
+            "min": 0.0151,
+            "max": 0.823
+          },
+          "deserialize_ms": {
+            "n": 181,
+            "p50": 0.0391,
+            "p95": 0.8471,
+            "p99": 0.9441,
+            "mean": 0.1633,
+            "min": 0.0187,
+            "max": 1.5898
+          },
+          "network_wire_ms": {
+            "n": 181,
+            "p50": 1049.9774,
+            "p95": 4157.354,
+            "p99": 4644.9917,
+            "mean": 1489.9333,
+            "min": 209.975,
+            "max": 4827.8747
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.33,
+          "server_cpu_ms_per_1k_req": 1823.204,
+          "server_rss_mib_before": 82.777,
+          "server_rss_mib_after": 83.285
+        },
+        "100": {
+          "mode": "max_throughput",
+          "concurrency": 100,
+          "duration_s": 7.431,
+          "total_requests": 218,
+          "ok_requests": 218,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 29.34,
+          "bytes_total": 2762352,
+          "e2e_ms": {
+            "n": 218,
+            "p50": 2532.6441,
+            "p95": 5151.6204,
+            "p99": 5639.505,
+            "mean": 2815.4231,
+            "min": 351.8945,
+            "max": 5778.5789
+          },
+          "backend_total_ms": {
+            "n": 218,
+            "p50": 0.1293,
+            "p95": 3.2899,
+            "p99": 3.9136,
+            "mean": 0.7837,
+            "min": 0.0231,
+            "max": 4.2837
+          },
+          "graph_op_ms": {
+            "n": 218,
+            "p50": 0.0846,
+            "p95": 2.6369,
+            "p99": 3.1094,
+            "mean": 0.6222,
+            "min": 0.0018,
+            "max": 3.3047
+          },
+          "neo4j_ms": {
+            "n": 218,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 218,
+            "p50": 0.0383,
+            "p95": 0.6867,
+            "p99": 0.9145,
+            "mean": 0.1587,
+            "min": 0.0145,
+            "max": 1.0641
+          },
+          "deserialize_ms": {
+            "n": 218,
+            "p50": 0.0433,
+            "p95": 1.0049,
+            "p99": 1.7696,
+            "mean": 0.2257,
+            "min": 0.0174,
+            "max": 2.5663
+          },
+          "network_wire_ms": {
+            "n": 218,
+            "p50": 2532.5532,
+            "p95": 5150.9538,
+            "p99": 5639.3919,
+            "mean": 2814.4136,
+            "min": 351.8134,
+            "max": 5778.066
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.46,
+          "server_cpu_ms_per_1k_req": 2110.092,
+          "server_rss_mib_before": 83.285,
+          "server_rss_mib_after": 84.512
+        }
+      },
+      "controlled_rate_50rps": {
+        "mode": "controlled_rate",
+        "concurrency": 25,
+        "duration_s": 5.008,
+        "total_requests": 250,
+        "ok_requests": 250,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 49.92,
+        "bytes_total": 2450353,
+        "e2e_ms": {
+          "n": 250,
+          "p50": 8.6672,
+          "p95": 13.5201,
+          "p99": 17.5517,
+          "mean": 9.3344,
+          "min": 6.2963,
+          "max": 18.2603
+        },
+        "backend_total_ms": {
+          "n": 250,
+          "p50": 0.0872,
+          "p95": 1.9969,
+          "p99": 2.6496,
+          "mean": 0.485,
+          "min": 0.0408,
+          "max": 3.7167
+        },
+        "graph_op_ms": {
+          "n": 250,
+          "p50": 0.0308,
+          "p95": 1.6152,
+          "p99": 2.2515,
+          "mean": 0.3854,
+          "min": 0.0045,
+          "max": 3.261
+        },
+        "neo4j_ms": {
+          "n": 250,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 250,
+          "p50": 0.0371,
+          "p95": 0.394,
+          "p99": 0.4444,
+          "mean": 0.0971,
+          "min": 0.0226,
+          "max": 0.586
+        },
+        "deserialize_ms": {
+          "n": 250,
+          "p50": 0.0275,
+          "p95": 0.5895,
+          "p99": 1.0433,
+          "mean": 0.1244,
+          "min": 0.0161,
+          "max": 2.9489
+        },
+        "network_wire_ms": {
+          "n": 250,
+          "p50": 8.2221,
+          "p95": 12.867,
+          "p99": 16.019,
+          "mean": 8.7251,
+          "min": 6.2352,
+          "max": 17.7224
+        },
+        "queue_wait_ms": {
+          "n": 250,
+          "p50": 0.8386,
+          "p95": 2.0759,
+          "p99": 2.2079,
+          "mean": 0.935,
+          "min": 0.0808,
+          "max": 2.2374
+        },
+        "server_cpu_delta_s": 0.39,
+        "server_cpu_ms_per_1k_req": 1560.0,
+        "server_rss_mib_before": 84.512,
+        "server_rss_mib_after": 84.23
+      },
+      "specialized_scenarios": {
+        "multi_graph_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.309,
+          "total_requests": 270,
+          "ok_requests": 270,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 50.86,
+          "bytes_total": 2396716,
+          "e2e_ms": {
+            "n": 270,
+            "p50": 333.7165,
+            "p95": 1365.0644,
+            "p99": 1986.2306,
+            "mean": 475.1298,
+            "min": 78.5667,
+            "max": 2382.9123
+          },
+          "backend_total_ms": {
+            "n": 270,
+            "p50": 0.0947,
+            "p95": 2.6018,
+            "p99": 3.4482,
+            "mean": 0.534,
+            "min": 0.0211,
+            "max": 4.3632
+          },
+          "graph_op_ms": {
+            "n": 270,
+            "p50": 0.0536,
+            "p95": 2.1202,
+            "p99": 2.8176,
+            "mean": 0.4256,
+            "min": 0.0022,
+            "max": 3.3572
+          },
+          "neo4j_ms": {
+            "n": 270,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 270,
+            "p50": 0.0371,
+            "p95": 0.4677,
+            "p99": 0.6809,
+            "mean": 0.1057,
+            "min": 0.0123,
+            "max": 1.1446
+          },
+          "deserialize_ms": {
+            "n": 270,
+            "p50": 0.0335,
+            "p95": 0.7412,
+            "p99": 1.1222,
+            "mean": 0.1301,
+            "min": 0.0141,
+            "max": 1.5083
+          },
+          "network_wire_ms": {
+            "n": 270,
+            "p50": 331.0176,
+            "p95": 1364.969,
+            "p99": 1986.153,
+            "mean": 474.4657,
+            "min": 78.3857,
+            "max": 2382.3129
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.45,
+          "server_cpu_ms_per_1k_req": 1666.667,
+          "server_rss_mib_before": 84.23,
+          "server_rss_mib_after": 84.312
+        },
+        "full_graph_10c": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.101,
+          "total_requests": 303,
+          "ok_requests": 303,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 59.4,
+          "bytes_total": 302307039,
+          "e2e_ms": {
+            "n": 303,
+            "p50": 163.7477,
+            "p95": 196.314,
+            "p99": 220.0904,
+            "mean": 165.5129,
+            "min": 72.501,
+            "max": 246.5844
+          },
+          "backend_total_ms": {
+            "n": 303,
+            "p50": 7.8564,
+            "p95": 16.5582,
+            "p99": 21.5829,
+            "mean": 9.3265,
+            "min": 5.8126,
+            "max": 26.8902
+          },
+          "graph_op_ms": {
+            "n": 303,
+            "p50": 0.3271,
+            "p95": 0.7311,
+            "p99": 0.8513,
+            "mean": 0.3904,
+            "min": 0.2167,
+            "max": 1.1462
+          },
+          "neo4j_ms": {
+            "n": 303,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 303,
+            "p50": 7.457,
+            "p95": 15.9777,
+            "p99": 21.3615,
+            "mean": 8.9318,
+            "min": 5.5311,
+            "max": 26.577
+          },
+          "deserialize_ms": {
+            "n": 303,
+            "p50": 6.8105,
+            "p95": 9.1611,
+            "p99": 11.6647,
+            "mean": 7.0575,
+            "min": 5.4545,
+            "max": 18.8098
+          },
+          "network_wire_ms": {
+            "n": 303,
+            "p50": 147.8317,
+            "p95": 179.8713,
+            "p99": 203.4316,
+            "mean": 149.1289,
+            "min": 39.3901,
+            "max": 224.8256
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.68,
+          "server_cpu_ms_per_1k_req": 8844.884,
+          "server_rss_mib_before": 84.312,
+          "server_rss_mib_after": 85.293
+        },
+        "burst_spike": {
+          "mode": "burst",
+          "concurrency": 25,
+          "duration_s": 5.011,
+          "total_requests": 323,
+          "ok_requests": 323,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 64.46,
+          "bytes_total": 3242822,
+          "e2e_ms": {
+            "n": 323,
+            "p50": 6.8711,
+            "p95": 13.0149,
+            "p99": 18.933,
+            "mean": 7.5414,
+            "min": 4.2282,
+            "max": 37.6437
+          },
+          "backend_total_ms": {
+            "n": 323,
+            "p50": 0.0704,
+            "p95": 1.879,
+            "p99": 2.6336,
+            "mean": 0.4603,
+            "min": 0.0295,
+            "max": 3.1498
+          },
+          "graph_op_ms": {
+            "n": 323,
+            "p50": 0.0258,
+            "p95": 1.4557,
+            "p99": 2.2524,
+            "mean": 0.3649,
+            "min": 0.0037,
+            "max": 2.5629
+          },
+          "neo4j_ms": {
+            "n": 323,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 323,
+            "p50": 0.0338,
+            "p95": 0.3927,
+            "p99": 0.4633,
+            "mean": 0.0933,
+            "min": 0.0163,
+            "max": 0.5836
+          },
+          "deserialize_ms": {
+            "n": 323,
+            "p50": 0.0244,
+            "p95": 0.5206,
+            "p99": 0.8058,
+            "mean": 0.1084,
+            "min": 0.0125,
+            "max": 1.1209
+          },
+          "network_wire_ms": {
+            "n": 323,
+            "p50": 6.3264,
+            "p95": 11.4403,
+            "p99": 18.0516,
+            "mean": 6.9727,
+            "min": 4.1862,
+            "max": 37.5851
+          },
+          "queue_wait_ms": {
+            "n": 323,
+            "p50": 0.8537,
+            "p95": 2.1724,
+            "p99": 5.9225,
+            "mean": 1.0172,
+            "min": 0.0588,
+            "max": 9.9973
+          },
+          "server_cpu_delta_s": 0.43,
+          "server_cpu_ms_per_1k_req": 1331.269,
+          "server_rss_mib_before": 85.293,
+          "server_rss_mib_after": 85.289
+        },
+        "mass_reconnect_herd_25c": {
+          "mode": "reconnect_herd",
+          "concurrency": 25,
+          "duration_s": 5.087,
+          "total_requests": 418,
+          "ok_requests": 418,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 82.16,
+          "bytes_total": 124600,
+          "e2e_ms": {
+            "n": 418,
+            "p50": 287.0629,
+            "p95": 390.3314,
+            "p99": 444.4321,
+            "mean": 292.0637,
+            "min": 87.2199,
+            "max": 494.5778
+          },
+          "backend_total_ms": {
+            "n": 418,
+            "p50": 0.0191,
+            "p95": 0.0435,
+            "p99": 0.0549,
+            "mean": 0.0226,
+            "min": 0.0091,
+            "max": 0.075
+          },
+          "graph_op_ms": {
+            "n": 418,
+            "p50": 0.0022,
+            "p95": 0.0055,
+            "p99": 0.0076,
+            "mean": 0.0027,
+            "min": 0.0008,
+            "max": 0.0138
+          },
+          "neo4j_ms": {
+            "n": 418,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 418,
+            "p50": 0.0162,
+            "p95": 0.0352,
+            "p99": 0.0481,
+            "mean": 0.0186,
+            "min": 0.0073,
+            "max": 0.0641
+          },
+          "deserialize_ms": {
+            "n": 418,
+            "p50": 0.0206,
+            "p95": 0.0432,
+            "p99": 4.2094,
+            "mean": 0.1168,
+            "min": 0.0112,
+            "max": 5.41
+          },
+          "network_wire_ms": {
+            "n": 418,
+            "p50": 287.0142,
+            "p95": 390.2612,
+            "p99": 444.3965,
+            "mean": 291.9242,
+            "min": 87.1909,
+            "max": 494.5458
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.24,
+          "server_cpu_ms_per_1k_req": 574.163,
+          "server_rss_mib_before": 85.289,
+          "server_rss_mib_after": 85.383
+        },
+        "concurrent_read_write_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.161,
+          "total_requests": 563,
+          "ok_requests": 563,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 109.09,
+          "bytes_total": 5760402,
+          "e2e_ms": {
+            "n": 563,
+            "p50": 168.5106,
+            "p95": 579.7974,
+            "p99": 868.5198,
+            "mean": 222.0272,
+            "min": 33.0648,
+            "max": 1286.0717
+          },
+          "backend_total_ms": {
+            "n": 563,
+            "p50": 0.0902,
+            "p95": 1.6979,
+            "p99": 2.0083,
+            "mean": 0.4168,
+            "min": 0.0157,
+            "max": 3.0159
+          },
+          "graph_op_ms": {
+            "n": 563,
+            "p50": 0.0655,
+            "p95": 1.3366,
+            "p99": 1.602,
+            "mean": 0.3315,
+            "min": 0.0012,
+            "max": 2.4514
+          },
+          "neo4j_ms": {
+            "n": 563,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 563,
+            "p50": 0.0255,
+            "p95": 0.3655,
+            "p99": 0.417,
+            "mean": 0.0837,
+            "min": 0.0093,
+            "max": 0.5977
+          },
+          "deserialize_ms": {
+            "n": 563,
+            "p50": 0.0201,
+            "p95": 0.5241,
+            "p99": 0.8639,
+            "mean": 0.1023,
+            "min": 0.0106,
+            "max": 1.4125
+          },
+          "network_wire_ms": {
+            "n": 563,
+            "p50": 168.1522,
+            "p95": 579.6822,
+            "p99": 868.0644,
+            "mean": 221.508,
+            "min": 33.0163,
+            "max": 1285.6132
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.81,
+          "server_cpu_ms_per_1k_req": 1438.721,
+          "server_rss_mib_before": 85.383,
+          "server_rss_mib_after": 86.008
+        }
+      },
+      "container_stats_after": {
+        "py-native": {
+          "mem_mib": 71.21,
+          "mem_raw": "71.21MiB",
+          "cpu_pct": 2.82,
+          "mem_pct": 9.27
+        }
+      }
+    },
+    "R02_csharp_native": {
+      "variant": "R02_csharp_native",
+      "size": "S",
+      "concurrency_max_throughput": {
+        "1": {
+          "mode": "max_throughput",
+          "concurrency": 1,
+          "duration_s": 5.003,
+          "total_requests": 1064,
+          "ok_requests": 1064,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 212.65,
+          "bytes_total": 10206819,
+          "e2e_ms": {
+            "n": 1064,
+            "p50": 4.0893,
+            "p95": 7.9379,
+            "p99": 10.9478,
+            "mean": 4.6699,
+            "min": 2.5181,
+            "max": 24.4063
+          },
+          "backend_total_ms": {
+            "n": 1064,
+            "p50": 0.0835,
+            "p95": 2.5128,
+            "p99": 2.9329,
+            "mean": 0.4512,
+            "min": 0.0086,
+            "max": 15.0426
+          },
+          "graph_op_ms": {
+            "n": 1064,
+            "p50": 0.0551,
+            "p95": 1.7928,
+            "p99": 2.2158,
+            "mean": 0.3317,
+            "min": 0.0009,
+            "max": 10.263
+          },
+          "neo4j_ms": {
+            "n": 1064,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 1064,
+            "p50": 0.0349,
+            "p95": 0.602,
+            "p99": 0.7015,
+            "mean": 0.1029,
+            "min": 0.0054,
+            "max": 2.9408
+          },
+          "deserialize_ms": {
+            "n": 1064,
+            "p50": 0.02,
+            "p95": 0.4656,
+            "p99": 0.6978,
+            "mean": 0.0959,
+            "min": 0.0088,
+            "max": 8.0286
+          },
+          "network_wire_ms": {
+            "n": 1064,
+            "p50": 3.7511,
+            "p95": 6.7838,
+            "p99": 8.8798,
+            "mean": 4.1228,
+            "min": 2.4726,
+            "max": 11.5647
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.6123,
+          "server_cpu_ms_per_1k_req": 2455.153,
+          "server_rss_mib_before": 173.852,
+          "server_rss_mib_after": 203.109
+        },
+        "5": {
+          "mode": "max_throughput",
+          "concurrency": 5,
+          "duration_s": 5.012,
+          "total_requests": 1134,
+          "ok_requests": 1134,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 226.24,
+          "bytes_total": 11825688,
+          "e2e_ms": {
+            "n": 1134,
+            "p50": 17.6237,
+            "p95": 36.5551,
+            "p99": 108.6538,
+            "mean": 22.0207,
+            "min": 9.9245,
+            "max": 390.9745
+          },
+          "backend_total_ms": {
+            "n": 1134,
+            "p50": 0.0452,
+            "p95": 4.252,
+            "p99": 6.9321,
+            "mean": 0.7099,
+            "min": 0.002,
+            "max": 13.3471
+          },
+          "graph_op_ms": {
+            "n": 1134,
+            "p50": 0.0275,
+            "p95": 0.6709,
+            "p99": 0.8926,
+            "mean": 0.1788,
+            "min": 0.0001,
+            "max": 2.2458
+          },
+          "neo4j_ms": {
+            "n": 1134,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 1134,
+            "p50": 0.015,
+            "p95": 0.1339,
+            "p99": 0.1785,
+            "mean": 0.0358,
+            "min": 0.0009,
+            "max": 0.2468
+          },
+          "deserialize_ms": {
+            "n": 1134,
+            "p50": 0.018,
+            "p95": 0.407,
+            "p99": 0.5936,
+            "mean": 0.0862,
+            "min": 0.0091,
+            "max": 0.9043
+          },
+          "network_wire_ms": {
+            "n": 1134,
+            "p50": 16.9928,
+            "p95": 35.7683,
+            "p99": 108.5882,
+            "mean": 21.2246,
+            "min": 6.5514,
+            "max": 387.1837
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.7434,
+          "server_cpu_ms_per_1k_req": 655.59,
+          "server_rss_mib_before": 203.148,
+          "server_rss_mib_after": 208.938
+        },
+        "10": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.064,
+          "total_requests": 658,
+          "ok_requests": 658,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 129.95,
+          "bytes_total": 6492918,
+          "e2e_ms": {
+            "n": 658,
+            "p50": 38.6033,
+            "p95": 275.9802,
+            "p99": 592.4979,
+            "mean": 76.4984,
+            "min": 22.5029,
+            "max": 815.9603
+          },
+          "backend_total_ms": {
+            "n": 658,
+            "p50": 0.0478,
+            "p95": 6.9347,
+            "p99": 11.5085,
+            "mean": 1.1949,
+            "min": 0.0053,
+            "max": 19.2509
+          },
+          "graph_op_ms": {
+            "n": 658,
+            "p50": 0.0284,
+            "p95": 0.6845,
+            "p99": 0.9383,
+            "mean": 0.1876,
+            "min": 0.0001,
+            "max": 1.4155
+          },
+          "neo4j_ms": {
+            "n": 658,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 658,
+            "p50": 0.0193,
+            "p95": 0.1353,
+            "p99": 0.1834,
+            "mean": 0.039,
+            "min": 0.0018,
+            "max": 0.2584
+          },
+          "deserialize_ms": {
+            "n": 658,
+            "p50": 0.0217,
+            "p95": 0.4868,
+            "p99": 0.6821,
+            "mean": 0.0958,
+            "min": 0.0106,
+            "max": 1.551
+          },
+          "network_wire_ms": {
+            "n": 658,
+            "p50": 37.4061,
+            "p95": 275.9369,
+            "p99": 587.7112,
+            "mean": 75.2077,
+            "min": 22.116,
+            "max": 815.8861
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.5643,
+          "server_cpu_ms_per_1k_req": 857.603,
+          "server_rss_mib_before": 208.938,
+          "server_rss_mib_after": 209.254
+        },
+        "25": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.151,
+          "total_requests": 557,
+          "ok_requests": 557,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 108.13,
+          "bytes_total": 5847633,
+          "e2e_ms": {
+            "n": 557,
+            "p50": 157.8482,
+            "p95": 593.8311,
+            "p99": 929.72,
+            "mean": 227.0248,
+            "min": 40.9232,
+            "max": 1199.1448
+          },
+          "backend_total_ms": {
+            "n": 557,
+            "p50": 0.0647,
+            "p95": 11.3286,
+            "p99": 17.5619,
+            "mean": 1.9673,
+            "min": 0.0025,
+            "max": 36.5852
+          },
+          "graph_op_ms": {
+            "n": 557,
+            "p50": 0.0489,
+            "p95": 0.7229,
+            "p99": 1.238,
+            "mean": 0.2144,
+            "min": 0.0002,
+            "max": 6.4434
+          },
+          "neo4j_ms": {
+            "n": 557,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 557,
+            "p50": 0.0197,
+            "p95": 0.1412,
+            "p99": 0.1844,
+            "mean": 0.0409,
+            "min": 0.0009,
+            "max": 0.387
+          },
+          "deserialize_ms": {
+            "n": 557,
+            "p50": 0.0222,
+            "p95": 0.4503,
+            "p99": 0.817,
+            "mean": 0.1261,
+            "min": 0.0106,
+            "max": 13.6549
+          },
+          "network_wire_ms": {
+            "n": 557,
+            "p50": 155.6542,
+            "p95": 593.7382,
+            "p99": 921.0193,
+            "mean": 224.9314,
+            "min": 40.8836,
+            "max": 1199.0455
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.4492,
+          "server_cpu_ms_per_1k_req": 806.384,
+          "server_rss_mib_before": 209.277,
+          "server_rss_mib_after": 196.805
+        },
+        "50": {
+          "mode": "max_throughput",
+          "concurrency": 50,
+          "duration_s": 5.407,
+          "total_requests": 473,
+          "ok_requests": 473,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 87.49,
+          "bytes_total": 5324396,
+          "e2e_ms": {
+            "n": 473,
+            "p50": 390.7371,
+            "p95": 1396.5191,
+            "p99": 2018.2478,
+            "mean": 547.2509,
+            "min": 52.3044,
+            "max": 3633.3353
+          },
+          "backend_total_ms": {
+            "n": 473,
+            "p50": 0.0576,
+            "p95": 17.3248,
+            "p99": 25.7751,
+            "mean": 3.0344,
+            "min": 0.0027,
+            "max": 29.5291
+          },
+          "graph_op_ms": {
+            "n": 473,
+            "p50": 0.0341,
+            "p95": 0.7399,
+            "p99": 1.7403,
+            "mean": 0.2627,
+            "min": 0.0004,
+            "max": 6.7512
+          },
+          "neo4j_ms": {
+            "n": 473,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 473,
+            "p50": 0.02,
+            "p95": 0.1397,
+            "p99": 0.1926,
+            "mean": 0.0415,
+            "min": 0.0012,
+            "max": 0.2932
+          },
+          "deserialize_ms": {
+            "n": 473,
+            "p50": 0.0214,
+            "p95": 0.409,
+            "p99": 0.8034,
+            "mean": 0.1076,
+            "min": 0.0105,
+            "max": 1.4389
+          },
+          "network_wire_ms": {
+            "n": 473,
+            "p50": 390.4812,
+            "p95": 1395.2819,
+            "p99": 2018.148,
+            "mean": 544.1089,
+            "min": 52.2614,
+            "max": 3632.9416
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.4523,
+          "server_cpu_ms_per_1k_req": 956.146,
+          "server_rss_mib_before": 196.812,
+          "server_rss_mib_after": 161.965
+        },
+        "100": {
+          "mode": "max_throughput",
+          "concurrency": 100,
+          "duration_s": 6.075,
+          "total_requests": 410,
+          "ok_requests": 410,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 67.49,
+          "bytes_total": 4203531,
+          "e2e_ms": {
+            "n": 410,
+            "p50": 921.245,
+            "p95": 4100.7076,
+            "p99": 5041.2753,
+            "mean": 1358.7411,
+            "min": 118.7859,
+            "max": 5672.0321
+          },
+          "backend_total_ms": {
+            "n": 410,
+            "p50": 0.051,
+            "p95": 27.1596,
+            "p99": 39.4275,
+            "mean": 4.2236,
+            "min": 0.0017,
+            "max": 114.685
+          },
+          "graph_op_ms": {
+            "n": 410,
+            "p50": 0.0301,
+            "p95": 0.7438,
+            "p99": 1.7874,
+            "mean": 0.2211,
+            "min": 0.0001,
+            "max": 5.5886
+          },
+          "neo4j_ms": {
+            "n": 410,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 410,
+            "p50": 0.02,
+            "p95": 0.1555,
+            "p99": 0.2419,
+            "mean": 0.0464,
+            "min": 0.0006,
+            "max": 2.3966
+          },
+          "deserialize_ms": {
+            "n": 410,
+            "p50": 0.0233,
+            "p95": 0.4416,
+            "p99": 0.847,
+            "mean": 0.1064,
+            "min": 0.0092,
+            "max": 2.1662
+          },
+          "network_wire_ms": {
+            "n": 410,
+            "p50": 910.2671,
+            "p95": 4100.6477,
+            "p99": 5040.8698,
+            "mean": 1354.4111,
+            "min": 118.7265,
+            "max": 5672.0003
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.339,
+          "server_cpu_ms_per_1k_req": 826.861,
+          "server_rss_mib_before": 161.965,
+          "server_rss_mib_after": 154.074
+        }
+      },
+      "controlled_rate_50rps": {
+        "mode": "controlled_rate",
+        "concurrency": 25,
+        "duration_s": 5.006,
+        "total_requests": 250,
+        "ok_requests": 250,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 49.94,
+        "bytes_total": 2450353,
+        "e2e_ms": {
+          "n": 250,
+          "p50": 4.6029,
+          "p95": 11.2795,
+          "p99": 13.3193,
+          "mean": 5.4745,
+          "min": 3.3752,
+          "max": 15.9623
+        },
+        "backend_total_ms": {
+          "n": 250,
+          "p50": 0.0484,
+          "p95": 1.1792,
+          "p99": 7.0018,
+          "mean": 0.3952,
+          "min": 0.0265,
+          "max": 7.3396
+        },
+        "graph_op_ms": {
+          "n": 250,
+          "p50": 0.0313,
+          "p95": 0.9697,
+          "p99": 6.7764,
+          "mean": 0.341,
+          "min": 0.0032,
+          "max": 7.0358
+        },
+        "neo4j_ms": {
+          "n": 250,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 250,
+          "p50": 0.0262,
+          "p95": 0.1474,
+          "p99": 0.2703,
+          "mean": 0.0464,
+          "min": 0.014,
+          "max": 0.2998
+        },
+        "deserialize_ms": {
+          "n": 250,
+          "p50": 0.0233,
+          "p95": 0.5667,
+          "p99": 0.8214,
+          "mean": 0.1066,
+          "min": 0.0156,
+          "max": 1.1707
+        },
+        "network_wire_ms": {
+          "n": 250,
+          "p50": 4.2371,
+          "p95": 9.2909,
+          "p99": 12.95,
+          "mean": 4.9727,
+          "min": 3.3213,
+          "max": 14.3575
+        },
+        "queue_wait_ms": {
+          "n": 250,
+          "p50": 0.7453,
+          "p95": 1.7718,
+          "p99": 2.1839,
+          "mean": 0.8085,
+          "min": 0.0402,
+          "max": 2.2692
+        },
+        "server_cpu_delta_s": 0.2122,
+        "server_cpu_ms_per_1k_req": 848.836,
+        "server_rss_mib_before": 154.074,
+        "server_rss_mib_after": 149.422
+      },
+      "specialized_scenarios": {
+        "multi_graph_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.142,
+          "total_requests": 527,
+          "ok_requests": 527,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 102.49,
+          "bytes_total": 5343931,
+          "e2e_ms": {
+            "n": 527,
+            "p50": 147.2208,
+            "p95": 724.5444,
+            "p99": 1113.0337,
+            "mean": 239.7042,
+            "min": 38.1142,
+            "max": 1797.8175
+          },
+          "backend_total_ms": {
+            "n": 527,
+            "p50": 0.0692,
+            "p95": 11.5197,
+            "p99": 17.8865,
+            "mean": 1.9776,
+            "min": 0.0023,
+            "max": 22.3129
+          },
+          "graph_op_ms": {
+            "n": 527,
+            "p50": 0.0538,
+            "p95": 0.8362,
+            "p99": 6.5922,
+            "mean": 0.3179,
+            "min": 0.0002,
+            "max": 6.7547
+          },
+          "neo4j_ms": {
+            "n": 527,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 527,
+            "p50": 0.0196,
+            "p95": 0.145,
+            "p99": 0.186,
+            "mean": 0.0408,
+            "min": 0.0007,
+            "max": 0.6467
+          },
+          "deserialize_ms": {
+            "n": 527,
+            "p50": 0.0223,
+            "p95": 0.6516,
+            "p99": 0.7849,
+            "mean": 0.108,
+            "min": 0.0102,
+            "max": 0.9942
+          },
+          "network_wire_ms": {
+            "n": 527,
+            "p50": 144.5256,
+            "p95": 720.9275,
+            "p99": 1112.9591,
+            "mean": 237.6187,
+            "min": 38.0672,
+            "max": 1797.7669
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.3695,
+          "server_cpu_ms_per_1k_req": 701.152,
+          "server_rss_mib_before": 149.422,
+          "server_rss_mib_after": 138.059
+        },
+        "full_graph_10c": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.091,
+          "total_requests": 388,
+          "ok_requests": 388,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 76.21,
+          "bytes_total": 387112644,
+          "e2e_ms": {
+            "n": 388,
+            "p50": 121.3776,
+            "p95": 178.6297,
+            "p99": 261.9434,
+            "mean": 129.3322,
+            "min": 82.98,
+            "max": 333.3024
+          },
+          "backend_total_ms": {
+            "n": 388,
+            "p50": 2.4034,
+            "p95": 3.5421,
+            "p99": 4.6005,
+            "mean": 2.533,
+            "min": 1.9543,
+            "max": 8.9679
+          },
+          "graph_op_ms": {
+            "n": 388,
+            "p50": 0.421,
+            "p95": 0.8508,
+            "p99": 1.2345,
+            "mean": 0.4724,
+            "min": 0.2981,
+            "max": 1.6047
+          },
+          "neo4j_ms": {
+            "n": 388,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 388,
+            "p50": 1.9799,
+            "p95": 2.8234,
+            "p99": 3.8634,
+            "mean": 2.0589,
+            "min": 1.6288,
+            "max": 7.3617
+          },
+          "deserialize_ms": {
+            "n": 388,
+            "p50": 5.8588,
+            "p95": 7.7183,
+            "p99": 11.7315,
+            "mean": 6.1812,
+            "min": 5.0148,
+            "max": 34.0949
+          },
+          "network_wire_ms": {
+            "n": 388,
+            "p50": 112.8497,
+            "p95": 169.0028,
+            "p99": 251.7009,
+            "mean": 120.618,
+            "min": 71.7341,
+            "max": 320.2996
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.913,
+          "server_cpu_ms_per_1k_req": 4930.477,
+          "server_rss_mib_before": 138.059,
+          "server_rss_mib_after": 165.348
+        },
+        "burst_spike": {
+          "mode": "burst",
+          "concurrency": 25,
+          "duration_s": 5.018,
+          "total_requests": 324,
+          "ok_requests": 324,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 64.56,
+          "bytes_total": 3243227,
+          "e2e_ms": {
+            "n": 324,
+            "p50": 4.0488,
+            "p95": 11.1674,
+            "p99": 32.2547,
+            "mean": 5.4475,
+            "min": 2.955,
+            "max": 54.2953
+          },
+          "backend_total_ms": {
+            "n": 324,
+            "p50": 0.0499,
+            "p95": 1.1351,
+            "p99": 6.7993,
+            "mean": 0.3986,
+            "min": 0.0167,
+            "max": 7.7011
+          },
+          "graph_op_ms": {
+            "n": 324,
+            "p50": 0.0291,
+            "p95": 0.9261,
+            "p99": 6.6198,
+            "mean": 0.3451,
+            "min": 0.0025,
+            "max": 7.4123
+          },
+          "neo4j_ms": {
+            "n": 324,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 324,
+            "p50": 0.0227,
+            "p95": 0.1508,
+            "p99": 0.1937,
+            "mean": 0.0424,
+            "min": 0.0073,
+            "max": 0.2569
+          },
+          "deserialize_ms": {
+            "n": 324,
+            "p50": 0.0211,
+            "p95": 0.4799,
+            "p99": 0.6623,
+            "mean": 0.1339,
+            "min": 0.012,
+            "max": 14.057
+          },
+          "network_wire_ms": {
+            "n": 324,
+            "p50": 3.7382,
+            "p95": 9.5899,
+            "p99": 30.2937,
+            "mean": 4.915,
+            "min": 2.9109,
+            "max": 54.1305
+          },
+          "queue_wait_ms": {
+            "n": 324,
+            "p50": 0.7839,
+            "p95": 1.974,
+            "p99": 4.8964,
+            "mean": 0.9255,
+            "min": 0.0346,
+            "max": 13.8987
+          },
+          "server_cpu_delta_s": 0.2521,
+          "server_cpu_ms_per_1k_req": 777.988,
+          "server_rss_mib_before": 165.348,
+          "server_rss_mib_after": 159.891
+        },
+        "mass_reconnect_herd_25c": {
+          "mode": "reconnect_herd",
+          "concurrency": 25,
+          "duration_s": 5.085,
+          "total_requests": 375,
+          "ok_requests": 375,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 73.74,
+          "bytes_total": 111490,
+          "e2e_ms": {
+            "n": 375,
+            "p50": 309.9129,
+            "p95": 427.5962,
+            "p99": 443.4764,
+            "mean": 323.9397,
+            "min": 92.2774,
+            "max": 444.5686
+          },
+          "backend_total_ms": {
+            "n": 375,
+            "p50": 0.0056,
+            "p95": 0.0363,
+            "p99": 0.0752,
+            "mean": 0.0122,
+            "min": 0.0008,
+            "max": 0.213
+          },
+          "graph_op_ms": {
+            "n": 375,
+            "p50": 0.0012,
+            "p95": 0.0111,
+            "p99": 0.0675,
+            "mean": 0.0044,
+            "min": 0.0,
+            "max": 0.1948
+          },
+          "neo4j_ms": {
+            "n": 375,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 375,
+            "p50": 0.004,
+            "p95": 0.0267,
+            "p99": 0.0352,
+            "mean": 0.0073,
+            "min": 0.0004,
+            "max": 0.0748
+          },
+          "deserialize_ms": {
+            "n": 375,
+            "p50": 0.0231,
+            "p95": 0.092,
+            "p99": 3.685,
+            "mean": 0.1421,
+            "min": 0.012,
+            "max": 14.9323
+          },
+          "network_wire_ms": {
+            "n": 375,
+            "p50": 309.4929,
+            "p95": 426.7888,
+            "p99": 443.4336,
+            "mean": 323.7854,
+            "min": 92.1874,
+            "max": 444.548
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.3426,
+          "server_cpu_ms_per_1k_req": 913.48,
+          "server_rss_mib_before": 159.891,
+          "server_rss_mib_after": 159.941
+        },
+        "concurrent_read_write_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.204,
+          "total_requests": 560,
+          "ok_requests": 560,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 107.62,
+          "bytes_total": 5702788,
+          "e2e_ms": {
+            "n": 560,
+            "p50": 153.2598,
+            "p95": 623.3245,
+            "p99": 861.339,
+            "mean": 226.6012,
+            "min": 41.9891,
+            "max": 1231.804
+          },
+          "backend_total_ms": {
+            "n": 560,
+            "p50": 0.055,
+            "p95": 11.0437,
+            "p99": 18.1259,
+            "mean": 1.8909,
+            "min": 0.0024,
+            "max": 24.0167
+          },
+          "graph_op_ms": {
+            "n": 560,
+            "p50": 0.0425,
+            "p95": 0.7555,
+            "p99": 1.5792,
+            "mean": 0.2498,
+            "min": 0.0002,
+            "max": 6.7655
+          },
+          "neo4j_ms": {
+            "n": 560,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "serialize_ms": {
+            "n": 560,
+            "p50": 0.0196,
+            "p95": 0.1368,
+            "p99": 0.1696,
+            "mean": 0.039,
+            "min": 0.0009,
+            "max": 0.2349
+          },
+          "deserialize_ms": {
+            "n": 560,
+            "p50": 0.0222,
+            "p95": 0.5406,
+            "p99": 0.8589,
+            "mean": 0.1046,
+            "min": 0.0092,
+            "max": 1.1045
+          },
+          "network_wire_ms": {
+            "n": 560,
+            "p50": 151.6118,
+            "p95": 623.2683,
+            "p99": 861.0095,
+            "mean": 224.6058,
+            "min": 41.9494,
+            "max": 1231.4061
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.5362,
+          "server_cpu_ms_per_1k_req": 957.45,
+          "server_rss_mib_before": 159.941,
+          "server_rss_mib_after": 167.078
+        }
+      },
+      "container_stats_after": {
+        "cs-native": {
+          "mem_mib": 109.1,
+          "mem_raw": "109.1MiB",
+          "cpu_pct": 2.73,
+          "mem_pct": 14.21
+        }
+      }
+    },
+    "R03_python_neo4j": {
+      "variant": "R03_python_neo4j",
+      "size": "S",
+      "concurrency_max_throughput": {
+        "1": {
+          "mode": "max_throughput",
+          "concurrency": 1,
+          "duration_s": 5.002,
+          "total_requests": 127,
+          "ok_requests": 127,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 25.39,
+          "bytes_total": 1089206,
+          "e2e_ms": {
+            "n": 127,
+            "p50": 14.3895,
+            "p95": 93.8048,
+            "p99": 599.0471,
+            "mean": 39.3038,
+            "min": 8.4267,
+            "max": 756.4064
+          },
+          "backend_total_ms": {
+            "n": 127,
+            "p50": 8.1281,
+            "p95": 86.2205,
+            "p99": 592.1595,
+            "mean": 32.9368,
+            "min": 3.9304,
+            "max": 745.2294
+          },
+          "graph_op_ms": {
+            "n": 127,
+            "p50": 8.0966,
+            "p95": 85.8799,
+            "p99": 592.13,
+            "mean": 32.8457,
+            "min": 3.9068,
+            "max": 744.893
+          },
+          "neo4j_ms": {
+            "n": 127,
+            "p50": 8.0628,
+            "p95": 84.4448,
+            "p99": 592.0949,
+            "mean": 32.5529,
+            "min": 3.8668,
+            "max": 742.8495
+          },
+          "serialize_ms": {
+            "n": 127,
+            "p50": 0.0293,
+            "p95": 0.3772,
+            "p99": 0.5699,
+            "mean": 0.0884,
+            "min": 0.022,
+            "max": 0.6069
+          },
+          "deserialize_ms": {
+            "n": 127,
+            "p50": 0.0331,
+            "p95": 0.4707,
+            "p99": 0.8136,
+            "mean": 0.0999,
+            "min": 0.0172,
+            "max": 0.9057
+          },
+          "network_wire_ms": {
+            "n": 127,
+            "p50": 5.8732,
+            "p95": 9.4232,
+            "p99": 11.8093,
+            "mean": 6.2672,
+            "min": 4.3357,
+            "max": 12.7875
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.49,
+          "server_cpu_ms_per_1k_req": 3858.268,
+          "server_rss_mib_before": 106.512,
+          "server_rss_mib_after": 106.52
+        },
+        "5": {
+          "mode": "max_throughput",
+          "concurrency": 5,
+          "duration_s": 5.057,
+          "total_requests": 408,
+          "ok_requests": 408,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 80.68,
+          "bytes_total": 4813461,
+          "e2e_ms": {
+            "n": 408,
+            "p50": 47.1242,
+            "p95": 150.9324,
+            "p99": 204.3167,
+            "mean": 61.6152,
+            "min": 13.7586,
+            "max": 245.7123
+          },
+          "backend_total_ms": {
+            "n": 408,
+            "p50": 18.1239,
+            "p95": 135.4219,
+            "p99": 192.0296,
+            "mean": 38.2094,
+            "min": 4.3071,
+            "max": 230.3456
+          },
+          "graph_op_ms": {
+            "n": 408,
+            "p50": 18.0963,
+            "p95": 135.0594,
+            "p99": 191.681,
+            "mean": 38.0888,
+            "min": 4.2791,
+            "max": 229.9958
+          },
+          "neo4j_ms": {
+            "n": 408,
+            "p50": 18.0593,
+            "p95": 132.3239,
+            "p99": 189.4763,
+            "mean": 37.6334,
+            "min": 4.2334,
+            "max": 228.3059
+          },
+          "serialize_ms": {
+            "n": 408,
+            "p50": 0.0375,
+            "p95": 0.4484,
+            "p99": 0.6846,
+            "mean": 0.1181,
+            "min": 0.0128,
+            "max": 0.876
+          },
+          "deserialize_ms": {
+            "n": 408,
+            "p50": 0.0386,
+            "p95": 0.7941,
+            "p99": 1.0896,
+            "mean": 0.1616,
+            "min": 0.015,
+            "max": 1.8085
+          },
+          "network_wire_ms": {
+            "n": 408,
+            "p50": 21.2434,
+            "p95": 45.9822,
+            "p99": 56.827,
+            "mean": 23.2442,
+            "min": 6.5344,
+            "max": 95.6971
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 3.36,
+          "server_cpu_ms_per_1k_req": 8235.294,
+          "server_rss_mib_before": 106.52,
+          "server_rss_mib_after": 107.633
+        },
+        "10": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.043,
+          "total_requests": 490,
+          "ok_requests": 490,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 97.16,
+          "bytes_total": 5233549,
+          "e2e_ms": {
+            "n": 490,
+            "p50": 62.7046,
+            "p95": 318.0396,
+            "p99": 451.3382,
+            "mean": 102.2337,
+            "min": 18.5171,
+            "max": 774.0206
+          },
+          "backend_total_ms": {
+            "n": 490,
+            "p50": 7.3129,
+            "p95": 77.8068,
+            "p99": 308.5516,
+            "mean": 24.0364,
+            "min": 2.2728,
+            "max": 379.8744
+          },
+          "graph_op_ms": {
+            "n": 490,
+            "p50": 7.2967,
+            "p95": 77.4726,
+            "p99": 308.1674,
+            "mean": 23.9357,
+            "min": 2.2546,
+            "max": 379.489
+          },
+          "neo4j_ms": {
+            "n": 490,
+            "p50": 7.2794,
+            "p95": 75.917,
+            "p99": 306.534,
+            "mean": 23.5311,
+            "min": 2.2226,
+            "max": 377.7954
+          },
+          "serialize_ms": {
+            "n": 490,
+            "p50": 0.0285,
+            "p95": 0.4008,
+            "p99": 0.4775,
+            "mean": 0.0984,
+            "min": 0.0135,
+            "max": 0.7355
+          },
+          "deserialize_ms": {
+            "n": 490,
+            "p50": 0.0301,
+            "p95": 0.7127,
+            "p99": 1.2304,
+            "mean": 0.1528,
+            "min": 0.0116,
+            "max": 11.9639
+          },
+          "network_wire_ms": {
+            "n": 490,
+            "p50": 43.3902,
+            "p95": 263.9641,
+            "p99": 443.1333,
+            "mean": 78.0445,
+            "min": 8.5097,
+            "max": 541.746
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 3.12,
+          "server_cpu_ms_per_1k_req": 6367.347,
+          "server_rss_mib_before": 107.633,
+          "server_rss_mib_after": 108.469
+        },
+        "25": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.243,
+          "total_requests": 396,
+          "ok_requests": 396,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 75.53,
+          "bytes_total": 3658676,
+          "e2e_ms": {
+            "n": 396,
+            "p50": 214.3303,
+            "p95": 891.322,
+            "p99": 1159.0171,
+            "mean": 322.3378,
+            "min": 53.3687,
+            "max": 1874.2871
+          },
+          "backend_total_ms": {
+            "n": 396,
+            "p50": 4.8967,
+            "p95": 62.0087,
+            "p99": 198.2589,
+            "mean": 15.9257,
+            "min": 1.7803,
+            "max": 221.7229
+          },
+          "graph_op_ms": {
+            "n": 396,
+            "p50": 4.8565,
+            "p95": 61.9532,
+            "p99": 197.9061,
+            "mean": 15.8332,
+            "min": 1.7613,
+            "max": 221.3157
+          },
+          "neo4j_ms": {
+            "n": 396,
+            "p50": 4.8204,
+            "p95": 59.7346,
+            "p99": 196.4223,
+            "mean": 15.5186,
+            "min": 1.7311,
+            "max": 219.948
+          },
+          "serialize_ms": {
+            "n": 396,
+            "p50": 0.0287,
+            "p95": 0.399,
+            "p99": 0.5701,
+            "mean": 0.0901,
+            "min": 0.012,
+            "max": 0.711
+          },
+          "deserialize_ms": {
+            "n": 396,
+            "p50": 0.0313,
+            "p95": 0.6499,
+            "p99": 1.0616,
+            "mean": 0.1197,
+            "min": 0.0125,
+            "max": 1.4272
+          },
+          "network_wire_ms": {
+            "n": 396,
+            "p50": 193.7125,
+            "p95": 863.5848,
+            "p99": 1153.8545,
+            "mean": 306.2924,
+            "min": 49.7399,
+            "max": 1870.1981
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.06,
+          "server_cpu_ms_per_1k_req": 5202.02,
+          "server_rss_mib_before": 108.469,
+          "server_rss_mib_after": 109.848
+        },
+        "50": {
+          "mode": "max_throughput",
+          "concurrency": 50,
+          "duration_s": 5.586,
+          "total_requests": 346,
+          "ok_requests": 346,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 61.94,
+          "bytes_total": 3908397,
+          "e2e_ms": {
+            "n": 346,
+            "p50": 583.1827,
+            "p95": 1938.065,
+            "p99": 2998.7837,
+            "mean": 751.3164,
+            "min": 86.7235,
+            "max": 4140.7532
+          },
+          "backend_total_ms": {
+            "n": 346,
+            "p50": 5.1991,
+            "p95": 190.8397,
+            "p99": 751.1434,
+            "mean": 46.8783,
+            "min": 1.9975,
+            "max": 848.1908
+          },
+          "graph_op_ms": {
+            "n": 346,
+            "p50": 5.1698,
+            "p95": 190.8081,
+            "p99": 750.5544,
+            "mean": 46.7639,
+            "min": 1.9757,
+            "max": 847.4073
+          },
+          "neo4j_ms": {
+            "n": 346,
+            "p50": 5.141,
+            "p95": 190.7536,
+            "p99": 747.6902,
+            "mean": 46.3058,
+            "min": 1.9421,
+            "max": 845.2034
+          },
+          "serialize_ms": {
+            "n": 346,
+            "p50": 0.0316,
+            "p95": 0.4535,
+            "p99": 0.7598,
+            "mean": 0.1121,
+            "min": 0.0123,
+            "max": 0.9928
+          },
+          "deserialize_ms": {
+            "n": 346,
+            "p50": 0.0336,
+            "p95": 0.7881,
+            "p99": 1.1618,
+            "mean": 0.15,
+            "min": 0.0132,
+            "max": 1.9045
+          },
+          "network_wire_ms": {
+            "n": 346,
+            "p50": 480.3693,
+            "p95": 1935.1063,
+            "p99": 2972.3054,
+            "mean": 704.2881,
+            "min": 83.7507,
+            "max": 4121.0376
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.62,
+          "server_cpu_ms_per_1k_req": 7572.254,
+          "server_rss_mib_before": 109.848,
+          "server_rss_mib_after": 111.836
+        },
+        "100": {
+          "mode": "max_throughput",
+          "concurrency": 100,
+          "duration_s": 6.46,
+          "total_requests": 292,
+          "ok_requests": 292,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 45.2,
+          "bytes_total": 3068916,
+          "e2e_ms": {
+            "n": 292,
+            "p50": 1570.7561,
+            "p95": 4869.5508,
+            "p99": 5365.1519,
+            "mean": 1955.1016,
+            "min": 233.5133,
+            "max": 5672.7792
+          },
+          "backend_total_ms": {
+            "n": 292,
+            "p50": 14.1018,
+            "p95": 1031.3116,
+            "p99": 1160.1664,
+            "mean": 124.0595,
+            "min": 2.2381,
+            "max": 1276.7442
+          },
+          "graph_op_ms": {
+            "n": 292,
+            "p50": 13.7432,
+            "p95": 1030.8289,
+            "p99": 1159.4779,
+            "mean": 123.9425,
+            "min": 2.2144,
+            "max": 1276.3465
+          },
+          "neo4j_ms": {
+            "n": 292,
+            "p50": 11.9989,
+            "p95": 1029.1983,
+            "p99": 1157.6292,
+            "mean": 123.5533,
+            "min": 2.1778,
+            "max": 1274.6193
+          },
+          "serialize_ms": {
+            "n": 292,
+            "p50": 0.0355,
+            "p95": 0.4726,
+            "p99": 0.6902,
+            "mean": 0.1145,
+            "min": 0.0123,
+            "max": 0.8161
+          },
+          "deserialize_ms": {
+            "n": 292,
+            "p50": 0.0379,
+            "p95": 0.7421,
+            "p99": 0.9236,
+            "mean": 0.1451,
+            "min": 0.0172,
+            "max": 1.4501
+          },
+          "network_wire_ms": {
+            "n": 292,
+            "p50": 1117.3864,
+            "p95": 4865.6824,
+            "p99": 5361.1607,
+            "mean": 1830.8971,
+            "min": 183.0684,
+            "max": 5648.3674
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.76,
+          "server_cpu_ms_per_1k_req": 9452.055,
+          "server_rss_mib_before": 111.836,
+          "server_rss_mib_after": 113.633
+        }
+      },
+      "controlled_rate_50rps": {
+        "mode": "controlled_rate",
+        "concurrency": 25,
+        "duration_s": 5.007,
+        "total_requests": 250,
+        "ok_requests": 250,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 49.93,
+        "bytes_total": 2454831,
+        "e2e_ms": {
+          "n": 250,
+          "p50": 11.326,
+          "p95": 33.229,
+          "p99": 79.2668,
+          "mean": 15.0272,
+          "min": 6.1869,
+          "max": 113.6874
+        },
+        "backend_total_ms": {
+          "n": 250,
+          "p50": 3.9313,
+          "p95": 22.032,
+          "p99": 68.3572,
+          "mean": 7.5176,
+          "min": 2.1977,
+          "max": 98.1
+        },
+        "graph_op_ms": {
+          "n": 250,
+          "p50": 3.893,
+          "p95": 21.591,
+          "p99": 67.7954,
+          "mean": 7.4152,
+          "min": 2.1731,
+          "max": 97.4825
+        },
+        "neo4j_ms": {
+          "n": 250,
+          "p50": 3.8537,
+          "p95": 21.1246,
+          "p99": 64.8384,
+          "mean": 6.9277,
+          "min": 2.1348,
+          "max": 91.5357
+        },
+        "serialize_ms": {
+          "n": 250,
+          "p50": 0.0293,
+          "p95": 0.4298,
+          "p99": 0.6883,
+          "mean": 0.1,
+          "min": 0.0201,
+          "max": 0.7858
+        },
+        "deserialize_ms": {
+          "n": 250,
+          "p50": 0.0329,
+          "p95": 0.8948,
+          "p99": 1.1752,
+          "mean": 0.1467,
+          "min": 0.016,
+          "max": 1.2849
+        },
+        "network_wire_ms": {
+          "n": 250,
+          "p50": 6.7504,
+          "p95": 13.0089,
+          "p99": 18.793,
+          "mean": 7.3629,
+          "min": 3.9157,
+          "max": 36.6471
+        },
+        "queue_wait_ms": {
+          "n": 250,
+          "p50": 0.8456,
+          "p95": 2.2302,
+          "p99": 3.8721,
+          "mean": 1.0068,
+          "min": 0.0703,
+          "max": 4.5034
+        },
+        "server_cpu_delta_s": 1.08,
+        "server_cpu_ms_per_1k_req": 4320.0,
+        "server_rss_mib_before": 113.633,
+        "server_rss_mib_after": 113.41
+      },
+      "specialized_scenarios": {
+        "multi_graph_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.215,
+          "total_requests": 414,
+          "ok_requests": 414,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 79.39,
+          "bytes_total": 3828271,
+          "e2e_ms": {
+            "n": 414,
+            "p50": 211.6807,
+            "p95": 849.1476,
+            "p99": 1355.3788,
+            "mean": 306.9372,
+            "min": 44.8907,
+            "max": 1645.2793
+          },
+          "backend_total_ms": {
+            "n": 414,
+            "p50": 4.1128,
+            "p95": 27.8717,
+            "p99": 55.7048,
+            "mean": 8.8542,
+            "min": 1.8312,
+            "max": 110.926
+          },
+          "graph_op_ms": {
+            "n": 414,
+            "p50": 4.0723,
+            "p95": 27.5194,
+            "p99": 55.3061,
+            "mean": 8.7675,
+            "min": 1.8125,
+            "max": 110.5682
+          },
+          "neo4j_ms": {
+            "n": 414,
+            "p50": 4.0383,
+            "p95": 26.1888,
+            "p99": 54.0436,
+            "mean": 8.4786,
+            "min": 1.7831,
+            "max": 109.1696
+          },
+          "serialize_ms": {
+            "n": 414,
+            "p50": 0.0268,
+            "p95": 0.3817,
+            "p99": 0.4294,
+            "mean": 0.0846,
+            "min": 0.0124,
+            "max": 0.6387
+          },
+          "deserialize_ms": {
+            "n": 414,
+            "p50": 0.0311,
+            "p95": 0.6516,
+            "p99": 0.9408,
+            "mean": 0.1134,
+            "min": 0.0128,
+            "max": 1.1785
+          },
+          "network_wire_ms": {
+            "n": 414,
+            "p50": 201.3974,
+            "p95": 834.7176,
+            "p99": 1351.6045,
+            "mean": 297.9696,
+            "min": 41.9874,
+            "max": 1642.5918
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.64,
+          "server_cpu_ms_per_1k_req": 3961.353,
+          "server_rss_mib_before": 113.391,
+          "server_rss_mib_after": 113.234
+        },
+        "full_graph_10c": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.927,
+          "total_requests": 10,
+          "ok_requests": 10,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 1.69,
+          "bytes_total": 9977329,
+          "e2e_ms": {
+            "n": 10,
+            "p50": 5782.036,
+            "p95": 5898.3075,
+            "p99": 5898.3075,
+            "mean": 5756.7786,
+            "min": 5440.5745,
+            "max": 5898.3075
+          },
+          "backend_total_ms": {
+            "n": 10,
+            "p50": 5716.2464,
+            "p95": 5851.0539,
+            "p99": 5851.0539,
+            "mean": 5703.3867,
+            "min": 5391.2973,
+            "max": 5851.0539
+          },
+          "graph_op_ms": {
+            "n": 10,
+            "p50": 5707.116,
+            "p95": 5843.4933,
+            "p99": 5843.4933,
+            "mean": 5694.7006,
+            "min": 5378.8518,
+            "max": 5843.4933
+          },
+          "neo4j_ms": {
+            "n": 10,
+            "p50": 5696.3573,
+            "p95": 5833.403,
+            "p99": 5833.403,
+            "mean": 5681.187,
+            "min": 5362.6414,
+            "max": 5833.403
+          },
+          "serialize_ms": {
+            "n": 10,
+            "p50": 7.9073,
+            "p95": 11.9443,
+            "p99": 11.9443,
+            "mean": 8.4246,
+            "min": 7.1788,
+            "max": 11.9443
+          },
+          "deserialize_ms": {
+            "n": 10,
+            "p50": 6.1367,
+            "p95": 18.1927,
+            "p99": 18.1927,
+            "mean": 7.3996,
+            "min": 5.692,
+            "max": 18.1927
+          },
+          "network_wire_ms": {
+            "n": 10,
+            "p50": 43.9504,
+            "p95": 59.1811,
+            "p99": 59.1811,
+            "mean": 45.9923,
+            "min": 33.2991,
+            "max": 59.1811
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 7.74,
+          "server_cpu_ms_per_1k_req": 774000.0,
+          "server_rss_mib_before": 113.234,
+          "server_rss_mib_after": 147.465
+        },
+        "burst_spike": {
+          "mode": "burst",
+          "concurrency": 25,
+          "duration_s": 5.009,
+          "total_requests": 323,
+          "ok_requests": 323,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 64.48,
+          "bytes_total": 3248593,
+          "e2e_ms": {
+            "n": 323,
+            "p50": 9.3223,
+            "p95": 26.3428,
+            "p99": 40.8321,
+            "mean": 12.2804,
+            "min": 5.2853,
+            "max": 72.6982
+          },
+          "backend_total_ms": {
+            "n": 323,
+            "p50": 3.2789,
+            "p95": 15.865,
+            "p99": 29.3727,
+            "mean": 5.6192,
+            "min": 1.763,
+            "max": 47.4425
+          },
+          "graph_op_ms": {
+            "n": 323,
+            "p50": 3.2526,
+            "p95": 15.5181,
+            "p99": 29.0638,
+            "mean": 5.5309,
+            "min": 1.7429,
+            "max": 47.094
+          },
+          "neo4j_ms": {
+            "n": 323,
+            "p50": 3.2247,
+            "p95": 13.5433,
+            "p99": 28.6117,
+            "mean": 5.2391,
+            "min": 1.7126,
+            "max": 45.6323
+          },
+          "serialize_ms": {
+            "n": 323,
+            "p50": 0.0259,
+            "p95": 0.3567,
+            "p99": 0.5028,
+            "mean": 0.0862,
+            "min": 0.0142,
+            "max": 0.7554
+          },
+          "deserialize_ms": {
+            "n": 323,
+            "p50": 0.0256,
+            "p95": 0.5024,
+            "p99": 0.655,
+            "mean": 0.0985,
+            "min": 0.0134,
+            "max": 0.7436
+          },
+          "network_wire_ms": {
+            "n": 323,
+            "p50": 5.3686,
+            "p95": 12.8632,
+            "p99": 24.9114,
+            "mean": 6.5627,
+            "min": 3.3155,
+            "max": 34.0508
+          },
+          "queue_wait_ms": {
+            "n": 323,
+            "p50": 0.9023,
+            "p95": 3.6761,
+            "p99": 11.7451,
+            "mean": 1.3283,
+            "min": 0.0424,
+            "max": 20.6822
+          },
+          "server_cpu_delta_s": 1.08,
+          "server_cpu_ms_per_1k_req": 3343.653,
+          "server_rss_mib_before": 147.465,
+          "server_rss_mib_after": 147.465
+        },
+        "mass_reconnect_herd_25c": {
+          "mode": "reconnect_herd",
+          "concurrency": 25,
+          "duration_s": 5.089,
+          "total_requests": 384,
+          "ok_requests": 384,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 75.45,
+          "bytes_total": 120694,
+          "e2e_ms": {
+            "n": 384,
+            "p50": 314.0342,
+            "p95": 426.8576,
+            "p99": 494.152,
+            "mean": 317.5774,
+            "min": 85.1407,
+            "max": 595.5324
+          },
+          "backend_total_ms": {
+            "n": 384,
+            "p50": 7.9275,
+            "p95": 25.5861,
+            "p99": 40.6703,
+            "mean": 9.7178,
+            "min": 2.0962,
+            "max": 56.5064
+          },
+          "graph_op_ms": {
+            "n": 384,
+            "p50": 7.9097,
+            "p95": 25.5692,
+            "p99": 40.6263,
+            "mean": 9.6958,
+            "min": 2.0765,
+            "max": 56.4773
+          },
+          "neo4j_ms": {
+            "n": 384,
+            "p50": 7.8819,
+            "p95": 25.5634,
+            "p99": 40.5684,
+            "mean": 9.6748,
+            "min": 2.0697,
+            "max": 56.4255
+          },
+          "serialize_ms": {
+            "n": 384,
+            "p50": 0.0187,
+            "p95": 0.0326,
+            "p99": 0.0608,
+            "mean": 0.0204,
+            "min": 0.0089,
+            "max": 0.0969
+          },
+          "deserialize_ms": {
+            "n": 384,
+            "p50": 0.0222,
+            "p95": 0.1076,
+            "p99": 1.8099,
+            "mean": 0.1745,
+            "min": 0.0116,
+            "max": 21.8973
+          },
+          "network_wire_ms": {
+            "n": 384,
+            "p50": 303.9549,
+            "p95": 395.289,
+            "p99": 473.1385,
+            "mean": 307.6851,
+            "min": 78.0937,
+            "max": 539.4784
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.94,
+          "server_cpu_ms_per_1k_req": 2447.917,
+          "server_rss_mib_before": 147.465,
+          "server_rss_mib_after": 143.738
+        },
+        "concurrent_read_write_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.266,
+          "total_requests": 404,
+          "ok_requests": 404,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 76.71,
+          "bytes_total": 4216264,
+          "e2e_ms": {
+            "n": 404,
+            "p50": 231.2268,
+            "p95": 973.3558,
+            "p99": 1276.5236,
+            "mean": 316.8188,
+            "min": 59.3247,
+            "max": 1864.2539
+          },
+          "backend_total_ms": {
+            "n": 404,
+            "p50": 5.5252,
+            "p95": 48.9671,
+            "p99": 98.1258,
+            "mean": 14.0212,
+            "min": 1.9262,
+            "max": 147.0044
+          },
+          "graph_op_ms": {
+            "n": 404,
+            "p50": 5.499,
+            "p95": 48.5599,
+            "p99": 97.7862,
+            "mean": 13.9224,
+            "min": 1.8284,
+            "max": 146.6338
+          },
+          "neo4j_ms": {
+            "n": 404,
+            "p50": 5.4569,
+            "p95": 47.195,
+            "p99": 95.7926,
+            "mean": 13.5097,
+            "min": 1.7922,
+            "max": 145.0649
+          },
+          "serialize_ms": {
+            "n": 404,
+            "p50": 0.0278,
+            "p95": 0.3869,
+            "p99": 0.5331,
+            "mean": 0.0967,
+            "min": 0.0131,
+            "max": 0.9833
+          },
+          "deserialize_ms": {
+            "n": 404,
+            "p50": 0.0327,
+            "p95": 0.6991,
+            "p99": 0.899,
+            "mean": 0.128,
+            "min": 0.0137,
+            "max": 1.4277
+          },
+          "network_wire_ms": {
+            "n": 404,
+            "p50": 215.5394,
+            "p95": 964.3314,
+            "p99": 1255.0019,
+            "mean": 302.6696,
+            "min": 49.2822,
+            "max": 1842.3678
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 2.03,
+          "server_cpu_ms_per_1k_req": 5024.752,
+          "server_rss_mib_before": 143.738,
+          "server_rss_mib_after": 143.84
+        }
+      },
+      "container_stats_after": {
+        "py-neo4j": {
+          "mem_mib": 123.9,
+          "mem_raw": "123.9MiB",
+          "cpu_pct": 2.77,
+          "mem_pct": 16.13
+        },
+        "neo4j-server": {
+          "mem_mib": 621.0,
+          "mem_raw": "621MiB",
+          "cpu_pct": 111.48,
+          "mem_pct": 60.65
+        }
+      }
+    },
+    "R04_csharp_neo4j": {
+      "variant": "R04_csharp_neo4j",
+      "size": "S",
+      "concurrency_max_throughput": {
+        "1": {
+          "mode": "max_throughput",
+          "concurrency": 1,
+          "duration_s": 5.01,
+          "total_requests": 121,
+          "ok_requests": 121,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 24.15,
+          "bytes_total": 922411,
+          "e2e_ms": {
+            "n": 121,
+            "p50": 12.2406,
+            "p95": 72.1028,
+            "p99": 594.1729,
+            "mean": 41.3287,
+            "min": 7.967,
+            "max": 1471.1311
+          },
+          "backend_total_ms": {
+            "n": 121,
+            "p50": 7.1351,
+            "p95": 65.4402,
+            "p99": 583.4022,
+            "mean": 35.9542,
+            "min": 3.9931,
+            "max": 1458.4186
+          },
+          "graph_op_ms": {
+            "n": 121,
+            "p50": 7.1043,
+            "p95": 65.0591,
+            "p99": 582.7136,
+            "mean": 35.8028,
+            "min": 3.9609,
+            "max": 1453.5045
+          },
+          "neo4j_ms": {
+            "n": 121,
+            "p50": 7.0333,
+            "p95": 64.1232,
+            "p99": 581.1913,
+            "mean": 35.5865,
+            "min": 3.9246,
+            "max": 1451.2591
+          },
+          "serialize_ms": {
+            "n": 121,
+            "p50": 0.037,
+            "p95": 0.2213,
+            "p99": 0.6823,
+            "mean": 0.0922,
+            "min": 0.0216,
+            "max": 3.1089
+          },
+          "deserialize_ms": {
+            "n": 121,
+            "p50": 0.0272,
+            "p95": 0.4581,
+            "p99": 0.7951,
+            "mean": 0.0927,
+            "min": 0.0187,
+            "max": 1.2436
+          },
+          "network_wire_ms": {
+            "n": 121,
+            "p50": 5.0074,
+            "p95": 7.5554,
+            "p99": 10.7209,
+            "mean": 5.2819,
+            "min": 3.7305,
+            "max": 11.9174
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.6382,
+          "server_cpu_ms_per_1k_req": 13538.785,
+          "server_rss_mib_before": 161.984,
+          "server_rss_mib_after": 178.371
+        },
+        "5": {
+          "mode": "max_throughput",
+          "concurrency": 5,
+          "duration_s": 5.01,
+          "total_requests": 492,
+          "ok_requests": 492,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 98.21,
+          "bytes_total": 5452604,
+          "e2e_ms": {
+            "n": 492,
+            "p50": 38.4225,
+            "p95": 103.4799,
+            "p99": 126.2222,
+            "mean": 50.7332,
+            "min": 13.2844,
+            "max": 270.0662
+          },
+          "backend_total_ms": {
+            "n": 492,
+            "p50": 6.8569,
+            "p95": 63.4278,
+            "p99": 77.0384,
+            "mean": 22.4932,
+            "min": 2.8561,
+            "max": 94.2883
+          },
+          "graph_op_ms": {
+            "n": 492,
+            "p50": 6.8146,
+            "p95": 61.6776,
+            "p99": 70.3223,
+            "mean": 21.8228,
+            "min": 2.8267,
+            "max": 83.5476
+          },
+          "neo4j_ms": {
+            "n": 492,
+            "p50": 6.7892,
+            "p95": 61.3792,
+            "p99": 69.8284,
+            "mean": 21.6599,
+            "min": 2.7976,
+            "max": 82.5221
+          },
+          "serialize_ms": {
+            "n": 492,
+            "p50": 0.0294,
+            "p95": 0.2066,
+            "p99": 0.4965,
+            "mean": 0.0643,
+            "min": 0.0025,
+            "max": 0.6256
+          },
+          "deserialize_ms": {
+            "n": 492,
+            "p50": 0.0344,
+            "p95": 0.7462,
+            "p99": 1.1173,
+            "mean": 0.1443,
+            "min": 0.0107,
+            "max": 1.542
+          },
+          "network_wire_ms": {
+            "n": 492,
+            "p50": 24.6593,
+            "p95": 48.8223,
+            "p99": 81.4302,
+            "mean": 28.0957,
+            "min": 5.9281,
+            "max": 265.633
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.8563,
+          "server_cpu_ms_per_1k_req": 3772.951,
+          "server_rss_mib_before": 178.398,
+          "server_rss_mib_after": 188.789
+        },
+        "10": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.103,
+          "total_requests": 441,
+          "ok_requests": 441,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 86.43,
+          "bytes_total": 4775223,
+          "e2e_ms": {
+            "n": 441,
+            "p50": 69.8768,
+            "p95": 349.3685,
+            "p99": 605.5295,
+            "mean": 114.2707,
+            "min": 28.7447,
+            "max": 968.5543
+          },
+          "backend_total_ms": {
+            "n": 441,
+            "p50": 4.4545,
+            "p95": 38.0471,
+            "p99": 64.076,
+            "mean": 10.8753,
+            "min": 2.0237,
+            "max": 118.8431
+          },
+          "graph_op_ms": {
+            "n": 441,
+            "p50": 4.4119,
+            "p95": 33.3882,
+            "p99": 49.1169,
+            "mean": 9.2382,
+            "min": 2.0058,
+            "max": 58.6488
+          },
+          "neo4j_ms": {
+            "n": 441,
+            "p50": 4.3738,
+            "p95": 33.3327,
+            "p99": 48.6395,
+            "mean": 9.0644,
+            "min": 1.9863,
+            "max": 58.1335
+          },
+          "serialize_ms": {
+            "n": 441,
+            "p50": 0.0297,
+            "p95": 0.2292,
+            "p99": 0.4513,
+            "mean": 0.0677,
+            "min": 0.0011,
+            "max": 2.2113
+          },
+          "deserialize_ms": {
+            "n": 441,
+            "p50": 0.038,
+            "p95": 0.7528,
+            "p99": 1.1094,
+            "mean": 0.1408,
+            "min": 0.0121,
+            "max": 1.4159
+          },
+          "network_wire_ms": {
+            "n": 441,
+            "p50": 57.4782,
+            "p95": 343.8714,
+            "p99": 600.8184,
+            "mean": 103.2547,
+            "min": 15.8287,
+            "max": 961.9795
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.2407,
+          "server_cpu_ms_per_1k_req": 2813.417,
+          "server_rss_mib_before": 188.797,
+          "server_rss_mib_after": 189.004
+        },
+        "25": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.211,
+          "total_requests": 391,
+          "ok_requests": 391,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 75.03,
+          "bytes_total": 3489393,
+          "e2e_ms": {
+            "n": 391,
+            "p50": 228.884,
+            "p95": 902.1108,
+            "p99": 1551.504,
+            "mean": 320.4923,
+            "min": 51.4158,
+            "max": 2343.4011
+          },
+          "backend_total_ms": {
+            "n": 391,
+            "p50": 3.7427,
+            "p95": 27.9995,
+            "p99": 41.711,
+            "mean": 8.6018,
+            "min": 1.7694,
+            "max": 70.8019
+          },
+          "graph_op_ms": {
+            "n": 391,
+            "p50": 3.7174,
+            "p95": 19.4859,
+            "p99": 31.9983,
+            "mean": 6.5292,
+            "min": 1.7543,
+            "max": 55.1897
+          },
+          "neo4j_ms": {
+            "n": 391,
+            "p50": 3.6629,
+            "p95": 19.2914,
+            "p99": 31.9552,
+            "mean": 6.4101,
+            "min": 1.7415,
+            "max": 54.764
+          },
+          "serialize_ms": {
+            "n": 391,
+            "p50": 0.0281,
+            "p95": 0.1623,
+            "p99": 0.2566,
+            "mean": 0.0502,
+            "min": 0.0011,
+            "max": 0.965
+          },
+          "deserialize_ms": {
+            "n": 391,
+            "p50": 0.031,
+            "p95": 0.6321,
+            "p99": 1.0276,
+            "mean": 0.1202,
+            "min": 0.0138,
+            "max": 2.155
+          },
+          "network_wire_ms": {
+            "n": 391,
+            "p50": 224.7569,
+            "p95": 897.5896,
+            "p99": 1548.6711,
+            "mean": 311.7703,
+            "min": 46.6181,
+            "max": 2340.1709
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.1047,
+          "server_cpu_ms_per_1k_req": 2825.394,
+          "server_rss_mib_before": 189.004,
+          "server_rss_mib_after": 189.16
+        },
+        "50": {
+          "mode": "max_throughput",
+          "concurrency": 50,
+          "duration_s": 5.456,
+          "total_requests": 382,
+          "ok_requests": 382,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 70.01,
+          "bytes_total": 4035191,
+          "e2e_ms": {
+            "n": 382,
+            "p50": 500.9698,
+            "p95": 1778.4209,
+            "p99": 2644.4722,
+            "mean": 678.1174,
+            "min": 85.3477,
+            "max": 2914.6958
+          },
+          "backend_total_ms": {
+            "n": 382,
+            "p50": 3.5474,
+            "p95": 65.3256,
+            "p99": 80.2971,
+            "mean": 14.4771,
+            "min": 2.0509,
+            "max": 162.2991
+          },
+          "graph_op_ms": {
+            "n": 382,
+            "p50": 3.5306,
+            "p95": 64.9584,
+            "p99": 72.671,
+            "mean": 10.9464,
+            "min": 2.023,
+            "max": 151.388
+          },
+          "neo4j_ms": {
+            "n": 382,
+            "p50": 3.4972,
+            "p95": 64.9212,
+            "p99": 72.6119,
+            "mean": 10.8009,
+            "min": 1.9919,
+            "max": 150.4294
+          },
+          "serialize_ms": {
+            "n": 382,
+            "p50": 0.0274,
+            "p95": 0.175,
+            "p99": 0.3491,
+            "mean": 0.0552,
+            "min": 0.0012,
+            "max": 0.6747
+          },
+          "deserialize_ms": {
+            "n": 382,
+            "p50": 0.0294,
+            "p95": 0.7299,
+            "p99": 1.0075,
+            "mean": 0.1303,
+            "min": 0.0134,
+            "max": 1.1752
+          },
+          "network_wire_ms": {
+            "n": 382,
+            "p50": 479.1405,
+            "p95": 1774.6343,
+            "p99": 2641.5738,
+            "mean": 663.51,
+            "min": 82.8811,
+            "max": 2910.1188
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.9774,
+          "server_cpu_ms_per_1k_req": 2558.665,
+          "server_rss_mib_before": 189.164,
+          "server_rss_mib_after": 174.59
+        },
+        "100": {
+          "mode": "max_throughput",
+          "concurrency": 100,
+          "duration_s": 6.277,
+          "total_requests": 381,
+          "ok_requests": 381,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 60.69,
+          "bytes_total": 4035147,
+          "e2e_ms": {
+            "n": 381,
+            "p50": 910.6562,
+            "p95": 4391.4204,
+            "p99": 5249.7543,
+            "mean": 1476.8521,
+            "min": 120.9096,
+            "max": 5586.7405
+          },
+          "backend_total_ms": {
+            "n": 381,
+            "p50": 3.6634,
+            "p95": 65.7667,
+            "p99": 82.6235,
+            "mean": 13.9227,
+            "min": 2.0553,
+            "max": 246.88
+          },
+          "graph_op_ms": {
+            "n": 381,
+            "p50": 3.6309,
+            "p95": 37.5188,
+            "p99": 65.7747,
+            "mean": 8.3734,
+            "min": 2.0297,
+            "max": 72.0524
+          },
+          "neo4j_ms": {
+            "n": 381,
+            "p50": 3.6135,
+            "p95": 37.5059,
+            "p99": 65.7579,
+            "mean": 8.1222,
+            "min": 2.001,
+            "max": 71.4902
+          },
+          "serialize_ms": {
+            "n": 381,
+            "p50": 0.0263,
+            "p95": 0.1629,
+            "p99": 0.3083,
+            "mean": 0.0514,
+            "min": 0.001,
+            "max": 0.5072
+          },
+          "deserialize_ms": {
+            "n": 381,
+            "p50": 0.0279,
+            "p95": 0.6551,
+            "p99": 1.2958,
+            "mean": 0.1274,
+            "min": 0.0099,
+            "max": 1.7827
+          },
+          "network_wire_ms": {
+            "n": 381,
+            "p50": 903.9362,
+            "p95": 4382.3626,
+            "p99": 5239.8312,
+            "mean": 1462.802,
+            "min": 117.9954,
+            "max": 5556.195
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.9654,
+          "server_cpu_ms_per_1k_req": 2533.801,
+          "server_rss_mib_before": 174.59,
+          "server_rss_mib_after": 184.773
+        }
+      },
+      "controlled_rate_50rps": {
+        "mode": "controlled_rate",
+        "concurrency": 25,
+        "duration_s": 5.006,
+        "total_requests": 250,
+        "ok_requests": 250,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 49.94,
+        "bytes_total": 2454798,
+        "e2e_ms": {
+          "n": 250,
+          "p50": 8.7782,
+          "p95": 18.419,
+          "p99": 24.8968,
+          "mean": 10.346,
+          "min": 5.4875,
+          "max": 38.4394
+        },
+        "backend_total_ms": {
+          "n": 250,
+          "p50": 3.293,
+          "p95": 11.6813,
+          "p99": 14.5153,
+          "mean": 4.7046,
+          "min": 2.1662,
+          "max": 31.9118
+        },
+        "graph_op_ms": {
+          "n": 250,
+          "p50": 3.264,
+          "p95": 11.6513,
+          "p99": 14.0502,
+          "mean": 4.6455,
+          "min": 2.137,
+          "max": 31.8883
+        },
+        "neo4j_ms": {
+          "n": 250,
+          "p50": 3.2461,
+          "p95": 11.6121,
+          "p99": 13.5962,
+          "mean": 4.5426,
+          "min": 2.1055,
+          "max": 31.866
+        },
+        "serialize_ms": {
+          "n": 250,
+          "p50": 0.0296,
+          "p95": 0.1547,
+          "p99": 0.1745,
+          "mean": 0.049,
+          "min": 0.019,
+          "max": 0.1834
+        },
+        "deserialize_ms": {
+          "n": 250,
+          "p50": 0.028,
+          "p95": 0.5829,
+          "p99": 0.9836,
+          "mean": 0.1136,
+          "min": 0.016,
+          "max": 1.3181
+        },
+        "network_wire_ms": {
+          "n": 250,
+          "p50": 5.0999,
+          "p95": 8.8471,
+          "p99": 13.7486,
+          "mean": 5.5278,
+          "min": 3.2545,
+          "max": 15.2093
+        },
+        "queue_wait_ms": {
+          "n": 250,
+          "p50": 0.8062,
+          "p95": 2.028,
+          "p99": 5.4238,
+          "mean": 0.9498,
+          "min": 0.0587,
+          "max": 5.7644
+        },
+        "server_cpu_delta_s": 0.6459,
+        "server_cpu_ms_per_1k_req": 2583.656,
+        "server_rss_mib_before": 184.77,
+        "server_rss_mib_after": 184.84
+      },
+      "specialized_scenarios": {
+        "multi_graph_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.228,
+          "total_requests": 375,
+          "ok_requests": 375,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 71.73,
+          "bytes_total": 3429047,
+          "e2e_ms": {
+            "n": 375,
+            "p50": 192.5108,
+            "p95": 1028.6474,
+            "p99": 1691.1167,
+            "mean": 339.4378,
+            "min": 43.3816,
+            "max": 2595.442
+          },
+          "backend_total_ms": {
+            "n": 375,
+            "p50": 3.6865,
+            "p95": 31.0226,
+            "p99": 40.5842,
+            "mean": 7.6505,
+            "min": 1.6489,
+            "max": 59.1436
+          },
+          "graph_op_ms": {
+            "n": 375,
+            "p50": 3.6765,
+            "p95": 13.3285,
+            "p99": 22.9087,
+            "mean": 5.2301,
+            "min": 1.6283,
+            "max": 35.0409
+          },
+          "neo4j_ms": {
+            "n": 375,
+            "p50": 3.6562,
+            "p95": 12.8175,
+            "p99": 22.4727,
+            "mean": 5.0995,
+            "min": 1.6073,
+            "max": 34.5917
+          },
+          "serialize_ms": {
+            "n": 375,
+            "p50": 0.0286,
+            "p95": 0.1849,
+            "p99": 0.2719,
+            "mean": 0.0508,
+            "min": 0.0011,
+            "max": 0.3091
+          },
+          "deserialize_ms": {
+            "n": 375,
+            "p50": 0.032,
+            "p95": 0.8714,
+            "p99": 1.486,
+            "mean": 0.1932,
+            "min": 0.0105,
+            "max": 19.6229
+          },
+          "network_wire_ms": {
+            "n": 375,
+            "p50": 185.3007,
+            "p95": 1021.5757,
+            "p99": 1686.8751,
+            "mean": 331.5941,
+            "min": 40.8788,
+            "max": 2591.7912
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.9784,
+          "server_cpu_ms_per_1k_req": 2609.131,
+          "server_rss_mib_before": 184.84,
+          "server_rss_mib_after": 192.84
+        },
+        "full_graph_10c": {
+          "mode": "max_throughput",
+          "concurrency": 10,
+          "duration_s": 5.194,
+          "total_requests": 106,
+          "ok_requests": 106,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 20.41,
+          "bytes_total": 105759576,
+          "e2e_ms": {
+            "n": 106,
+            "p50": 430.5496,
+            "p95": 842.6418,
+            "p99": 933.4576,
+            "mean": 478.8021,
+            "min": 237.1367,
+            "max": 943.8225
+          },
+          "backend_total_ms": {
+            "n": 106,
+            "p50": 374.3485,
+            "p95": 716.7004,
+            "p99": 727.3297,
+            "mean": 411.5702,
+            "min": 177.4275,
+            "max": 740.2413
+          },
+          "graph_op_ms": {
+            "n": 106,
+            "p50": 363.9331,
+            "p95": 712.9749,
+            "p99": 723.7686,
+            "mean": 405.0676,
+            "min": 170.2851,
+            "max": 734.7852
+          },
+          "neo4j_ms": {
+            "n": 106,
+            "p50": 363.9194,
+            "p95": 712.8796,
+            "p99": 723.7486,
+            "mean": 405.0375,
+            "min": 170.2617,
+            "max": 734.7632
+          },
+          "serialize_ms": {
+            "n": 106,
+            "p50": 4.3983,
+            "p95": 23.4397,
+            "p99": 33.4815,
+            "mean": 6.5009,
+            "min": 2.1011,
+            "max": 45.0205
+          },
+          "deserialize_ms": {
+            "n": 106,
+            "p50": 6.9029,
+            "p95": 12.4498,
+            "p99": 13.9409,
+            "mean": 7.769,
+            "min": 5.3728,
+            "max": 14.03
+          },
+          "network_wire_ms": {
+            "n": 106,
+            "p50": 52.395,
+            "p95": 148.6178,
+            "p99": 196.1913,
+            "mean": 59.463,
+            "min": 8.4745,
+            "max": 199.3627
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 4.7611,
+          "server_cpu_ms_per_1k_req": 44916.302,
+          "server_rss_mib_before": 192.84,
+          "server_rss_mib_after": 250.707
+        },
+        "burst_spike": {
+          "mode": "burst",
+          "concurrency": 25,
+          "duration_s": 5.011,
+          "total_requests": 323,
+          "ok_requests": 323,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 64.46,
+          "bytes_total": 3248563,
+          "e2e_ms": {
+            "n": 323,
+            "p50": 9.5888,
+            "p95": 31.4654,
+            "p99": 49.7546,
+            "mean": 12.7691,
+            "min": 5.7552,
+            "max": 56.5591
+          },
+          "backend_total_ms": {
+            "n": 323,
+            "p50": 3.3321,
+            "p95": 17.4503,
+            "p99": 32.676,
+            "mean": 5.6096,
+            "min": 2.2357,
+            "max": 39.9656
+          },
+          "graph_op_ms": {
+            "n": 323,
+            "p50": 3.3002,
+            "p95": 17.245,
+            "p99": 32.6565,
+            "mean": 5.5268,
+            "min": 2.2072,
+            "max": 39.4013
+          },
+          "neo4j_ms": {
+            "n": 323,
+            "p50": 3.2594,
+            "p95": 16.5745,
+            "p99": 32.6249,
+            "mean": 5.4038,
+            "min": 2.1782,
+            "max": 38.4656
+          },
+          "serialize_ms": {
+            "n": 323,
+            "p50": 0.0293,
+            "p95": 0.169,
+            "p99": 0.2117,
+            "mean": 0.0536,
+            "min": 0.0016,
+            "max": 0.5253
+          },
+          "deserialize_ms": {
+            "n": 323,
+            "p50": 0.0303,
+            "p95": 0.6908,
+            "p99": 0.92,
+            "mean": 0.1284,
+            "min": 0.0143,
+            "max": 1.3887
+          },
+          "network_wire_ms": {
+            "n": 323,
+            "p50": 5.779,
+            "p95": 14.83,
+            "p99": 19.9418,
+            "mean": 7.031,
+            "min": 3.4862,
+            "max": 41.7224
+          },
+          "queue_wait_ms": {
+            "n": 323,
+            "p50": 0.9193,
+            "p95": 5.9032,
+            "p99": 10.4234,
+            "mean": 1.5233,
+            "min": 0.0526,
+            "max": 13.0901
+          },
+          "server_cpu_delta_s": 0.9121,
+          "server_cpu_ms_per_1k_req": 2823.947,
+          "server_rss_mib_before": 250.707,
+          "server_rss_mib_after": 179.859
+        },
+        "mass_reconnect_herd_25c": {
+          "mode": "reconnect_herd",
+          "concurrency": 25,
+          "duration_s": 5.091,
+          "total_requests": 393,
+          "ok_requests": 393,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 77.2,
+          "bytes_total": 123344,
+          "e2e_ms": {
+            "n": 393,
+            "p50": 302.1546,
+            "p95": 407.987,
+            "p99": 415.7289,
+            "mean": 311.7079,
+            "min": 91.3523,
+            "max": 426.8628
+          },
+          "backend_total_ms": {
+            "n": 393,
+            "p50": 3.2487,
+            "p95": 7.3183,
+            "p99": 22.4257,
+            "mean": 4.2859,
+            "min": 1.7592,
+            "max": 40.4362
+          },
+          "graph_op_ms": {
+            "n": 393,
+            "p50": 3.2341,
+            "p95": 7.3162,
+            "p99": 22.4172,
+            "mean": 4.2728,
+            "min": 1.747,
+            "max": 40.3956
+          },
+          "neo4j_ms": {
+            "n": 393,
+            "p50": 3.2073,
+            "p95": 7.2409,
+            "p99": 22.4105,
+            "mean": 4.2436,
+            "min": 1.7412,
+            "max": 40.344
+          },
+          "serialize_ms": {
+            "n": 393,
+            "p50": 0.0094,
+            "p95": 0.0308,
+            "p99": 0.0495,
+            "mean": 0.0126,
+            "min": 0.0006,
+            "max": 0.0609
+          },
+          "deserialize_ms": {
+            "n": 393,
+            "p50": 0.0223,
+            "p95": 0.1236,
+            "p99": 2.5353,
+            "mean": 0.1434,
+            "min": 0.0107,
+            "max": 18.9126
+          },
+          "network_wire_ms": {
+            "n": 393,
+            "p50": 298.7892,
+            "p95": 404.6136,
+            "p99": 411.2492,
+            "mean": 307.2786,
+            "min": 88.7394,
+            "max": 423.5893
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 0.7038,
+          "server_cpu_ms_per_1k_req": 1790.761,
+          "server_rss_mib_before": 179.859,
+          "server_rss_mib_after": 180.211
+        },
+        "concurrent_read_write_25c": {
+          "mode": "max_throughput",
+          "concurrency": 25,
+          "duration_s": 5.204,
+          "total_requests": 404,
+          "ok_requests": 404,
+          "error_count": 0,
+          "timeout_count": 0,
+          "error_rate_pct": 0.0,
+          "timeout_rate_pct": 0.0,
+          "throughput_rps": 77.64,
+          "bytes_total": 3831719,
+          "e2e_ms": {
+            "n": 404,
+            "p50": 199.0427,
+            "p95": 906.8985,
+            "p99": 1179.201,
+            "mean": 313.9637,
+            "min": 59.2803,
+            "max": 1833.4526
+          },
+          "backend_total_ms": {
+            "n": 404,
+            "p50": 5.1243,
+            "p95": 42.5002,
+            "p99": 73.4571,
+            "mean": 14.9446,
+            "min": 2.3301,
+            "max": 105.0618
+          },
+          "graph_op_ms": {
+            "n": 404,
+            "p50": 5.1127,
+            "p95": 41.4123,
+            "p99": 66.9987,
+            "mean": 12.9919,
+            "min": 2.2991,
+            "max": 92.2324
+          },
+          "neo4j_ms": {
+            "n": 404,
+            "p50": 5.108,
+            "p95": 41.406,
+            "p99": 64.7501,
+            "mean": 12.857,
+            "min": 2.2672,
+            "max": 91.7916
+          },
+          "serialize_ms": {
+            "n": 404,
+            "p50": 0.0288,
+            "p95": 0.1696,
+            "p99": 0.3823,
+            "mean": 0.0551,
+            "min": 0.0012,
+            "max": 1.2035
+          },
+          "deserialize_ms": {
+            "n": 404,
+            "p50": 0.0286,
+            "p95": 0.7852,
+            "p99": 0.9411,
+            "mean": 0.129,
+            "min": 0.0112,
+            "max": 1.5989
+          },
+          "network_wire_ms": {
+            "n": 404,
+            "p50": 182.9451,
+            "p95": 875.5861,
+            "p99": 1175.7489,
+            "mean": 298.89,
+            "min": 55.7535,
+            "max": 1830.0156
+          },
+          "queue_wait_ms": {
+            "n": 0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "p99": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "server_cpu_delta_s": 1.166,
+          "server_cpu_ms_per_1k_req": 2886.077,
+          "server_rss_mib_before": 180.211,
+          "server_rss_mib_after": 186.055
+        }
+      },
+      "container_stats_after": {
+        "cs-neo4j": {
+          "mem_mib": 125.4,
+          "mem_raw": "125.4MiB",
+          "cpu_pct": 2.76,
+          "mem_pct": 16.32
+        },
+        "neo4j-server": {
+          "mem_mib": 791.1,
+          "mem_raw": "791.1MiB",
+          "cpu_pct": 185.75,
+          "mem_pct": 77.26
+        }
+      }
+    }
+  },
+  "wan_50ms_h11_check": {
+    "R01_python_native": {
+      "25": {
+        "mode": "max_throughput",
+        "concurrency": 25,
+        "duration_s": 5.248,
+        "total_requests": 408,
+        "ok_requests": 408,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 77.75,
+        "bytes_total": 4221177,
+        "e2e_ms": {
+          "n": 408,
+          "p50": 117.2122,
+          "p95": 1144.0115,
+          "p99": 1656.5171,
+          "mean": 312.7694,
+          "min": 79.7978,
+          "max": 2230.7408
+        },
+        "backend_total_ms": {
+          "n": 408,
+          "p50": 0.0629,
+          "p95": 1.766,
+          "p99": 2.0299,
+          "mean": 0.4355,
+          "min": 0.0144,
+          "max": 2.4064
+        },
+        "graph_op_ms": {
+          "n": 408,
+          "p50": 0.027,
+          "p95": 1.3986,
+          "p99": 1.5995,
+          "mean": 0.3461,
+          "min": 0.0012,
+          "max": 1.9511
+        },
+        "neo4j_ms": {
+          "n": 408,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 408,
+          "p50": 0.0293,
+          "p95": 0.3754,
+          "p99": 0.4284,
+          "mean": 0.0876,
+          "min": 0.0086,
+          "max": 0.4671
+        },
+        "deserialize_ms": {
+          "n": 408,
+          "p50": 0.0222,
+          "p95": 0.5701,
+          "p99": 0.7008,
+          "mean": 0.1013,
+          "min": 0.0125,
+          "max": 0.8935
+        },
+        "network_wire_ms": {
+          "n": 408,
+          "p50": 116.4638,
+          "p95": 1143.9488,
+          "p99": 1655.9983,
+          "mean": 312.2326,
+          "min": 79.7406,
+          "max": 2230.6877
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.46,
+        "server_cpu_ms_per_1k_req": 1127.451,
+        "server_rss_mib_before": 86.008,
+        "server_rss_mib_after": 85.879
+      },
+      "50": {
+        "mode": "max_throughput",
+        "concurrency": 50,
+        "duration_s": 5.43,
+        "total_requests": 405,
+        "ok_requests": 405,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 74.59,
+        "bytes_total": 4335045,
+        "e2e_ms": {
+          "n": 405,
+          "p50": 405.1036,
+          "p95": 1861.419,
+          "p99": 2643.1866,
+          "mean": 642.3081,
+          "min": 110.3631,
+          "max": 3263.7972
+        },
+        "backend_total_ms": {
+          "n": 405,
+          "p50": 0.0862,
+          "p95": 1.7442,
+          "p99": 2.0183,
+          "mean": 0.4381,
+          "min": 0.0145,
+          "max": 3.1368
+        },
+        "graph_op_ms": {
+          "n": 405,
+          "p50": 0.0578,
+          "p95": 1.3749,
+          "p99": 1.5418,
+          "mean": 0.3467,
+          "min": 0.0011,
+          "max": 2.47
+        },
+        "neo4j_ms": {
+          "n": 405,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 405,
+          "p50": 0.0276,
+          "p95": 0.3667,
+          "p99": 0.495,
+          "mean": 0.0897,
+          "min": 0.0089,
+          "max": 0.6635
+        },
+        "deserialize_ms": {
+          "n": 405,
+          "p50": 0.0224,
+          "p95": 0.4816,
+          "p99": 0.849,
+          "mean": 0.147,
+          "min": 0.0117,
+          "max": 16.4642
+        },
+        "network_wire_ms": {
+          "n": 405,
+          "p50": 405.034,
+          "p95": 1861.0299,
+          "p99": 2643.1262,
+          "mean": 641.723,
+          "min": 110.3066,
+          "max": 3261.3962
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.45,
+        "server_cpu_ms_per_1k_req": 1111.111,
+        "server_rss_mib_before": 85.879,
+        "server_rss_mib_after": 86.02
+      }
+    },
+    "R02_csharp_native": {
+      "25": {
+        "mode": "max_throughput",
+        "concurrency": 25,
+        "duration_s": 5.274,
+        "total_requests": 370,
+        "ok_requests": 370,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 70.15,
+        "bytes_total": 3602339,
+        "e2e_ms": {
+          "n": 370,
+          "p50": 163.2602,
+          "p95": 1204.3384,
+          "p99": 1741.2376,
+          "mean": 343.9694,
+          "min": 81.1477,
+          "max": 2851.1455
+        },
+        "backend_total_ms": {
+          "n": 370,
+          "p50": 0.0719,
+          "p95": 14.0466,
+          "p99": 21.4738,
+          "mean": 2.0728,
+          "min": 0.0025,
+          "max": 29.1799
+        },
+        "graph_op_ms": {
+          "n": 370,
+          "p50": 0.0487,
+          "p95": 0.8693,
+          "p99": 6.6664,
+          "mean": 0.3267,
+          "min": 0.0001,
+          "max": 7.3457
+        },
+        "neo4j_ms": {
+          "n": 370,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 370,
+          "p50": 0.0218,
+          "p95": 0.1638,
+          "p99": 0.3274,
+          "mean": 0.0461,
+          "min": 0.0009,
+          "max": 0.4827
+        },
+        "deserialize_ms": {
+          "n": 370,
+          "p50": 0.027,
+          "p95": 0.6814,
+          "p99": 0.8974,
+          "mean": 0.118,
+          "min": 0.0106,
+          "max": 1.7142
+        },
+        "network_wire_ms": {
+          "n": 370,
+          "p50": 160.8275,
+          "p95": 1203.9321,
+          "p99": 1741.1451,
+          "mean": 341.7786,
+          "min": 81.0922,
+          "max": 2830.5206
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.2844,
+        "server_cpu_ms_per_1k_req": 768.616,
+        "server_rss_mib_before": 167.078,
+        "server_rss_mib_after": 166.156
+      },
+      "50": {
+        "mode": "max_throughput",
+        "concurrency": 50,
+        "duration_s": 5.874,
+        "total_requests": 358,
+        "ok_requests": 358,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 60.94,
+        "bytes_total": 4040284,
+        "e2e_ms": {
+          "n": 358,
+          "p50": 503.7102,
+          "p95": 2224.919,
+          "p99": 3270.6327,
+          "mean": 756.6547,
+          "min": 114.9792,
+          "max": 3750.9566
+        },
+        "backend_total_ms": {
+          "n": 358,
+          "p50": 0.0747,
+          "p95": 19.7439,
+          "p99": 27.7711,
+          "mean": 3.416,
+          "min": 0.0012,
+          "max": 48.3614
+        },
+        "graph_op_ms": {
+          "n": 358,
+          "p50": 0.0584,
+          "p95": 0.9259,
+          "p99": 2.5156,
+          "mean": 0.2978,
+          "min": 0.0001,
+          "max": 6.5114
+        },
+        "neo4j_ms": {
+          "n": 358,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "serialize_ms": {
+          "n": 358,
+          "p50": 0.0223,
+          "p95": 0.1487,
+          "p99": 0.2223,
+          "mean": 0.046,
+          "min": 0.0005,
+          "max": 0.4527
+        },
+        "deserialize_ms": {
+          "n": 358,
+          "p50": 0.0303,
+          "p95": 0.7184,
+          "p99": 0.9491,
+          "mean": 0.1625,
+          "min": 0.0106,
+          "max": 11.8804
+        },
+        "network_wire_ms": {
+          "n": 358,
+          "p50": 487.654,
+          "p95": 2218.5923,
+          "p99": 3259.5725,
+          "mean": 753.0763,
+          "min": 114.9209,
+          "max": 3750.8301
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.2963,
+        "server_cpu_ms_per_1k_req": 827.539,
+        "server_rss_mib_before": 166.156,
+        "server_rss_mib_after": 163.094
+      }
+    },
+    "R03_python_neo4j": {
+      "25": {
+        "mode": "max_throughput",
+        "concurrency": 25,
+        "duration_s": 5.32,
+        "total_requests": 346,
+        "ok_requests": 346,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 65.04,
+        "bytes_total": 3600131,
+        "e2e_ms": {
+          "n": 346,
+          "p50": 154.764,
+          "p95": 1376.7184,
+          "p99": 2036.8542,
+          "mean": 373.1729,
+          "min": 90.9605,
+          "max": 3950.6949
+        },
+        "backend_total_ms": {
+          "n": 346,
+          "p50": 3.9204,
+          "p95": 31.1114,
+          "p99": 56.4878,
+          "mean": 8.935,
+          "min": 1.8656,
+          "max": 94.2702
+        },
+        "graph_op_ms": {
+          "n": 346,
+          "p50": 3.8842,
+          "p95": 31.0937,
+          "p99": 56.132,
+          "mean": 8.8416,
+          "min": 1.8435,
+          "max": 93.9259
+        },
+        "neo4j_ms": {
+          "n": 346,
+          "p50": 3.8277,
+          "p95": 29.8775,
+          "p99": 54.4577,
+          "mean": 8.5194,
+          "min": 1.809,
+          "max": 92.0271
+        },
+        "serialize_ms": {
+          "n": 346,
+          "p50": 0.0281,
+          "p95": 0.3658,
+          "p99": 0.4657,
+          "mean": 0.0912,
+          "min": 0.0123,
+          "max": 0.5355
+        },
+        "deserialize_ms": {
+          "n": 346,
+          "p50": 0.0279,
+          "p95": 0.6845,
+          "p99": 1.0018,
+          "mean": 0.1242,
+          "min": 0.0134,
+          "max": 1.4228
+        },
+        "network_wire_ms": {
+          "n": 346,
+          "p50": 132.6578,
+          "p95": 1367.1191,
+          "p99": 2033.9725,
+          "mean": 364.1137,
+          "min": 88.7499,
+          "max": 3948.1007
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 1.37,
+        "server_cpu_ms_per_1k_req": 3959.538,
+        "server_rss_mib_before": 143.84,
+        "server_rss_mib_after": 143.949
+      },
+      "50": {
+        "mode": "max_throughput",
+        "concurrency": 50,
+        "duration_s": 5.539,
+        "total_requests": 359,
+        "ok_requests": 359,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 64.81,
+        "bytes_total": 3823121,
+        "e2e_ms": {
+          "n": 359,
+          "p50": 484.2671,
+          "p95": 2086.9035,
+          "p99": 2744.3818,
+          "mean": 729.4918,
+          "min": 109.2304,
+          "max": 5093.6942
+        },
+        "backend_total_ms": {
+          "n": 359,
+          "p50": 3.3732,
+          "p95": 83.9267,
+          "p99": 428.7035,
+          "mean": 22.606,
+          "min": 1.5434,
+          "max": 473.6716
+        },
+        "graph_op_ms": {
+          "n": 359,
+          "p50": 3.3443,
+          "p95": 83.5346,
+          "p99": 428.3202,
+          "mean": 22.5077,
+          "min": 1.5262,
+          "max": 472.8049
+        },
+        "neo4j_ms": {
+          "n": 359,
+          "p50": 3.3176,
+          "p95": 81.9839,
+          "p99": 426.3643,
+          "mean": 22.0715,
+          "min": 1.5031,
+          "max": 465.674
+        },
+        "serialize_ms": {
+          "n": 359,
+          "p50": 0.0251,
+          "p95": 0.3902,
+          "p99": 0.6697,
+          "mean": 0.0964,
+          "min": 0.0129,
+          "max": 1.1339
+        },
+        "deserialize_ms": {
+          "n": 359,
+          "p50": 0.026,
+          "p95": 0.5045,
+          "p99": 0.8381,
+          "mean": 0.1157,
+          "min": 0.0115,
+          "max": 1.3438
+        },
+        "network_wire_ms": {
+          "n": 359,
+          "p50": 423.2968,
+          "p95": 2083.1223,
+          "p99": 2738.7127,
+          "mean": 706.7701,
+          "min": 106.4284,
+          "max": 5091.8164
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 1.78,
+        "server_cpu_ms_per_1k_req": 4958.217,
+        "server_rss_mib_before": 143.949,
+        "server_rss_mib_after": 144.312
+      }
+    },
+    "R04_csharp_neo4j": {
+      "25": {
+        "mode": "max_throughput",
+        "concurrency": 25,
+        "duration_s": 5.292,
+        "total_requests": 361,
+        "ok_requests": 361,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 68.22,
+        "bytes_total": 3382468,
+        "e2e_ms": {
+          "n": 361,
+          "p50": 164.7136,
+          "p95": 1212.3696,
+          "p99": 1671.0292,
+          "mean": 355.3335,
+          "min": 83.6688,
+          "max": 3613.5652
+        },
+        "backend_total_ms": {
+          "n": 361,
+          "p50": 2.9754,
+          "p95": 22.1802,
+          "p99": 42.8033,
+          "mean": 6.6315,
+          "min": 1.771,
+          "max": 55.7408
+        },
+        "graph_op_ms": {
+          "n": 361,
+          "p50": 2.952,
+          "p95": 11.8964,
+          "p99": 40.5232,
+          "mean": 4.9439,
+          "min": 1.7464,
+          "max": 55.7065
+        },
+        "neo4j_ms": {
+          "n": 361,
+          "p50": 2.9349,
+          "p95": 11.5064,
+          "p99": 40.483,
+          "mean": 4.8379,
+          "min": 1.7212,
+          "max": 55.6672
+        },
+        "serialize_ms": {
+          "n": 361,
+          "p50": 0.0273,
+          "p95": 0.1657,
+          "p99": 0.1909,
+          "mean": 0.0487,
+          "min": 0.0024,
+          "max": 0.5584
+        },
+        "deserialize_ms": {
+          "n": 361,
+          "p50": 0.0267,
+          "p95": 0.5305,
+          "p99": 0.8752,
+          "mean": 0.1067,
+          "min": 0.0111,
+          "max": 1.5432
+        },
+        "network_wire_ms": {
+          "n": 361,
+          "p50": 154.0527,
+          "p95": 1205.4403,
+          "p99": 1653.034,
+          "mean": 348.5952,
+          "min": 81.8424,
+          "max": 3610.8257
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.8899,
+        "server_cpu_ms_per_1k_req": 2464.992,
+        "server_rss_mib_before": 186.07,
+        "server_rss_mib_after": 189.688
+      },
+      "50": {
+        "mode": "max_throughput",
+        "concurrency": 50,
+        "duration_s": 5.718,
+        "total_requests": 367,
+        "ok_requests": 367,
+        "error_count": 0,
+        "timeout_count": 0,
+        "error_rate_pct": 0.0,
+        "timeout_rate_pct": 0.0,
+        "throughput_rps": 64.18,
+        "bytes_total": 3819695,
+        "e2e_ms": {
+          "n": 367,
+          "p50": 470.8087,
+          "p95": 2171.9705,
+          "p99": 2710.445,
+          "mean": 724.1898,
+          "min": 112.0686,
+          "max": 4173.5894
+        },
+        "backend_total_ms": {
+          "n": 367,
+          "p50": 2.9698,
+          "p95": 36.1214,
+          "p99": 55.3008,
+          "mean": 8.2856,
+          "min": 1.6743,
+          "max": 70.7621
+        },
+        "graph_op_ms": {
+          "n": 367,
+          "p50": 2.9368,
+          "p95": 14.4239,
+          "p99": 51.6712,
+          "mean": 5.424,
+          "min": 1.6491,
+          "max": 55.7426
+        },
+        "neo4j_ms": {
+          "n": 367,
+          "p50": 2.9185,
+          "p95": 13.9667,
+          "p99": 51.2857,
+          "mean": 5.3119,
+          "min": 1.622,
+          "max": 55.1574
+        },
+        "serialize_ms": {
+          "n": 367,
+          "p50": 0.0271,
+          "p95": 0.1651,
+          "p99": 0.2231,
+          "mean": 0.0519,
+          "min": 0.0025,
+          "max": 0.6051
+        },
+        "deserialize_ms": {
+          "n": 367,
+          "p50": 0.0267,
+          "p95": 0.6864,
+          "p99": 0.9079,
+          "mean": 0.1234,
+          "min": 0.0103,
+          "max": 1.7299
+        },
+        "network_wire_ms": {
+          "n": 367,
+          "p50": 462.8345,
+          "p95": 2169.1477,
+          "p99": 2706.2019,
+          "mean": 715.7808,
+          "min": 109.6204,
+          "max": 4170.5028
+        },
+        "queue_wait_ms": {
+          "n": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "server_cpu_delta_s": 0.9085,
+        "server_cpu_ms_per_1k_req": 2475.346,
+        "server_rss_mib_before": 189.688,
+        "server_rss_mib_after": 190.988
+      }
+    }
+  }
+}
