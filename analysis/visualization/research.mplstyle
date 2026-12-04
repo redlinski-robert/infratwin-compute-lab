@@ -1,0 +1,37 @@
+# Shared research publication style for InfraTwin Compute Lab
+
+figure.figsize: 10.5, 4.8
+figure.dpi: 150
+savefig.dpi: 150
+savefig.bbox: tight
+savefig.pad_inches: 0.12
+
+font.family: DejaVu Sans
+font.size: 9.0
+axes.titlesize: 10.5
+axes.titleweight: bold
+axes.labelsize: 9.0
+xtick.labelsize: 8.5
+ytick.labelsize: 8.5
+legend.fontsize: 8.0
+figure.titlesize: 11.5
+figure.titleweight: bold
+
+axes.edgecolor: 334155
+axes.linewidth: 0.8
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+grid.color: cbd5e1
+grid.linestyle: --
+grid.linewidth: 0.6
+grid.alpha: 0.6
+
+lines.linewidth: 1.8
+lines.markersize: 5.5
+
+legend.frameon: True
+legend.facecolor: ffffff
+legend.edgecolor: cbd5e1
+legend.framealpha: 0.92
