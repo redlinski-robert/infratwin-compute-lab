@@ -1,0 +1,63 @@
+# Configurable Cost Model for GRAPH-BENCH-02 Economic Analysis
+# NOTE: All unit prices below are EXPLICIT SCENARIO ASSUMPTIONS (not unverified vendor quotes).
+# Modify rates here and re-run analysis/cost_model.py without repeating benchmarks.
+
+currency: USD
+provenance: ESTIMATED_SCENARIO_MODEL
+disclaimer: >-
+  Unit prices represent explicit, transparent reference cloud-equivalent cost scenarios
+  (Budget/Self-Hosted, Standard Managed Cloud, Enterprise HA Multi-AZ) for sensitivity
+  modeling over 1 month, 1 year, 3 years, and 5 years. They are NOT vendor price quotes.
+
+horizons_months: [1, 12, 36, 60]
+graph_scales: [1000, 10000, 100000, 1000000]
+
+scenarios:
+  self_hosted_vps:
+    label: "Self-Hosted / Dedicated VM (Low Cost)"
+    ssd_gb_month: 0.08
+    object_storage_gb_month: 0.015
+    backup_gb_month: 0.03
+    ram_gb_month: 3.50
+    vcpu_month: 12.00
+    egress_gb: 0.01
+    replication_factor: 1.5
+    backup_retention_copies: 2.0
+    ops_service_overhead_month: 15.0
+
+  standard_managed_cloud:
+    label: "Standard Managed Cloud (Reference Baseline)"
+    ssd_gb_month: 0.15
+    object_storage_gb_month: 0.023
+    backup_gb_month: 0.05
+    ram_gb_month: 6.50
+    vcpu_month: 26.00
+    egress_gb: 0.05
+    replication_factor: 2.0
+    backup_retention_copies: 3.0
+    ops_service_overhead_month: 45.0
+
+  enterprise_ha_multi_az:
+    label: "Enterprise HA Multi-AZ (High Availability)"
+    ssd_gb_month: 0.25
+    object_storage_gb_month: 0.030
+    backup_gb_month: 0.09
+    ram_gb_month: 11.00
+    vcpu_month: 42.00
+    egress_gb: 0.09
+    replication_factor: 3.0
+    backup_retention_copies: 5.0
+    ops_service_overhead_month: 120.0
+
+workload_assumptions:
+  avg_nodes_per_graph: 1000
+  avg_edges_per_node: 3.0
+  active_graph_fraction: 0.05
+  revisions_per_graph_per_month: 20
+  avg_change_pct: 5.0
+  annual_graph_count_growth_rate: 0.35
+  annual_graph_size_growth_rate: 0.15
+  hot_retention_months: 6
+  total_retention_months: 60
+  queries_per_active_graph_per_day: 80
+  avg_sync_clients_per_active_graph: 3

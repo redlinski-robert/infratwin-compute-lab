@@ -1,0 +1,188 @@
+name: infratwin-graph-bench-02
+
+# Strictly isolated Docker Compose stack for GRAPH-BENCH-02
+# (Graph Persistence, Versioning & Snapshot Scalability Benchmark).
+# - Dedicated project name, networks (10.245.x.x), and volumes (gb02_*).
+# - ZERO exposed host ports (all benchmark traffic runs inside isolated bridge networks).
+# - Reuses locally verified images only; never touches existing containers or volumes.
+# - Strict memory & CPU limits calibrated for co-existence inside a constrained Docker VM.
+
+networks:
+  gb02_client_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.245.10.0/24
+  gb02_db_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.245.20.0/24
+
+volumes:
+  gb02_pg_data:
+  gb02_neo4j_data:
+  gb02_silo_data:
+  gb02_cold_local:
+
+services:
+  gb02-postgres:
+    image: postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
+    profiles: [base, postgres]
+    networks:
+      gb02_db_net:
+        aliases: [postgres]
+    environment:
+      POSTGRES_USER: gb02
+      POSTGRES_PASSWORD: gb02benchpass
+      POSTGRES_DB: gb02
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - pg_stat_statements.max=5000
+      - -c
+      - track_io_timing=on
+      - -c
+      - wal_level=replica
+      - -c
+      - fsync=on
+      - -c
+      - synchronous_commit=on
+      - -c
+      - full_page_writes=on
+      - -c
+      - shared_buffers=192MB
+      - -c
+      - effective_cache_size=512MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=96MB
+      - -c
+      - max_wal_size=512MB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - max_connections=150
+      - -c
+      - autovacuum=on
+    volumes:
+      - gb02_pg_data:/var/lib/postgresql/data
+      - ./schemas:/schemas:ro
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gb02 -d gb02"]
+      interval: 1s
+      timeout: 3s
+      retries: 40
+
+  gb02-neo4j:
+    image: infratwin-graph-bench-neo4j:latest
+    profiles: [neo4j]
+    cap_add: [NET_ADMIN]
+    networks:
+      gb02_db_net:
+        aliases: [neo4j]
+    environment:
+      NEO4J_AUTH: neo4j/gb02benchpass
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 128m
+      NEO4J_dbms_usage__report_enabled: "false"
+    volumes:
+      - gb02_neo4j_data:/data
+    mem_limit: 768m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p gb02benchpass 'RETURN 1' >/dev/null 2>&1"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
+      start_period: 12s
+
+  gb02-silo:
+    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    profiles: [object-storage]
+    networks:
+      gb02_db_net:
+        aliases: [silo, minio]
+    environment:
+      MINIO_ROOT_USER: gb02silo
+      MINIO_ROOT_PASSWORD: gb02silopass
+    command: ["server", "/data"]
+    volumes:
+      - gb02_silo_data:/data
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9000/minio/health/live || wget -qO- http://127.0.0.1:9000/minio/health/live || exit 1"]
+      interval: 2s
+      timeout: 4s
+      retries: 30
+      start_period: 5s
+
+  gb02-backend:
+    image: infratwin-graph-bench-python:latest
+    profiles: [api]
+    cap_add: [NET_ADMIN]
+    networks:
+      gb02_client_net:
+        aliases: [backend]
+      gb02_db_net: {}
+    volumes:
+      - ..:/repo:rw
+      - gb02_cold_local:/cold_store:rw
+    environment:
+      PYTHONPATH: /repo:/repo/graph-processing-architecture-benchmark:/repo/graph-persistence-versioning-benchmark
+      GB02_PG_DSN: postgresql://gb02:gb02benchpass@postgres:5432/gb02
+      GB02_NEO4J_URI: bolt://neo4j:7687
+      GB02_NEO4J_USER: neo4j
+      GB02_NEO4J_PASSWORD: gb02benchpass
+      GB02_API_MODE: ${GB02_API_MODE:-pg_rev_cache}
+      GB02_STORAGE_VARIANT: ${GB02_STORAGE_VARIANT:-P07}
+      GB02_WORKERS: ${GB02_WORKERS:-1}
+      GB02_COLD_DIR: /cold_store
+      GB02_S3_ENDPOINT: http://silo:9000
+      GB02_S3_ACCESS_KEY: gb02silo
+      GB02_S3_SECRET_KEY: gb02silopass
+    command:
+      - sh
+      - -c
+      - uvicorn benchmarks.stage_api_server:app --app-dir /repo/graph-persistence-versioning-benchmark --host 0.0.0.0 --port 8000 --workers ${GB02_WORKERS:-1} --log-level warning
+    mem_limit: 640m
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8000/health"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  gb02-runner:
+    image: infratwin-graph-bench-python:latest
+    profiles: [base]
+    cap_add: [NET_ADMIN]
+    networks:
+      gb02_client_net: {}
+      gb02_db_net: {}
+    command: ["sleep", "infinity"]
+    volumes:
+      - ..:/repo:rw
+      - gb02_cold_local:/cold_store:rw
+    environment:
+      PYTHONPATH: /repo:/repo/graph-processing-architecture-benchmark:/repo/graph-persistence-versioning-benchmark
+      GB02_PG_DSN: postgresql://gb02:gb02benchpass@postgres:5432/gb02
+      GB02_NEO4J_URI: bolt://neo4j:7687
+      GB02_NEO4J_USER: neo4j
+      GB02_NEO4J_PASSWORD: gb02benchpass
+      GB02_BACKEND_URL: http://backend:8000
+      GB02_COLD_DIR: /cold_store
+      GB02_S3_ENDPOINT: http://silo:9000
+      GB02_S3_ACCESS_KEY: gb02silo
+      GB02_S3_SECRET_KEY: gb02silopass
+    mem_limit: 768m
+    cpus: 2.0

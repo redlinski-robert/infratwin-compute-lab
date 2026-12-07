@@ -1,0 +1,99 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage8_durability_recovery",
+  "timestamp_utc": "2026-12-07T11:06:28Z",
+  "durability_settings": {
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "wal_level": "replica"
+  },
+  "seed_and_atomicity": {
+    "P07": {
+      "seeded_revisions": 10,
+      "expected_final_hash": "aead69b15fb0016d17608d89f24e47f5f589bfbad57dcd1c55bad5ddbdb53a61",
+      "aborted_mid_write_clean": true,
+      "out_of_order_rejected": true,
+      "duplicate_event_ignored": null
+    },
+    "P06": {
+      "seeded_revisions": 10,
+      "expected_final_hash": "aead69b15fb0016d17608d89f24e47f5f589bfbad57dcd1c55bad5ddbdb53a61",
+      "aborted_mid_write_clean": true,
+      "out_of_order_rejected": true,
+      "duplicate_event_ignored": true
+    },
+    "P03": {
+      "seeded_revisions": 10,
+      "expected_final_hash": "aead69b15fb0016d17608d89f24e47f5f589bfbad57dcd1c55bad5ddbdb53a61",
+      "aborted_mid_write_clean": true,
+      "out_of_order_rejected": true,
+      "duplicate_event_ignored": null
+    }
+  },
+  "postgres_restart": {
+    "rto_s": 2.651,
+    "post_restart_verification": {
+      "P07": {
+        "recovered_revision": 10,
+        "rpo_lost_revisions": 0,
+        "oracle_verified": true,
+        "errors": []
+      },
+      "P06": {
+        "recovered_revision": 10,
+        "rpo_lost_revisions": 0,
+        "oracle_verified": true,
+        "errors": []
+      },
+      "P03": {
+        "recovered_revision": 10,
+        "rpo_lost_revisions": 0,
+        "oracle_verified": true,
+        "errors": []
+      }
+    }
+  },
+  "pg_dump_restore": {
+    "status": "MEASURED",
+    "dump_s": 0.486,
+    "dump_bytes": 184476,
+    "restore_rto_s": 0.949,
+    "p07_rows_live": 10,
+    "p07_rows_restored": 10,
+    "restore_row_parity": true
+  },
+  "neo4j_recovery": {
+    "status": "MEASURED",
+    "cold_start_s": 16.732,
+    "restart_rto_s": 19.241,
+    "wipe_and_rebuild": {
+      "rebuilt_graphs": 1,
+      "rebuild_rto_ms": 204.3692,
+      "target_revision": 10,
+      "oracle_verified": true,
+      "errors": []
+    },
+    "container_stats": {
+      "gb02-postgres": {
+        "mem_mib": 55.41,
+        "mem_raw": "55.41MiB",
+        "cpu_pct": 2.82,
+        "block_io": "11.1MB / 979kB",
+        "net_io": "2.53MB / 2.29MB"
+      },
+      "gb02-neo4j": {
+        "mem_mib": 569.1,
+        "mem_raw": "569.1MiB",
+        "cpu_pct": 132.01,
+        "block_io": "61.5MB / 60.1MB",
+        "net_io": "1.41MB / 144kB"
+      }
+    }
+  },
+  "backend_restart": {
+    "cold_ready_s": 4.53,
+    "restart_rto_s": 6.189
+  }
+}

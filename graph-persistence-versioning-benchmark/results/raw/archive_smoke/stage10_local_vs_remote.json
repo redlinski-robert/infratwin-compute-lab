@@ -1,0 +1,228 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage10_local_vs_remote",
+  "timestamp_utc": "2026-12-07T11:09:06Z",
+  "probes": [
+    {
+      "status": "MEASURED",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "n_nodes": 200,
+      "revisions": 15,
+      "server_reconstruct_full": {
+        "total_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 36.9682,
+          "max": 111.1694,
+          "mean": 63.0217,
+          "median": 40.9274,
+          "p50": 40.9274,
+          "p95": 104.1452,
+          "p99": 109.7646,
+          "std": 41.7441,
+          "ci_low": 36.9682,
+          "ci_high": 111.1694
+        },
+        "wire_bytes": 252880
+      },
+      "bundle_local_reconstruct": {
+        "total_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 13.5941,
+          "max": 17.4292,
+          "mean": 15.395,
+          "median": 15.1618,
+          "p50": 15.1618,
+          "p95": 17.2025,
+          "p99": 17.3839,
+          "std": 1.9282,
+          "ci_low": 13.5941,
+          "ci_high": 17.4292
+        },
+        "wire_bytes": 28032,
+        "client_cpu_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.0,
+          "max": 20.0,
+          "mean": 6.6667,
+          "median": 0.0,
+          "p50": 0.0,
+          "p95": 18.0,
+          "p99": 19.6,
+          "std": 11.547,
+          "ci_low": 0.0,
+          "ci_high": 20.0
+        },
+        "wire_reduction_pct": 88.91
+      },
+      "incremental_sync": {
+        "mode": "incremental_delta_sync",
+        "revision": 15,
+        "state_hash": "1ecd79aacc2eab140e95bb5769ee28e359dfad164306724ddf64e16edf06ceae",
+        "deltas_applied": 3,
+        "wire_bytes": 2685,
+        "apply_ms": 4.9596,
+        "fallback_resync": false,
+        "total_ms": 10.8722,
+        "hash_verified": true
+      },
+      "local_query_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 0.0339,
+        "max": 0.0456,
+        "mean": 0.0401,
+        "median": 0.042,
+        "p50": 0.042,
+        "p95": 0.0452,
+        "p99": 0.0455,
+        "std": 0.0051,
+        "ci_low": 0.0339,
+        "ci_high": 0.0456
+      },
+      "remote_query_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 1.8294,
+        "max": 8.4049,
+        "mean": 3.4374,
+        "median": 2.1236,
+        "p50": 2.1236,
+        "p95": 7.293,
+        "p99": 8.1825,
+        "std": 2.8041,
+        "ci_low": 1.8294,
+        "ci_high": 8.4049
+      },
+      "remote_query_bytes": 344,
+      "long_offline_fallback": {
+        "mode": "offline_gap_fallback_resync",
+        "fallback_triggered": true,
+        "total_ms": 16.2062,
+        "wire_bytes": 24134,
+        "hash_verified": true
+      },
+      "verified_tcp_rtt": {
+        "samples": 6,
+        "p50_ms": 0.658,
+        "mean_ms": 2.588,
+        "min_ms": 0.458,
+        "max_ms": 12.201
+      }
+    },
+    {
+      "status": "MEASURED",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "n_nodes": 200,
+      "revisions": 15,
+      "server_reconstruct_full": {
+        "total_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 97.9168,
+          "max": 344.541,
+          "mean": 181.0938,
+          "median": 100.8237,
+          "p50": 100.8237,
+          "p95": 320.1693,
+          "p99": 339.6667,
+          "std": 141.5569,
+          "ci_low": 97.9168,
+          "ci_high": 344.541
+        },
+        "wire_bytes": 253082
+      },
+      "bundle_local_reconstruct": {
+        "total_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 79.5744,
+          "max": 113.3053,
+          "mean": 91.832,
+          "median": 82.6164,
+          "p50": 82.6164,
+          "p95": 110.2364,
+          "p99": 112.6915,
+          "std": 18.6585,
+          "ci_low": 79.5744,
+          "ci_high": 113.3053
+        },
+        "wire_bytes": 27989,
+        "client_cpu_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 20.0,
+          "max": 60.0,
+          "mean": 36.6667,
+          "median": 30.0,
+          "p50": 30.0,
+          "p95": 57.0,
+          "p99": 59.4,
+          "std": 20.8167,
+          "ci_low": 20.0,
+          "ci_high": 60.0
+        },
+        "wire_reduction_pct": 88.94
+      },
+      "incremental_sync": {
+        "mode": "incremental_delta_sync",
+        "revision": 15,
+        "state_hash": "d63c1febd5912382ad1fa67fa7e8829a6a380acc59dd802182ee5e70990b270d",
+        "deltas_applied": 3,
+        "wire_bytes": 2733,
+        "apply_ms": 11.0711,
+        "fallback_resync": false,
+        "total_ms": 67.4058,
+        "hash_verified": true
+      },
+      "local_query_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 0.0211,
+        "max": 0.0343,
+        "mean": 0.0281,
+        "median": 0.0281,
+        "p50": 0.0281,
+        "p95": 0.0338,
+        "p99": 0.0342,
+        "std": 0.0051,
+        "ci_low": 0.0211,
+        "ci_high": 0.0343
+      },
+      "remote_query_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 55.5479,
+        "max": 69.5172,
+        "mean": 58.7803,
+        "median": 56.0434,
+        "p50": 56.0434,
+        "p95": 67.0131,
+        "p99": 69.0164,
+        "std": 6.0271,
+        "ci_low": 55.5479,
+        "ci_high": 69.5172
+      },
+      "remote_query_bytes": 107,
+      "long_offline_fallback": {
+        "mode": "offline_gap_fallback_resync",
+        "fallback_triggered": true,
+        "total_ms": 119.6452,
+        "wire_bytes": 24114,
+        "hash_verified": true
+      },
+      "verified_tcp_rtt": {
+        "samples": 6,
+        "p50_ms": 50.963,
+        "mean_ms": 52.203,
+        "min_ms": 50.708,
+        "max_ms": 58.593
+      }
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "quick",
+  "stage": "stage6_concurrent_workload",
+  "timestamp_utc": "2026-12-07T11:27:01Z",
+  "n_graphs": 20,
+  "n_nodes": 200,
+  "scaling_matrix": {
+    "95/5": {
+      "1": {
+        "status": "MEASURED",
+        "clients": 1,
+        "total_ops": 15,
+        "wall_s": 0.11,
+        "rps": 136.14,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 5.9292,
+          "max": 15.2531,
+          "mean": 7.0916,
+          "median": 6.5504,
+          "p50": 6.5504,
+          "p95": 9.9328,
+          "p99": 14.189,
+          "std": 2.2932,
+          "ci_low": 6.3434,
+          "ci_high": 6.6169
+        },
+        "conflicts": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "10": {
+        "status": "MEASURED",
+        "clients": 10,
+        "total_ops": 150,
+        "wall_s": 1.313,
+        "rps": 114.22,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 150,
+          "min": 6.9176,
+          "max": 294.3184,
+          "mean": 76.6756,
+          "median": 68.9324,
+          "p50": 68.9324,
+          "p95": 133.8155,
+          "p99": 252.2666,
+          "std": 42.0707,
+          "ci_low": 63.6923,
+          "ci_high": 78.012
+        },
+        "conflicts": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "25": {
+        "status": "MEASURED",
+        "clients": 25,
+        "total_ops": 375,
+        "wall_s": 3.253,
+        "rps": 115.26,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 375,
+          "min": 14.698,
+          "max": 662.5992,
+          "mean": 197.2209,
+          "median": 179.164,
+          "p50": 179.164,
+          "p95": 355.8194,
+          "p99": 610.3898,
+          "std": 104.5459,
+          "ci_low": 169.4779,
+          "ci_high": 190.6435
+        },
+        "conflicts": 3,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "50": {
+        "status": "MEASURED",
+        "clients": 50,
+        "total_ops": 750,
+        "wall_s": 7.916,
+        "rps": 94.74,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 750,
+          "min": 6.886,
+          "max": 1830.5121,
+          "mean": 481.6216,
+          "median": 443.7273,
+          "p50": 443.7273,
+          "p95": 937.9087,
+          "p99": 1444.7504,
+          "std": 251.2882,
+          "ci_low": 427.8703,
+          "ci_high": 453.7344
+        },
+        "conflicts": 10,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      }
+    },
+    "80/20": {
+      "1": {
+        "status": "MEASURED",
+        "clients": 1,
+        "total_ops": 15,
+        "wall_s": 0.128,
+        "rps": 116.76,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 6.2456,
+          "max": 15.5324,
+          "mean": 8.4703,
+          "median": 7.1007,
+          "p50": 7.1007,
+          "p95": 14.0789,
+          "p99": 15.2417,
+          "std": 2.9288,
+          "ci_low": 6.7435,
+          "ci_high": 8.423
+        },
+        "conflicts": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "10": {
+        "status": "MEASURED",
+        "clients": 10,
+        "total_ops": 150,
+        "wall_s": 1.696,
+        "rps": 88.42,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 150,
+          "min": 17.0158,
+          "max": 329.1183,
+          "mean": 99.872,
+          "median": 78.0344,
+          "p50": 78.0344,
+          "p95": 232.7232,
+          "p99": 301.4817,
+          "std": 66.5642,
+          "ci_low": 72.6063,
+          "ci_high": 82.9557
+        },
+        "conflicts": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "25": {
+        "status": "MEASURED",
+        "clients": 25,
+        "total_ops": 375,
+        "wall_s": 3.645,
+        "rps": 102.89,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 375,
+          "min": 23.0415,
+          "max": 632.4626,
+          "mean": 216.8114,
+          "median": 168.6538,
+          "p50": 168.6538,
+          "p95": 486.3171,
+          "p99": 558.6526,
+          "std": 127.521,
+          "ci_low": 161.4711,
+          "ci_high": 177.8946
+        },
+        "conflicts": 22,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "50": {
+        "status": "MEASURED",
+        "clients": 50,
+        "total_ops": 750,
+        "wall_s": 8.331,
+        "rps": 90.02,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 750,
+          "min": 26.7354,
+          "max": 1560.6272,
+          "mean": 489.1296,
+          "median": 388.2514,
+          "p50": 388.2514,
+          "p95": 1140.7411,
+          "p99": 1414.8677,
+          "std": 299.4725,
+          "ci_low": 376.2924,
+          "ci_high": 400.8734
+        },
+        "conflicts": 65,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      }
+    },
+    "50/50": {
+      "1": {
+        "status": "MEASURED",
+        "clients": 1,
+        "total_ops": 15,
+        "wall_s": 0.143,
+        "rps": 104.87,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 5.7278,
+          "max": 15.4236,
+          "mean": 9.4557,
+          "median": 7.418,
+          "p50": 7.418,
+          "p95": 14.8126,
+          "p99": 15.3014,
+          "std": 3.5727,
+          "ci_low": 6.7179,
+          "ci_high": 13.0316
+        },
+        "conflicts": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "10": {
+        "status": "MEASURED",
+        "clients": 10,
+        "total_ops": 150,
+        "wall_s": 1.675,
+        "rps": 89.53,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 150,
+          "min": 14.4681,
+          "max": 254.1233,
+          "mean": 100.9474,
+          "median": 92.7329,
+          "p50": 92.7329,
+          "p95": 202.0905,
+          "p99": 238.3051,
+          "std": 58.6261,
+          "ci_low": 78.2176,
+          "ci_high": 108.0878
+        },
+        "conflicts": 14,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "25": {
+        "status": "MEASURED",
+        "clients": 25,
+        "total_ops": 375,
+        "wall_s": 4.936,
+        "rps": 75.98,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 375,
+          "min": 13.8314,
+          "max": 775.9943,
+          "mean": 295.4286,
+          "median": 253.1026,
+          "p50": 253.1026,
+          "p95": 581.3405,
+          "p99": 692.983,
+          "std": 164.099,
+          "ci_low": 225.9819,
+          "ci_high": 299.2518
+        },
+        "conflicts": 78,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "50": {
+        "status": "MEASURED",
+        "clients": 50,
+        "total_ops": 750,
+        "wall_s": 11.516,
+        "rps": 65.13,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 750,
+          "min": 13.8809,
+          "max": 2110.7691,
+          "mean": 691.3249,
+          "median": 600.0882,
+          "p50": 600.0882,
+          "p95": 1415.8541,
+          "p99": 1661.4206,
+          "std": 392.4554,
+          "ci_low": 557.8494,
+          "ci_high": 653.9535
+        },
+        "conflicts": 225,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      }
+    }
+  },
+  "same_graph_contention": {
+    "optimistic_cas": {
+      "writers": 12,
+      "attempted_commits": 48,
+      "committed": 28,
+      "final_revision": 29,
+      "lost_updates": 0,
+      "conflicts_retried": 234,
+      "deadlocks": 0,
+      "wall_s": 2.724,
+      "tps": 10.28,
+      "commit_latency_ms": {
+        "status": "MEASURED",
+        "n": 28,
+        "min": 27.8954,
+        "max": 1081.0381,
+        "mean": 362.8429,
+        "median": 241.335,
+        "p50": 241.335,
+        "p95": 1014.1525,
+        "p99": 1075.5188,
+        "std": 319.9143,
+        "ci_low": 122.5186,
+        "ci_high": 443.3295
+      }
+    },
+    "pessimistic_for_update": {
+      "writers": 12,
+      "attempted_commits": 48,
+      "committed": 27,
+      "final_revision": 28,
+      "lost_updates": 0,
+      "conflicts_retried": 219,
+      "deadlocks": 0,
+      "wall_s": 2.813,
+      "tps": 9.6,
+      "commit_latency_ms": {
+        "status": "MEASURED",
+        "n": 27,
+        "min": 37.9413,
+        "max": 1108.6639,
+        "mean": 296.1278,
+        "median": 172.8402,
+        "p50": 172.8402,
+        "p95": 831.44,
+        "p99": 1051.9258,
+        "std": 279.1474,
+        "ci_low": 112.7956,
+        "ci_high": 316.8358
+      }
+    }
+  },
+  "pgbench": {
+    "tpcb_rw_c10": {
+      "status": "MEASURED",
+      "tps": 1290.49,
+      "latency_avg_ms": 7.749
+    },
+    "select_only_c25": {
+      "status": "MEASURED",
+      "tps": 8151.88,
+      "latency_avg_ms": 3.067
+    }
+  }
+}

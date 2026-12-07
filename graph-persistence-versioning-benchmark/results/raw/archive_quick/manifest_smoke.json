@@ -1,0 +1,99 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "created_utc": "2026-12-07T10:41:41Z",
+  "updated_utc": "2026-12-07T11:10:30Z",
+  "environment": {
+    "timestamp_utc": "2026-12-07T11:08:45Z",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.17",
+    "cpu_logical": 18,
+    "ram_total_mib": 15805.4,
+    "ram_available_mib": 908.6,
+    "disk_total_gb": 951.46,
+    "disk_free_gb": 633.61,
+    "docker_version": "29.9.2",
+    "docker_vm_ram_mib": 7654.3,
+    "docker_vm_ncpu": 18,
+    "postgres_version": "postgres (PostgreSQL) 17.11"
+  },
+  "stages": {
+    "stage1_storage_scalability": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage1_storage_scalability.json",
+      "duration_s": 51.668,
+      "note": "",
+      "updated_utc": "2026-12-07T11:02:50Z"
+    },
+    "stage2_snapshot_strategy": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage2_snapshot_strategy.json",
+      "duration_s": 41.659,
+      "note": "",
+      "updated_utc": "2026-12-07T11:03:32Z"
+    },
+    "stage3_historical_reconstruction": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage3_historical_reconstruction.json",
+      "duration_s": 55.198,
+      "note": "",
+      "updated_utc": "2026-12-07T11:04:27Z"
+    },
+    "stage4_checkpoint_optimization": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage4_checkpoint_optimization.json",
+      "duration_s": 6.332,
+      "note": "",
+      "updated_utc": "2026-12-07T11:04:33Z"
+    },
+    "stage5_cache_scalability": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage5_cache_scalability.json",
+      "duration_s": 9.619,
+      "note": "",
+      "updated_utc": "2026-12-07T11:04:43Z"
+    },
+    "stage6_concurrent_workload": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage6_concurrent_workload.json",
+      "duration_s": 18.683,
+      "note": "",
+      "updated_utc": "2026-12-07T11:05:02Z"
+    },
+    "stage7_database_maintenance": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage7_database_maintenance.json",
+      "duration_s": 16.082,
+      "note": "",
+      "updated_utc": "2026-12-07T11:05:18Z"
+    },
+    "stage8_durability_recovery": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage8_durability_recovery.json",
+      "duration_s": 69.99,
+      "note": "",
+      "updated_utc": "2026-12-07T11:06:28Z"
+    },
+    "stage9_cold_storage": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage9_cold_storage.json",
+      "duration_s": 34.957,
+      "note": "",
+      "updated_utc": "2026-12-07T11:07:03Z"
+    },
+    "stage10_local_vs_remote": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage10_local_vs_remote.json",
+      "duration_s": 18.629,
+      "note": "",
+      "updated_utc": "2026-12-07T11:09:06Z"
+    },
+    "stage11_integration_validation": {
+      "status": "COMPLETED",
+      "output_file": "results/raw/stage11_integration_validation.json",
+      "duration_s": 84.059,
+      "note": "",
+      "updated_utc": "2026-12-07T11:10:30Z"
+    }
+  }
+}

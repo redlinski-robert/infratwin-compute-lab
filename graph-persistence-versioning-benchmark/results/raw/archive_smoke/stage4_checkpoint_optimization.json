@@ -1,0 +1,424 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage4_checkpoint_optimization",
+  "timestamp_utc": "2026-12-07T11:04:33Z",
+  "n_nodes": 100,
+  "revisions": 30,
+  "sweep": {
+    "1.0%": {
+      "static_k5": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 5,
+        "checkpoints_emitted": 6,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.9507,
+          "max": 22.153,
+          "mean": 6.4292,
+          "median": 5.7298,
+          "p50": 5.7298,
+          "p95": 10.2939,
+          "p99": 19.1773,
+          "std": 3.3993,
+          "ci_low": 5.4185,
+          "ci_high": 6.1678
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.2722,
+          "max": 7.0506,
+          "mean": 2.1173,
+          "median": 1.6478,
+          "p50": 1.6478,
+          "p95": 4.078,
+          "p99": 6.4561,
+          "std": 1.4438,
+          "ci_low": 1.3653,
+          "ci_high": 2.1366
+        },
+        "avg_chain_len": 3.47,
+        "total_bytes": 196608,
+        "bytes_per_rev": 6553.6
+      },
+      "static_k10": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 10,
+        "checkpoints_emitted": 3,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.9007,
+          "max": 9.7446,
+          "mean": 5.7524,
+          "median": 5.4501,
+          "p50": 5.4501,
+          "p95": 8.1603,
+          "p99": 9.3442,
+          "std": 1.3777,
+          "ci_low": 5.0898,
+          "ci_high": 6.0776
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.7541,
+          "max": 3.8137,
+          "mean": 2.8618,
+          "median": 2.8913,
+          "p50": 2.8913,
+          "p95": 3.6369,
+          "p99": 3.7783,
+          "std": 0.6329,
+          "ci_low": 2.4432,
+          "ci_high": 3.403
+        },
+        "avg_chain_len": 4.93,
+        "total_bytes": 163840,
+        "bytes_per_rev": 5461.3
+      },
+      "static_k25": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 25,
+        "checkpoints_emitted": 2,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 5.5488,
+          "max": 11.5521,
+          "mean": 7.5889,
+          "median": 7.1609,
+          "p50": 7.1609,
+          "p95": 10.0136,
+          "p99": 11.2021,
+          "std": 1.4667,
+          "ci_low": 6.7201,
+          "ci_high": 7.9063
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 2.2002,
+          "max": 8.2886,
+          "mean": 3.5244,
+          "median": 3.1144,
+          "p50": 3.1144,
+          "p95": 5.8873,
+          "p99": 7.8083,
+          "std": 1.5028,
+          "ci_low": 2.7763,
+          "ci_high": 3.7172
+        },
+        "avg_chain_len": 8.27,
+        "total_bytes": 155648,
+        "bytes_per_rev": 5188.3
+      },
+      "adaptive_low_read": {
+        "status": "MEASURED",
+        "mode": "adaptive",
+        "historical_read_ratio": 0.1,
+        "checkpoints_emitted": 1,
+        "trigger_reasons": {},
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 5.222,
+          "max": 33.6519,
+          "mean": 8.3876,
+          "median": 7.4411,
+          "p50": 7.4411,
+          "p95": 10.3988,
+          "p99": 27.1503,
+          "std": 5.1074,
+          "ci_low": 6.4504,
+          "ci_high": 8.214
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 2.0939,
+          "max": 5.287,
+          "mean": 3.6377,
+          "median": 3.4678,
+          "p50": 3.4678,
+          "p95": 5.2105,
+          "p99": 5.2717,
+          "std": 0.9895,
+          "ci_low": 2.735,
+          "ci_high": 4.3956
+        },
+        "avg_chain_len": 11.33,
+        "total_bytes": 147456,
+        "bytes_per_rev": 4915.2
+      },
+      "adaptive_high_read": {
+        "status": "MEASURED",
+        "mode": "adaptive",
+        "historical_read_ratio": 0.5,
+        "checkpoints_emitted": 2,
+        "trigger_reasons": {
+          "max_chain_len": 1
+        },
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.9622,
+          "max": 8.5761,
+          "mean": 5.681,
+          "median": 5.4564,
+          "p50": 5.4564,
+          "p95": 7.8777,
+          "p99": 8.4588,
+          "std": 1.1568,
+          "ci_low": 5.2075,
+          "ci_high": 5.9815
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.4864,
+          "max": 3.7966,
+          "mean": 2.6455,
+          "median": 2.7798,
+          "p50": 2.7798,
+          "p95": 3.681,
+          "p99": 3.7735,
+          "std": 0.8222,
+          "ci_low": 1.9422,
+          "ci_high": 3.3825
+        },
+        "avg_chain_len": 9.53,
+        "total_bytes": 155648,
+        "bytes_per_rev": 5188.3
+      }
+    },
+    "10.0%": {
+      "static_k5": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 5,
+        "checkpoints_emitted": 6,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.9737,
+          "max": 7.5596,
+          "mean": 5.6342,
+          "median": 5.3921,
+          "p50": 5.3921,
+          "p95": 7.2441,
+          "p99": 7.4761,
+          "std": 0.8929,
+          "ci_low": 5.1359,
+          "ci_high": 5.9201
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.3585,
+          "max": 3.3225,
+          "mean": 2.1163,
+          "median": 2.0488,
+          "p50": 2.0488,
+          "p95": 2.9834,
+          "p99": 3.2547,
+          "std": 0.5323,
+          "ci_low": 1.626,
+          "ci_high": 2.3525
+        },
+        "avg_chain_len": 2.4,
+        "total_bytes": 196608,
+        "bytes_per_rev": 6553.6
+      },
+      "static_k10": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 10,
+        "checkpoints_emitted": 3,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 4.2182,
+          "max": 7.1536,
+          "mean": 5.618,
+          "median": 5.5494,
+          "p50": 5.5494,
+          "p95": 6.939,
+          "p99": 7.1258,
+          "std": 0.7875,
+          "ci_low": 5.0066,
+          "ci_high": 5.9544
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.4876,
+          "max": 4.6303,
+          "mean": 2.4689,
+          "median": 2.3235,
+          "p50": 2.3235,
+          "p95": 4.0347,
+          "p99": 4.5112,
+          "std": 0.8751,
+          "ci_low": 1.7462,
+          "ci_high": 2.7307
+        },
+        "avg_chain_len": 4.4,
+        "total_bytes": 172032,
+        "bytes_per_rev": 5734.4
+      },
+      "static_k25": {
+        "status": "MEASURED",
+        "mode": "static",
+        "interval": 25,
+        "checkpoints_emitted": 2,
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.6967,
+          "max": 6.9138,
+          "mean": 5.1564,
+          "median": 4.95,
+          "p50": 4.95,
+          "p95": 6.6319,
+          "p99": 6.8366,
+          "std": 0.7921,
+          "ci_low": 4.7353,
+          "ci_high": 5.4735
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.321,
+          "max": 5.5175,
+          "mean": 3.1018,
+          "median": 3.1601,
+          "p50": 3.1601,
+          "p95": 4.9193,
+          "p99": 5.3979,
+          "std": 1.104,
+          "ci_low": 2.4806,
+          "ci_high": 3.5041
+        },
+        "avg_chain_len": 11.67,
+        "total_bytes": 163840,
+        "bytes_per_rev": 5461.3
+      },
+      "adaptive_low_read": {
+        "status": "MEASURED",
+        "mode": "adaptive",
+        "historical_read_ratio": 0.1,
+        "checkpoints_emitted": 2,
+        "trigger_reasons": {
+          "cum_delta_ratio": 1
+        },
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.2794,
+          "max": 7.0805,
+          "mean": 4.9885,
+          "median": 5.0823,
+          "p50": 5.0823,
+          "p95": 6.9432,
+          "p99": 7.0656,
+          "std": 0.9333,
+          "ci_low": 4.4507,
+          "ci_high": 5.305
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.518,
+          "max": 3.2788,
+          "mean": 2.4045,
+          "median": 2.2461,
+          "p50": 2.2461,
+          "p95": 3.1759,
+          "p99": 3.2582,
+          "std": 0.5514,
+          "ci_low": 1.9204,
+          "ci_high": 2.9168
+        },
+        "avg_chain_len": 7.27,
+        "total_bytes": 163840,
+        "bytes_per_rev": 5461.3
+      },
+      "adaptive_high_read": {
+        "status": "MEASURED",
+        "mode": "adaptive",
+        "historical_read_ratio": 0.5,
+        "checkpoints_emitted": 2,
+        "trigger_reasons": {
+          "cum_delta_ratio": 1
+        },
+        "write_ms": {
+          "status": "MEASURED",
+          "n": 29,
+          "min": 3.4537,
+          "max": 7.327,
+          "mean": 4.7442,
+          "median": 4.5414,
+          "p50": 4.5414,
+          "p95": 6.4203,
+          "p99": 7.1526,
+          "std": 0.9444,
+          "ci_low": 4.3139,
+          "ci_high": 5.2047
+        },
+        "reconstruct_ms": {
+          "status": "MEASURED",
+          "n": 15,
+          "min": 1.726,
+          "max": 3.6402,
+          "mean": 2.4694,
+          "median": 2.3582,
+          "p50": 2.3582,
+          "p95": 3.2517,
+          "p99": 3.5625,
+          "std": 0.5267,
+          "ci_low": 2.3094,
+          "ci_high": 2.8154
+        },
+        "avg_chain_len": 7.27,
+        "total_bytes": 163840,
+        "bytes_per_rev": 5461.3
+      }
+    }
+  },
+  "pareto_reference_change_pct": "10.0%",
+  "pareto_frontier": {
+    "objectives": [
+      "bytes_per_rev",
+      "write_p50_ms",
+      "reconstruct_p50_ms"
+    ],
+    "directions": {
+      "bytes_per_rev": "minimize",
+      "write_p50_ms": "minimize",
+      "reconstruct_p50_ms": "minimize"
+    },
+    "n_objectives": 3,
+    "tie_tolerance": 1e-09,
+    "frontier": [
+      "adaptive_high_read",
+      "adaptive_low_read",
+      "static_k5"
+    ],
+    "dominated_by": {
+      "static_k10": [
+        "adaptive_low_read"
+      ],
+      "static_k25": [
+        "adaptive_high_read"
+      ]
+    },
+    "excluded_variants": {},
+    "eligible_count": 5
+  }
+}

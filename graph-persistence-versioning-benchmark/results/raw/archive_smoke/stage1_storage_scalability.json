@@ -1,0 +1,2637 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage1_storage_scalability",
+  "timestamp_utc": "2026-12-07T11:02:47Z",
+  "case_a_many_graphs": {
+    "P01": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.126,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 4.0022,
+            "max": 8.4696,
+            "mean": 5.3953,
+            "median": 4.9382,
+            "p50": 4.9382,
+            "p95": 7.7836,
+            "p99": 8.3324,
+            "std": 1.7665,
+            "ci_low": 4.0022,
+            "ci_high": 8.4696
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.1365,
+          "max": 7.6017,
+          "mean": 3.4822,
+          "median": 1.7085,
+          "p50": 1.7085,
+          "p95": 7.0124,
+          "p99": 7.4838,
+          "std": 3.579,
+          "ci_low": 1.1365,
+          "ci_high": 7.6017
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.3297,
+          "max": 1.973,
+          "mean": 1.7235,
+          "median": 1.8678,
+          "p50": 1.8678,
+          "p95": 1.9625,
+          "p99": 1.9709,
+          "std": 0.3451,
+          "ci_low": 1.3297,
+          "ci_high": 1.973
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.9775,
+          "max": 2.6251,
+          "mean": 2.2244,
+          "median": 2.0705,
+          "p50": 2.0705,
+          "p95": 2.5696,
+          "p99": 2.614,
+          "std": 0.3501,
+          "ci_low": 1.9775,
+          "ci_high": 2.6251
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 4.9664,
+          "max": 7.7868,
+          "mean": 6.0887,
+          "median": 5.8947,
+          "p50": 5.8947,
+          "p95": 7.5138,
+          "p99": 7.7322,
+          "std": 1.0958,
+          "ci_low": 4.9664,
+          "ci_high": 7.7868
+        },
+        "delete_ms": 2.8754,
+        "footprint": {
+          "variant_id": "P01",
+          "pg_total_bytes": 335872,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 294912,
+          "external_bytes": 0,
+          "combined_bytes": 335872,
+          "per_table": {
+            "p01_snapshots": {
+              "total_bytes": 335872,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 294912
+            }
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.641,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 4.0148,
+            "max": 6.2823,
+            "mean": 4.8978,
+            "median": 4.8748,
+            "p50": 4.8748,
+            "p95": 6.0211,
+            "p99": 6.2301,
+            "std": 0.868,
+            "ci_low": 4.0148,
+            "ci_high": 6.2823
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.6375,
+          "max": 1.9915,
+          "mean": 1.8518,
+          "median": 1.9263,
+          "p50": 1.9263,
+          "p95": 1.985,
+          "p99": 1.9902,
+          "std": 0.1884,
+          "ci_low": 1.6375,
+          "ci_high": 1.9915
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.839,
+          "max": 2.467,
+          "mean": 2.2053,
+          "median": 2.31,
+          "p50": 2.31,
+          "p95": 2.4513,
+          "p99": 2.4639,
+          "std": 0.3268,
+          "ci_low": 1.839,
+          "ci_high": 2.467
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.3011,
+          "max": 4.2146,
+          "mean": 2.9433,
+          "median": 2.3143,
+          "p50": 2.3143,
+          "p95": 4.0246,
+          "p99": 4.1766,
+          "std": 1.101,
+          "ci_low": 2.3011,
+          "ci_high": 4.2146
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 8.7143,
+          "max": 13.9706,
+          "mean": 10.9739,
+          "median": 10.1004,
+          "p50": 10.1004,
+          "p95": 13.7655,
+          "p99": 13.9296,
+          "std": 2.3506,
+          "ci_low": 8.7143,
+          "ci_high": 13.9706
+        },
+        "delete_ms": 3.2142,
+        "footprint": {
+          "variant_id": "P01",
+          "pg_total_bytes": 1212416,
+          "pg_table_bytes": 24576,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 1130496,
+          "external_bytes": 0,
+          "combined_bytes": 1212416,
+          "per_table": {
+            "p01_snapshots": {
+              "total_bytes": 1212416,
+              "table_bytes": 24576,
+              "index_bytes": 32768,
+              "toast_bytes": 1130496
+            }
+          }
+        }
+      }
+    },
+    "P02": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.15,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 4.8034,
+            "max": 12.0578,
+            "mean": 7.1921,
+            "median": 6.2473,
+            "p50": 6.2473,
+            "p95": 11.0811,
+            "p99": 11.8625,
+            "std": 2.8534,
+            "ci_low": 4.8034,
+            "ci_high": 12.0578
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.3808,
+          "max": 3.8499,
+          "mean": 2.3665,
+          "median": 1.8688,
+          "p50": 1.8688,
+          "p95": 3.6518,
+          "p99": 3.8103,
+          "std": 1.3076,
+          "ci_low": 1.3808,
+          "ci_high": 3.8499
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.8943,
+          "max": 2.2003,
+          "mean": 2.0798,
+          "median": 2.1447,
+          "p50": 2.1447,
+          "p95": 2.1947,
+          "p99": 2.1992,
+          "std": 0.163,
+          "ci_low": 1.8943,
+          "ci_high": 2.2003
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.2741,
+          "max": 5.0152,
+          "mean": 3.9705,
+          "median": 3.6223,
+          "p50": 3.6223,
+          "p95": 4.8759,
+          "p99": 4.9873,
+          "std": 0.9213,
+          "ci_low": 3.2741,
+          "ci_high": 5.0152
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 6.9024,
+          "max": 8.8152,
+          "mean": 7.939,
+          "median": 7.842,
+          "p50": 7.842,
+          "p95": 8.8043,
+          "p99": 8.813,
+          "std": 0.8435,
+          "ci_low": 6.9024,
+          "ci_high": 8.8152
+        },
+        "delete_ms": 2.1725,
+        "footprint": {
+          "variant_id": "P02",
+          "pg_total_bytes": 237568,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 196608,
+          "external_bytes": 0,
+          "combined_bytes": 237568,
+          "per_table": {
+            "p02_snapshots": {
+              "total_bytes": 237568,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 196608
+            }
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.882,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 4.0387,
+            "max": 8.0915,
+            "mean": 5.9643,
+            "median": 5.826,
+            "p50": 5.826,
+            "p95": 7.6828,
+            "p99": 8.0098,
+            "std": 1.4388,
+            "ci_low": 4.0387,
+            "ci_high": 8.0915
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.8409,
+          "max": 4.5251,
+          "mean": 2.783,
+          "median": 1.9831,
+          "p50": 1.9831,
+          "p95": 4.2709,
+          "p99": 4.4743,
+          "std": 1.5103,
+          "ci_low": 1.8409,
+          "ci_high": 4.5251
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.362,
+          "max": 15.179,
+          "mean": 9.943,
+          "median": 11.2881,
+          "p50": 11.2881,
+          "p95": 14.7899,
+          "p99": 15.1012,
+          "std": 6.0222,
+          "ci_low": 3.362,
+          "ci_high": 15.179
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.4257,
+          "max": 13.1022,
+          "mean": 9.1556,
+          "median": 9.9388,
+          "p50": 9.9388,
+          "p95": 12.7859,
+          "p99": 13.0389,
+          "std": 4.391,
+          "ci_low": 4.4257,
+          "ci_high": 13.1022
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 10.8911,
+          "max": 25.1274,
+          "mean": 17.8935,
+          "median": 18.7127,
+          "p50": 18.7127,
+          "p95": 24.4599,
+          "p99": 24.9939,
+          "std": 5.9517,
+          "ci_low": 10.8911,
+          "ci_high": 25.1274
+        },
+        "delete_ms": 2.9907,
+        "footprint": {
+          "variant_id": "P02",
+          "pg_total_bytes": 770048,
+          "pg_table_bytes": 24576,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 688128,
+          "external_bytes": 0,
+          "combined_bytes": 770048,
+          "per_table": {
+            "p02_snapshots": {
+              "total_bytes": 770048,
+              "table_bytes": 24576,
+              "index_bytes": 32768,
+              "toast_bytes": 688128
+            }
+          }
+        }
+      }
+    },
+    "P03": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.544,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 16.9942,
+            "max": 44.6663,
+            "mean": 27.5959,
+            "median": 20.5324,
+            "p50": 20.5324,
+            "p95": 43.2445,
+            "p99": 44.3819,
+            "std": 12.6555,
+            "ci_low": 16.9942,
+            "ci_high": 44.6663
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.9995,
+          "max": 19.09,
+          "mean": 12.3279,
+          "median": 12.8941,
+          "p50": 12.8941,
+          "p95": 18.4704,
+          "p99": 18.9661,
+          "std": 7.0623,
+          "ci_low": 4.9995,
+          "ci_high": 19.09
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.7374,
+          "max": 5.8845,
+          "mean": 4.0659,
+          "median": 4.5757,
+          "p50": 4.5757,
+          "p95": 5.7536,
+          "p99": 5.8583,
+          "std": 2.12,
+          "ci_low": 1.7374,
+          "ci_high": 5.8845
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 10.2555,
+          "max": 30.2912,
+          "mean": 19.4298,
+          "median": 17.7427,
+          "p50": 17.7427,
+          "p95": 29.0363,
+          "p99": 30.0402,
+          "std": 10.1238,
+          "ci_low": 10.2555,
+          "ci_high": 30.2912
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 11.3752,
+          "max": 19.5182,
+          "mean": 14.2099,
+          "median": 12.8812,
+          "p50": 12.8812,
+          "p95": 18.5528,
+          "p99": 19.3251,
+          "std": 3.1959,
+          "ci_low": 11.3752,
+          "ci_high": 19.5182
+        },
+        "delete_ms": 3.8032,
+        "footprint": {
+          "variant_id": "P03",
+          "pg_total_bytes": 2719744,
+          "pg_table_bytes": 1785856,
+          "pg_index_bytes": 860160,
+          "pg_toast_bytes": 24576,
+          "external_bytes": 0,
+          "combined_bytes": 2719744,
+          "per_table": {
+            "p03_revisions": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            },
+            "p03_nodes_hist": {
+              "total_bytes": 966656,
+              "table_bytes": 753664,
+              "index_bytes": 180224,
+              "toast_bytes": 8192
+            },
+            "p03_edges_hist": {
+              "total_bytes": 1703936,
+              "table_bytes": 1024000,
+              "index_bytes": 647168,
+              "toast_bytes": 8192
+            }
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 1.204,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 11.515,
+            "max": 33.8,
+            "mean": 18.5677,
+            "median": 14.1603,
+            "p50": 14.1603,
+            "p95": 31.1946,
+            "p99": 33.2789,
+            "std": 9.2437,
+            "ci_low": 11.515,
+            "ci_high": 33.8
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.2761,
+          "max": 3.1563,
+          "mean": 2.8328,
+          "median": 3.066,
+          "p50": 3.066,
+          "p95": 3.1473,
+          "p99": 3.1545,
+          "std": 0.4842,
+          "ci_low": 2.2761,
+          "ci_high": 3.1563
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.7454,
+          "max": 0.9812,
+          "mean": 0.8439,
+          "median": 0.8052,
+          "p50": 0.8052,
+          "p95": 0.9636,
+          "p99": 0.9777,
+          "std": 0.1226,
+          "ci_low": 0.7454,
+          "ci_high": 0.9812
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.7109,
+          "max": 4.6823,
+          "mean": 3.4689,
+          "median": 3.0134,
+          "p50": 3.0134,
+          "p95": 4.5154,
+          "p99": 4.6489,
+          "std": 1.0617,
+          "ci_low": 2.7109,
+          "ci_high": 4.6823
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 4.7134,
+          "max": 6.7844,
+          "mean": 5.9047,
+          "median": 5.7772,
+          "p50": 5.7772,
+          "p95": 6.7655,
+          "p99": 6.7806,
+          "std": 0.8581,
+          "ci_low": 4.7134,
+          "ci_high": 6.7844
+        },
+        "delete_ms": 2.2572,
+        "footprint": {
+          "variant_id": "P03",
+          "pg_total_bytes": 12648448,
+          "pg_table_bytes": 8871936,
+          "pg_index_bytes": 3678208,
+          "pg_toast_bytes": 24576,
+          "external_bytes": 0,
+          "combined_bytes": 12648448,
+          "per_table": {
+            "p03_revisions": {
+              "total_bytes": 81920,
+              "table_bytes": 16384,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            },
+            "p03_nodes_hist": {
+              "total_bytes": 4456448,
+              "table_bytes": 3735552,
+              "index_bytes": 688128,
+              "toast_bytes": 8192
+            },
+            "p03_edges_hist": {
+              "total_bytes": 8110080,
+              "table_bytes": 5120000,
+              "index_bytes": 2957312,
+              "toast_bytes": 8192
+            }
+          }
+        }
+      }
+    },
+    "P07": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.097,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 2.5049,
+            "max": 5.2232,
+            "mean": 3.3007,
+            "median": 2.7907,
+            "p50": 2.7907,
+            "p95": 4.8543,
+            "p99": 5.1494,
+            "std": 1.1268,
+            "ci_low": 2.5049,
+            "ci_high": 5.2232
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.7567,
+          "max": 2.704,
+          "mean": 1.4658,
+          "median": 0.9368,
+          "p50": 0.9368,
+          "p95": 2.5273,
+          "p99": 2.6687,
+          "std": 1.0761,
+          "ci_low": 0.7567,
+          "ci_high": 2.704
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.0896,
+          "max": 3.4391,
+          "mean": 1.9174,
+          "median": 1.2234,
+          "p50": 1.2234,
+          "p95": 3.2175,
+          "p99": 3.3948,
+          "std": 1.3196,
+          "ci_low": 1.0896,
+          "ci_high": 3.4391
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.1835,
+          "max": 2.7039,
+          "mean": 2.3601,
+          "median": 2.1929,
+          "p50": 2.1929,
+          "p95": 2.6528,
+          "p99": 2.6937,
+          "std": 0.2978,
+          "ci_low": 2.1835,
+          "ci_high": 2.7039
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 3.9989,
+          "max": 5.5514,
+          "mean": 4.6078,
+          "median": 4.5003,
+          "p50": 4.5003,
+          "p95": 5.4304,
+          "p99": 5.5272,
+          "std": 0.6534,
+          "ci_low": 3.9989,
+          "ci_high": 5.5514
+        },
+        "delete_ms": 1.6583,
+        "footprint": {
+          "variant_id": "P07",
+          "pg_total_bytes": 221184,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 49152,
+          "pg_toast_bytes": 163840,
+          "external_bytes": 0,
+          "combined_bytes": 221184,
+          "per_table": {
+            "p07_revisions": {
+              "total_bytes": 221184,
+              "table_bytes": 8192,
+              "index_bytes": 49152,
+              "toast_bytes": 163840
+            }
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.307,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 2.0125,
+            "max": 3.7127,
+            "mean": 2.617,
+            "median": 2.1541,
+            "p50": 2.1541,
+            "p95": 3.6065,
+            "p99": 3.6915,
+            "std": 0.7827,
+            "ci_low": 2.0125,
+            "ci_high": 3.7127
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.7089,
+          "max": 0.9597,
+          "mean": 0.8366,
+          "median": 0.8412,
+          "p50": 0.8412,
+          "p95": 0.9478,
+          "p99": 0.9573,
+          "std": 0.1255,
+          "ci_low": 0.7089,
+          "ci_high": 0.9597
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.9471,
+          "max": 1.0487,
+          "mean": 0.991,
+          "median": 0.9771,
+          "p50": 0.9771,
+          "p95": 1.0415,
+          "p99": 1.0473,
+          "std": 0.0522,
+          "ci_low": 0.9471,
+          "ci_high": 1.0487
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.2249,
+          "max": 1.6683,
+          "mean": 1.4765,
+          "median": 1.5362,
+          "p50": 1.5362,
+          "p95": 1.6551,
+          "p99": 1.6657,
+          "std": 0.2277,
+          "ci_low": 1.2249,
+          "ci_high": 1.6683
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 3.8017,
+          "max": 6.3678,
+          "mean": 4.7707,
+          "median": 4.4139,
+          "p50": 4.4139,
+          "p95": 6.0704,
+          "p99": 6.3083,
+          "std": 0.9714,
+          "ci_low": 3.8017,
+          "ci_high": 6.3678
+        },
+        "delete_ms": 1.5741,
+        "footprint": {
+          "variant_id": "P07",
+          "pg_total_bytes": 753664,
+          "pg_table_bytes": 24576,
+          "pg_index_bytes": 49152,
+          "pg_toast_bytes": 655360,
+          "external_bytes": 0,
+          "combined_bytes": 753664,
+          "per_table": {
+            "p07_revisions": {
+              "total_bytes": 753664,
+              "table_bytes": 24576,
+              "index_bytes": 49152,
+              "toast_bytes": 655360
+            }
+          }
+        }
+      }
+    },
+    "P08": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.1,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 2.7849,
+            "max": 7.0689,
+            "mean": 4.0512,
+            "median": 3.0183,
+            "p50": 3.0183,
+            "p95": 6.5673,
+            "p99": 6.9686,
+            "std": 1.8402,
+            "ci_low": 2.7849,
+            "ci_high": 7.0689
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.947,
+          "max": 2.0225,
+          "mean": 1.492,
+          "median": 1.5065,
+          "p50": 1.5065,
+          "p95": 1.9709,
+          "p99": 2.0122,
+          "std": 0.5379,
+          "ci_low": 0.947,
+          "ci_high": 2.0225
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.1416,
+          "max": 1.6683,
+          "mean": 1.3234,
+          "median": 1.1602,
+          "p50": 1.1602,
+          "p95": 1.6175,
+          "p99": 1.6581,
+          "std": 0.2989,
+          "ci_low": 1.1416,
+          "ci_high": 1.6683
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.5301,
+          "max": 2.0604,
+          "mean": 1.8524,
+          "median": 1.9666,
+          "p50": 1.9666,
+          "p95": 2.051,
+          "p99": 2.0585,
+          "std": 0.283,
+          "ci_low": 1.5301,
+          "ci_high": 2.0604
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 4.0635,
+          "max": 7.6424,
+          "mean": 5.2495,
+          "median": 4.6856,
+          "p50": 4.6856,
+          "p95": 7.1604,
+          "p99": 7.546,
+          "std": 1.4002,
+          "ci_low": 4.0635,
+          "ci_high": 7.6424
+        },
+        "delete_ms": 2.3887,
+        "footprint": {
+          "variant_id": "P08",
+          "pg_total_bytes": 1146880,
+          "pg_table_bytes": 98304,
+          "pg_index_bytes": 458752,
+          "pg_toast_bytes": 589824,
+          "external_bytes": 0,
+          "combined_bytes": 1146880,
+          "per_table": {
+            "p08_revisions_hash": {
+              "total_bytes": 1146880,
+              "table_bytes": 98304,
+              "index_bytes": 458752,
+              "toast_bytes": 589824
+            }
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 0.347,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 2.8122,
+            "max": 7.2955,
+            "mean": 4.3162,
+            "median": 3.1615,
+            "p50": 3.1615,
+            "p95": 6.874,
+            "p99": 7.2112,
+            "std": 1.9139,
+            "ci_low": 2.8122,
+            "ci_high": 7.2955
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.0703,
+          "max": 1.6514,
+          "mean": 1.3509,
+          "median": 1.331,
+          "p50": 1.331,
+          "p95": 1.6194,
+          "p99": 1.645,
+          "std": 0.2911,
+          "ci_low": 1.0703,
+          "ci_high": 1.6514
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.1266,
+          "max": 1.4541,
+          "mean": 1.3315,
+          "median": 1.4138,
+          "p50": 1.4138,
+          "p95": 1.4501,
+          "p99": 1.4533,
+          "std": 0.1786,
+          "ci_low": 1.1266,
+          "ci_high": 1.4541
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.6801,
+          "max": 2.0772,
+          "mean": 1.9194,
+          "median": 2.001,
+          "p50": 2.001,
+          "p95": 2.0696,
+          "p99": 2.0757,
+          "std": 0.2107,
+          "ci_low": 1.6801,
+          "ci_high": 2.0772
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 4.8534,
+          "max": 6.9049,
+          "mean": 5.8323,
+          "median": 5.7364,
+          "p50": 5.7364,
+          "p95": 6.8318,
+          "p99": 6.8903,
+          "std": 0.8824,
+          "ci_low": 4.8534,
+          "ci_high": 6.9049
+        },
+        "delete_ms": 2.0246,
+        "footprint": {
+          "variant_id": "P08",
+          "pg_total_bytes": 1974272,
+          "pg_table_bytes": 131072,
+          "pg_index_bytes": 524288,
+          "pg_toast_bytes": 1318912,
+          "external_bytes": 0,
+          "combined_bytes": 1974272,
+          "per_table": {
+            "p08_revisions_hash": {
+              "total_bytes": 1974272,
+              "table_bytes": 131072,
+              "index_bytes": 524288,
+              "toast_bytes": 1318912
+            }
+          }
+        }
+      }
+    },
+    "P10": {
+      "20": {
+        "status": "MEASURED",
+        "n_graphs": 20,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 20,
+          "truncated_by_timeout": false,
+          "elapsed_s": 5.024,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 106.7407,
+            "max": 2997.7001,
+            "mean": 708.7195,
+            "median": 147.4456,
+            "p50": 147.4456,
+            "p95": 2433.4787,
+            "p99": 2884.8558,
+            "std": 1279.8789,
+            "ci_low": 106.7407,
+            "ci_high": 2997.7001
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 25.1043,
+          "max": 964.0218,
+          "mean": 338.5919,
+          "median": 26.6496,
+          "p50": 26.6496,
+          "p95": 870.2846,
+          "p99": 945.2744,
+          "std": 541.6387,
+          "ci_low": 25.1043,
+          "ci_high": 964.0218
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 6.3388,
+          "max": 130.4691,
+          "mean": 48.0797,
+          "median": 7.4313,
+          "p50": 7.4313,
+          "p95": 118.1653,
+          "p99": 128.0083,
+          "std": 71.3534,
+          "ci_low": 6.3388,
+          "ci_high": 130.4691
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 67.7505,
+          "max": 1062.5338,
+          "mean": 400.7461,
+          "median": 71.9539,
+          "p50": 71.9539,
+          "p95": 963.4758,
+          "p99": 1042.7222,
+          "std": 573.1288,
+          "ci_low": 67.7505,
+          "ci_high": 1062.5338
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 96.0098,
+          "max": 196.1639,
+          "mean": 137.8214,
+          "median": 116.7121,
+          "p50": 116.7121,
+          "p95": 192.8908,
+          "p99": 195.5093,
+          "std": 46.793,
+          "ci_low": 96.0098,
+          "ci_high": 196.1639
+        },
+        "delete_ms": 178.5338,
+        "footprint": {
+          "variant_id": "P10",
+          "pg_total_bytes": 2686976,
+          "pg_table_bytes": 1777664,
+          "pg_index_bytes": 540672,
+          "pg_toast_bytes": 319488,
+          "external_bytes": 0,
+          "combined_bytes": 2686976,
+          "per_table": {
+            "p10_components": {
+              "total_bytes": 925696,
+              "table_bytes": 794624,
+              "index_bytes": 98304,
+              "toast_bytes": 8192
+            },
+            "p10_relationships": {
+              "total_bytes": 1392640,
+              "table_bytes": 966656,
+              "index_bytes": 393216,
+              "toast_bytes": 8192
+            },
+            "p10_snapshots": {
+              "total_bytes": 319488,
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "toast_bytes": 294912
+            },
+            "p10_outbox": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            }
+          },
+          "neo4j": {
+            "neo4j_nodes": 1000,
+            "neo4j_rels": 3000,
+            "neo4j_store_bytes": 0,
+            "neo4j_heap_used_bytes": 0
+          }
+        }
+      },
+      "100": {
+        "status": "MEASURED",
+        "n_graphs": 100,
+        "active_graphs": 5,
+        "nodes_per_graph": 50,
+        "population": {
+          "populated": 100,
+          "truncated_by_timeout": false,
+          "elapsed_s": 8.006,
+          "create_ms": {
+            "status": "MEASURED",
+            "n": 5,
+            "min": 69.1004,
+            "max": 77.9032,
+            "mean": 75.0409,
+            "median": 75.4273,
+            "p50": 75.4273,
+            "p95": 77.8652,
+            "p99": 77.8956,
+            "std": 3.5628,
+            "ci_low": 69.1004,
+            "ci_high": 77.9032
+          }
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 19.9999,
+          "max": 470.2975,
+          "mean": 171.1848,
+          "median": 23.257,
+          "p50": 23.257,
+          "p95": 425.5934,
+          "p99": 461.3567,
+          "std": 259.0443,
+          "ci_low": 19.9999,
+          "ci_high": 470.2975
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.6027,
+          "max": 55.7584,
+          "mean": 32.5657,
+          "median": 37.3359,
+          "p50": 37.3359,
+          "p95": 53.9162,
+          "p99": 55.3899,
+          "std": 25.9093,
+          "ci_low": 4.6027,
+          "ci_high": 55.7584
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 11.568,
+          "max": 386.7384,
+          "mean": 137.6044,
+          "median": 14.5069,
+          "p50": 14.5069,
+          "p95": 349.5152,
+          "p99": 379.2938,
+          "std": 215.7613,
+          "ci_low": 11.568,
+          "ci_high": 386.7384
+        },
+        "update_ms": {
+          "status": "MEASURED",
+          "n": 5,
+          "min": 78.3664,
+          "max": 172.0292,
+          "mean": 102.2192,
+          "median": 85.1125,
+          "p50": 85.1125,
+          "p95": 155.8008,
+          "p99": 168.7835,
+          "std": 39.2758,
+          "ci_low": 78.3664,
+          "ci_high": 172.0292
+        },
+        "delete_ms": 113.5919,
+        "footprint": {
+          "variant_id": "P10",
+          "pg_total_bytes": 10657792,
+          "pg_table_bytes": 7405568,
+          "pg_index_bytes": 1998848,
+          "pg_toast_bytes": 1155072,
+          "external_bytes": 0,
+          "combined_bytes": 10657792,
+          "per_table": {
+            "p10_components": {
+              "total_bytes": 3694592,
+              "table_bytes": 3334144,
+              "index_bytes": 327680,
+              "toast_bytes": 8192
+            },
+            "p10_relationships": {
+              "total_bytes": 5693440,
+              "table_bytes": 4038656,
+              "index_bytes": 1622016,
+              "toast_bytes": 8192
+            },
+            "p10_snapshots": {
+              "total_bytes": 1187840,
+              "table_bytes": 16384,
+              "index_bytes": 16384,
+              "toast_bytes": 1130496
+            },
+            "p10_outbox": {
+              "total_bytes": 81920,
+              "table_bytes": 16384,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            }
+          },
+          "neo4j": {
+            "neo4j_nodes": 5000,
+            "neo4j_rels": 15000,
+            "neo4j_store_bytes": 0,
+            "neo4j_heap_used_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "case_b_large_single_graph": {
+    "P01": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P01",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "snapshot",
+          "total_ms": 8.7809,
+          "db_ms": 6.7578,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.2345,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 127552,
+          "stored_bytes": 127552,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P01",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "snapshot",
+          "total_ms": 8.8065,
+          "db_ms": 5.4082,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.2576,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 127552,
+          "stored_bytes": 127552,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.9386,
+          "max": 4.2465,
+          "mean": 2.7434,
+          "median": 2.045,
+          "p50": 2.045,
+          "p95": 4.0263,
+          "p99": 4.2025,
+          "std": 1.3028,
+          "ci_low": 1.9386,
+          "ci_high": 4.2465
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.2843,
+          "max": 2.5714,
+          "mean": 2.4132,
+          "median": 2.384,
+          "p50": 2.384,
+          "p95": 2.5527,
+          "p99": 2.5677,
+          "std": 0.1458,
+          "ci_low": 2.2843,
+          "ci_high": 2.5714
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.5994,
+          "max": 2.8257,
+          "mean": 2.723,
+          "median": 2.744,
+          "p50": 2.744,
+          "p95": 2.8175,
+          "p99": 2.8241,
+          "std": 0.1146,
+          "ci_low": 2.5994,
+          "ci_high": 2.8257
+        },
+        "delete_ms": 1.6925,
+        "footprint": {
+          "variant_id": "P01",
+          "pg_total_bytes": 122880,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 81920,
+          "external_bytes": 0,
+          "combined_bytes": 122880,
+          "per_table": {
+            "p01_snapshots": {
+              "total_bytes": 122880,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 81920
+            }
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P01",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "snapshot",
+          "total_ms": 23.7674,
+          "db_ms": 20.53,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9796,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 638412,
+          "stored_bytes": 638412,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P01",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "snapshot",
+          "total_ms": 33.9776,
+          "db_ms": 21.3078,
+          "diff_ms": 0.0,
+          "serialize_ms": 1.347,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 638412,
+          "stored_bytes": 638412,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 8.9237,
+          "max": 10.2621,
+          "mean": 9.8104,
+          "median": 10.2455,
+          "p50": 10.2455,
+          "p95": 10.2604,
+          "p99": 10.2618,
+          "std": 0.768,
+          "ci_low": 8.9237,
+          "ci_high": 10.2621
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 8.9645,
+          "max": 9.9375,
+          "mean": 9.4051,
+          "median": 9.3132,
+          "p50": 9.3132,
+          "p95": 9.8751,
+          "p99": 9.925,
+          "std": 0.493,
+          "ci_low": 8.9645,
+          "ci_high": 9.9375
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 10.1223,
+          "max": 10.6013,
+          "mean": 10.4051,
+          "median": 10.4916,
+          "p50": 10.4916,
+          "p95": 10.5903,
+          "p99": 10.5991,
+          "std": 0.251,
+          "ci_low": 10.1223,
+          "ci_high": 10.6013
+        },
+        "delete_ms": 1.4461,
+        "footprint": {
+          "variant_id": "P01",
+          "pg_total_bytes": 245760,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 204800,
+          "external_bytes": 0,
+          "combined_bytes": 245760,
+          "per_table": {
+            "p01_snapshots": {
+              "total_bytes": 245760,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 204800
+            }
+          }
+        }
+      }
+    },
+    "P02": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P02",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "snapshot",
+          "total_ms": 5.779,
+          "db_ms": 3.0284,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9289,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 101562,
+          "stored_bytes": 9306,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P02",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "snapshot",
+          "total_ms": 8.3721,
+          "db_ms": 4.2972,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9093,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 101562,
+          "stored_bytes": 9306,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.0359,
+          "max": 2.8087,
+          "mean": 1.6537,
+          "median": 1.1165,
+          "p50": 1.1165,
+          "p95": 2.6395,
+          "p99": 2.7749,
+          "std": 1.0011,
+          "ci_low": 1.0359,
+          "ci_high": 2.8087
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.3562,
+          "max": 1.7896,
+          "mean": 1.5361,
+          "median": 1.4625,
+          "p50": 1.4625,
+          "p95": 1.7569,
+          "p99": 1.7831,
+          "std": 0.2259,
+          "ci_low": 1.3562,
+          "ci_high": 1.7896
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.8689,
+          "max": 2.3426,
+          "mean": 2.1085,
+          "median": 2.1141,
+          "p50": 2.1141,
+          "p95": 2.3197,
+          "p99": 2.338,
+          "std": 0.2369,
+          "ci_low": 1.8689,
+          "ci_high": 2.3426
+        },
+        "delete_ms": 1.7213,
+        "footprint": {
+          "variant_id": "P02",
+          "pg_total_bytes": 106496,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 65536,
+          "external_bytes": 0,
+          "combined_bytes": 106496,
+          "per_table": {
+            "p02_snapshots": {
+              "total_bytes": 106496,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 65536
+            }
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P02",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "snapshot",
+          "total_ms": 10.667,
+          "db_ms": 3.7774,
+          "diff_ms": 0.0,
+          "serialize_ms": 4.7715,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 508455,
+          "stored_bytes": 37983,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P02",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "snapshot",
+          "total_ms": 20.2182,
+          "db_ms": 3.761,
+          "diff_ms": 0.0,
+          "serialize_ms": 4.0243,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 508455,
+          "stored_bytes": 37983,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.6584,
+          "max": 3.9274,
+          "mean": 3.7811,
+          "median": 3.7575,
+          "p50": 3.7575,
+          "p95": 3.9104,
+          "p99": 3.924,
+          "std": 0.136,
+          "ci_low": 3.6584,
+          "ci_high": 3.9274
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.7352,
+          "max": 4.6759,
+          "mean": 4.152,
+          "median": 4.0449,
+          "p50": 4.0449,
+          "p95": 4.6128,
+          "p99": 4.6633,
+          "std": 0.4794,
+          "ci_low": 3.7352,
+          "ci_high": 4.6759
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 5.9539,
+          "max": 6.2067,
+          "mean": 6.0574,
+          "median": 6.0117,
+          "p50": 6.0117,
+          "p95": 6.1872,
+          "p99": 6.2028,
+          "std": 0.1325,
+          "ci_low": 5.9539,
+          "ci_high": 6.2067
+        },
+        "delete_ms": 1.8378,
+        "footprint": {
+          "variant_id": "P02",
+          "pg_total_bytes": 163840,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 32768,
+          "pg_toast_bytes": 122880,
+          "external_bytes": 0,
+          "combined_bytes": 163840,
+          "per_table": {
+            "p02_snapshots": {
+              "total_bytes": 163840,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 122880
+            }
+          }
+        }
+      }
+    },
+    "P03": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P03",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "temporal",
+          "total_ms": 15.626,
+          "db_ms": 11.5581,
+          "diff_ms": 0.0,
+          "serialize_ms": 1.8998,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 75317,
+          "stored_bytes": 75317,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P03",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "temporal",
+          "total_ms": 7.0231,
+          "db_ms": 3.9025,
+          "diff_ms": 0.4874,
+          "serialize_ms": 0.0229,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 400,
+          "stored_bytes": 400,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.9313,
+          "max": 4.7396,
+          "mean": 4.3126,
+          "median": 4.2669,
+          "p50": 4.2669,
+          "p95": 4.6923,
+          "p99": 4.7301,
+          "std": 0.4061,
+          "ci_low": 3.9313,
+          "ci_high": 4.7396
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.6086,
+          "max": 1.2059,
+          "mean": 0.8615,
+          "median": 0.77,
+          "p50": 0.77,
+          "p95": 1.1623,
+          "p99": 1.1972,
+          "std": 0.309,
+          "ci_low": 0.6086,
+          "ci_high": 1.2059
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.3149,
+          "max": 4.7148,
+          "mean": 3.8309,
+          "median": 3.4631,
+          "p50": 3.4631,
+          "p95": 4.5896,
+          "p99": 4.6898,
+          "std": 0.769,
+          "ci_low": 3.3149,
+          "ci_high": 4.7148
+        },
+        "delete_ms": 2.5211,
+        "footprint": {
+          "variant_id": "P03",
+          "pg_total_bytes": 581632,
+          "pg_table_bytes": 286720,
+          "pg_index_bytes": 221184,
+          "pg_toast_bytes": 24576,
+          "external_bytes": 0,
+          "combined_bytes": 581632,
+          "per_table": {
+            "p03_revisions": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            },
+            "p03_nodes_hist": {
+              "total_bytes": 180224,
+              "table_bytes": 81920,
+              "index_bytes": 65536,
+              "toast_bytes": 8192
+            },
+            "p03_edges_hist": {
+              "total_bytes": 352256,
+              "table_bytes": 196608,
+              "index_bytes": 122880,
+              "toast_bytes": 8192
+            }
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P03",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "temporal",
+          "total_ms": 43.6441,
+          "db_ms": 29.2786,
+          "diff_ms": 0.0,
+          "serialize_ms": 11.4458,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 377170,
+          "stored_bytes": 377170,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P03",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "temporal",
+          "total_ms": 20.4735,
+          "db_ms": 6.939,
+          "diff_ms": 2.6847,
+          "serialize_ms": 0.049,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 400,
+          "stored_bytes": 400,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 13.0423,
+          "max": 13.371,
+          "mean": 13.1882,
+          "median": 13.1513,
+          "p50": 13.1513,
+          "p95": 13.349,
+          "p99": 13.3666,
+          "std": 0.1674,
+          "ci_low": 13.0423,
+          "ci_high": 13.371
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 0.919,
+          "max": 1.3433,
+          "mean": 1.1931,
+          "median": 1.3171,
+          "p50": 1.3171,
+          "p95": 1.3407,
+          "p99": 1.3428,
+          "std": 0.2378,
+          "ci_low": 0.919,
+          "ci_high": 1.3433
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.2625,
+          "max": 6.0892,
+          "mean": 4.915,
+          "median": 4.3933,
+          "p50": 4.3933,
+          "p95": 5.9196,
+          "p99": 6.0553,
+          "std": 1.019,
+          "ci_low": 4.2625,
+          "ci_high": 6.0892
+        },
+        "delete_ms": 3.258,
+        "footprint": {
+          "variant_id": "P03",
+          "pg_total_bytes": 2105344,
+          "pg_table_bytes": 1515520,
+          "pg_index_bytes": 516096,
+          "pg_toast_bytes": 24576,
+          "external_bytes": 0,
+          "combined_bytes": 2105344,
+          "per_table": {
+            "p03_revisions": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            },
+            "p03_nodes_hist": {
+              "total_bytes": 868352,
+              "table_bytes": 720896,
+              "index_bytes": 114688,
+              "toast_bytes": 8192
+            },
+            "p03_edges_hist": {
+              "total_bytes": 1187840,
+              "table_bytes": 786432,
+              "index_bytes": 368640,
+              "toast_bytes": 8192
+            }
+          }
+        }
+      }
+    },
+    "P07": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P07",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "checkpoint",
+          "total_ms": 6.9936,
+          "db_ms": 4.4094,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9132,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 101562,
+          "stored_bytes": 9306,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P07",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "delta",
+          "total_ms": 7.9842,
+          "db_ms": 3.8665,
+          "diff_ms": 0.2995,
+          "serialize_ms": 0.0719,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 177,
+          "stored_bytes": 127,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.402,
+          "max": 2.5646,
+          "mean": 1.7987,
+          "median": 1.4294,
+          "p50": 1.4294,
+          "p95": 2.4511,
+          "p99": 2.5419,
+          "std": 0.6635,
+          "ci_low": 1.402,
+          "ci_high": 2.5646
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.9055,
+          "max": 2.5658,
+          "mean": 2.1758,
+          "median": 2.056,
+          "p50": 2.056,
+          "p95": 2.5148,
+          "p99": 2.5556,
+          "std": 0.3461,
+          "ci_low": 1.9055,
+          "ci_high": 2.5658
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.1601,
+          "max": 3.8024,
+          "mean": 2.896,
+          "median": 2.7256,
+          "p50": 2.7256,
+          "p95": 3.6947,
+          "p99": 3.7809,
+          "std": 0.8343,
+          "ci_low": 2.1601,
+          "ci_high": 3.8024
+        },
+        "delete_ms": 2.3282,
+        "footprint": {
+          "variant_id": "P07",
+          "pg_total_bytes": 114688,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 49152,
+          "pg_toast_bytes": 57344,
+          "external_bytes": 0,
+          "combined_bytes": 114688,
+          "per_table": {
+            "p07_revisions": {
+              "total_bytes": 114688,
+              "table_bytes": 8192,
+              "index_bytes": 49152,
+              "toast_bytes": 57344
+            }
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P07",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "checkpoint",
+          "total_ms": 9.5955,
+          "db_ms": 3.789,
+          "diff_ms": 0.0,
+          "serialize_ms": 3.9899,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 508455,
+          "stored_bytes": 37983,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P07",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "delta",
+          "total_ms": 19.8382,
+          "db_ms": 2.9077,
+          "diff_ms": 1.6,
+          "serialize_ms": 0.0365,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 177,
+          "stored_bytes": 127,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.2415,
+          "max": 4.7317,
+          "mean": 4.4192,
+          "median": 4.2844,
+          "p50": 4.2844,
+          "p95": 4.687,
+          "p99": 4.7228,
+          "std": 0.2715,
+          "ci_low": 4.2415,
+          "ci_high": 4.7317
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.6112,
+          "max": 6.8845,
+          "mean": 5.3939,
+          "median": 4.6861,
+          "p50": 4.6861,
+          "p95": 6.6647,
+          "p99": 6.8405,
+          "std": 1.2914,
+          "ci_low": 4.6112,
+          "ci_high": 6.8845
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 5.2808,
+          "max": 6.4312,
+          "mean": 5.8726,
+          "median": 5.9057,
+          "p50": 5.9057,
+          "p95": 6.3786,
+          "p99": 6.4207,
+          "std": 0.5759,
+          "ci_low": 5.2808,
+          "ci_high": 6.4312
+        },
+        "delete_ms": 2.1312,
+        "footprint": {
+          "variant_id": "P07",
+          "pg_total_bytes": 139264,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 49152,
+          "pg_toast_bytes": 81920,
+          "external_bytes": 0,
+          "combined_bytes": 139264,
+          "per_table": {
+            "p07_revisions": {
+              "total_bytes": 139264,
+              "table_bytes": 8192,
+              "index_bytes": 49152,
+              "toast_bytes": 81920
+            }
+          }
+        }
+      }
+    },
+    "P08": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P08",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "checkpoint",
+          "total_ms": 7.1887,
+          "db_ms": 4.4232,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9553,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 101562,
+          "stored_bytes": 9306,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P08",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "delta",
+          "total_ms": 10.0602,
+          "db_ms": 3.9062,
+          "diff_ms": 0.4606,
+          "serialize_ms": 0.0693,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 177,
+          "stored_bytes": 127,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 1.8728,
+          "max": 3.4319,
+          "mean": 2.5213,
+          "median": 2.2593,
+          "p50": 2.2593,
+          "p95": 3.3146,
+          "p99": 3.4084,
+          "std": 0.8119,
+          "ci_low": 1.8728,
+          "ci_high": 3.4319
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 2.152,
+          "max": 2.8255,
+          "mean": 2.5002,
+          "median": 2.5232,
+          "p50": 2.5232,
+          "p95": 2.7953,
+          "p99": 2.8195,
+          "std": 0.3373,
+          "ci_low": 2.152,
+          "ci_high": 2.8255
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 3.4305,
+          "max": 3.4619,
+          "mean": 3.4456,
+          "median": 3.4445,
+          "p50": 3.4445,
+          "p95": 3.4602,
+          "p99": 3.4616,
+          "std": 0.0157,
+          "ci_low": 3.4305,
+          "ci_high": 3.4619
+        },
+        "delete_ms": 3.5261,
+        "footprint": {
+          "variant_id": "P08",
+          "pg_total_bytes": 466944,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 278528,
+          "pg_toast_bytes": 180224,
+          "external_bytes": 0,
+          "combined_bytes": 466944,
+          "per_table": {
+            "p08_revisions_hash": {
+              "total_bytes": 466944,
+              "table_bytes": 8192,
+              "index_bytes": 278528,
+              "toast_bytes": 180224
+            }
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P08",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "checkpoint",
+          "total_ms": 11.4611,
+          "db_ms": 4.3566,
+          "diff_ms": 0.0,
+          "serialize_ms": 4.8462,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 508455,
+          "stored_bytes": 37983,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P08",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "delta",
+          "total_ms": 30.285,
+          "db_ms": 4.6611,
+          "diff_ms": 2.9433,
+          "serialize_ms": 0.0652,
+          "sync_projection_ms": 0.0,
+          "raw_bytes": 177,
+          "stored_bytes": 127,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 6.0642,
+          "max": 8.8838,
+          "mean": 7.7072,
+          "median": 8.1737,
+          "p50": 8.1737,
+          "p95": 8.8128,
+          "p99": 8.8696,
+          "std": 1.4665,
+          "ci_low": 6.0642,
+          "ci_high": 8.8838
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.7484,
+          "max": 5.6358,
+          "mean": 5.1869,
+          "median": 5.1764,
+          "p50": 5.1764,
+          "p95": 5.5899,
+          "p99": 5.6266,
+          "std": 0.4438,
+          "ci_low": 4.7484,
+          "ci_high": 5.6358
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 5.6437,
+          "max": 6.0535,
+          "mean": 5.8707,
+          "median": 5.9149,
+          "p50": 5.9149,
+          "p95": 6.0396,
+          "p99": 6.0507,
+          "std": 0.2084,
+          "ci_low": 5.6437,
+          "ci_high": 6.0535
+        },
+        "delete_ms": 2.8983,
+        "footprint": {
+          "variant_id": "P08",
+          "pg_total_bytes": 491520,
+          "pg_table_bytes": 8192,
+          "pg_index_bytes": 278528,
+          "pg_toast_bytes": 204800,
+          "external_bytes": 0,
+          "combined_bytes": 491520,
+          "per_table": {
+            "p08_revisions_hash": {
+              "total_bytes": 491520,
+              "table_bytes": 8192,
+              "index_bytes": 278528,
+              "toast_bytes": 204800
+            }
+          }
+        }
+      }
+    },
+    "P10": {
+      "N100_E3x": {
+        "status": "MEASURED",
+        "nodes": 100,
+        "edges": 300,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P10",
+          "graph_id": "cb-N100_E3x",
+          "revision": 1,
+          "state_hash": "52e444d354698d00166d2790fc9af26ed6f586b27e50c3ea0193e69359fa49d2",
+          "kind": "snapshot",
+          "total_ms": 510.0057,
+          "db_ms": 21.6563,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.1813,
+          "sync_projection_ms": 486.1542,
+          "raw_bytes": 127552,
+          "stored_bytes": 127552,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P10",
+          "graph_id": "cb-N100_E3x",
+          "revision": 2,
+          "state_hash": "9368e23fd4ea100c596be0e2f8eaa05fc7f62affdbe4b78c7aba2c8911aa7fee",
+          "kind": "snapshot",
+          "total_ms": 128.4847,
+          "db_ms": 16.3488,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.4226,
+          "sync_projection_ms": 108.5623,
+          "raw_bytes": 127552,
+          "stored_bytes": 127552,
+          "wal_bytes_delta": 480959,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 20.9625,
+          "max": 752.2629,
+          "mean": 265.7966,
+          "median": 24.1644,
+          "p50": 24.1644,
+          "p95": 679.453,
+          "p99": 737.7009,
+          "std": 421.2952,
+          "ci_low": 20.9625,
+          "ci_high": 752.2629
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.7142,
+          "max": 106.3082,
+          "mean": 55.7785,
+          "median": 56.3132,
+          "p50": 56.3132,
+          "p95": 101.3087,
+          "p99": 105.3083,
+          "std": 50.7991,
+          "ci_low": 4.7142,
+          "ci_high": 106.3082
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 16.5212,
+          "max": 494.8608,
+          "mean": 191.3339,
+          "median": 62.6198,
+          "p50": 62.6198,
+          "p95": 451.6367,
+          "p99": 486.216,
+          "std": 263.8706,
+          "ci_low": 16.5212,
+          "ci_high": 494.8608
+        },
+        "delete_ms": 131.0449,
+        "footprint": {
+          "variant_id": "P10",
+          "pg_total_bytes": 630784,
+          "pg_table_bytes": 303104,
+          "pg_index_bytes": 172032,
+          "pg_toast_bytes": 106496,
+          "external_bytes": 0,
+          "combined_bytes": 630784,
+          "per_table": {
+            "p10_components": {
+              "total_bytes": 196608,
+              "table_bytes": 131072,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            },
+            "p10_relationships": {
+              "total_bytes": 278528,
+              "table_bytes": 155648,
+              "index_bytes": 90112,
+              "toast_bytes": 8192
+            },
+            "p10_snapshots": {
+              "total_bytes": 106496,
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "toast_bytes": 81920
+            },
+            "p10_outbox": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            }
+          },
+          "neo4j": {
+            "neo4j_nodes": 100,
+            "neo4j_rels": 300,
+            "neo4j_store_bytes": 0,
+            "neo4j_heap_used_bytes": 0
+          }
+        }
+      },
+      "N500_E3x": {
+        "status": "MEASURED",
+        "nodes": 500,
+        "edges": 1500,
+        "edge_factor": 3,
+        "create": {
+          "variant_id": "P10",
+          "graph_id": "cb-N500_E3x",
+          "revision": 1,
+          "state_hash": "c15a1ab2d8d36aac292d110299e07b96602d977d01ac880a4952810363067a51",
+          "kind": "snapshot",
+          "total_ms": 520.1373,
+          "db_ms": 45.2957,
+          "diff_ms": 0.0,
+          "serialize_ms": 0.9182,
+          "sync_projection_ms": 451.3129,
+          "raw_bytes": 638412,
+          "stored_bytes": 638412,
+          "wal_bytes_delta": 0,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "update": {
+          "variant_id": "P10",
+          "graph_id": "cb-N500_E3x",
+          "revision": 2,
+          "state_hash": "e6084da4179f4d3c9a40dda1a755ce028d5edd245e462b6bb089fa370257ebfe",
+          "kind": "snapshot",
+          "total_ms": 222.9747,
+          "db_ms": 50.1838,
+          "diff_ms": 0.0,
+          "serialize_ms": 1.0798,
+          "sync_projection_ms": 159.5229,
+          "raw_bytes": 638412,
+          "stored_bytes": 638412,
+          "wal_bytes_delta": 2394160,
+          "is_noop": false,
+          "dedup_hits": 0,
+          "dedup_total": 0,
+          "extra": {}
+        },
+        "full_load_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 97.5377,
+          "max": 129.3594,
+          "mean": 118.1133,
+          "median": 127.4429,
+          "p50": 127.4429,
+          "p95": 129.1677,
+          "p99": 129.3211,
+          "std": 17.8448,
+          "ci_low": 97.5377,
+          "ci_high": 129.3594
+        },
+        "component_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 4.86,
+          "max": 29.0809,
+          "mean": 13.0545,
+          "median": 5.2225,
+          "p50": 5.2225,
+          "p95": 26.6951,
+          "p99": 28.6037,
+          "std": 13.8805,
+          "ci_low": 4.86,
+          "ci_high": 29.0809
+        },
+        "subgraph_read_ms": {
+          "status": "MEASURED",
+          "n": 3,
+          "min": 11.319,
+          "max": 42.138,
+          "mean": 21.7337,
+          "median": 11.744,
+          "p50": 11.744,
+          "p95": 39.0986,
+          "p99": 41.5301,
+          "std": 17.6719,
+          "ci_low": 11.319,
+          "ci_high": 42.138
+        },
+        "delete_ms": 91.0166,
+        "footprint": {
+          "variant_id": "P10",
+          "pg_total_bytes": 2736128,
+          "pg_table_bytes": 2015232,
+          "pg_index_bytes": 442368,
+          "pg_toast_bytes": 229376,
+          "external_bytes": 0,
+          "combined_bytes": 2736128,
+          "per_table": {
+            "p10_components": {
+              "total_bytes": 1015808,
+              "table_bytes": 884736,
+              "index_bytes": 98304,
+              "toast_bytes": 8192
+            },
+            "p10_relationships": {
+              "total_bytes": 1441792,
+              "table_bytes": 1114112,
+              "index_bytes": 294912,
+              "toast_bytes": 8192
+            },
+            "p10_snapshots": {
+              "total_bytes": 229376,
+              "table_bytes": 8192,
+              "index_bytes": 16384,
+              "toast_bytes": 204800
+            },
+            "p10_outbox": {
+              "total_bytes": 49152,
+              "table_bytes": 8192,
+              "index_bytes": 32768,
+              "toast_bytes": 8192
+            }
+          },
+          "neo4j": {
+            "neo4j_nodes": 500,
+            "neo4j_rels": 1500,
+            "neo4j_store_bytes": 0,
+            "neo4j_heap_used_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "docker_stats": {
+    "gb02-postgres": {
+      "mem_mib": 71.24,
+      "mem_raw": "71.24MiB",
+      "cpu_pct": 4.31,
+      "block_io": "51MB / 184MB",
+      "net_io": "45MB / 32.8MB"
+    },
+    "gb02-runner": {
+      "mem_mib": 50.14,
+      "mem_raw": "50.14MiB",
+      "cpu_pct": 0.0,
+      "block_io": "124MB / 193kB",
+      "net_io": "36.2MB / 55.4MB"
+    },
+    "gb02-neo4j": {
+      "mem_mib": 589.4,
+      "mem_raw": "589.4MiB",
+      "cpu_pct": 1.29,
+      "block_io": "60.6MB / 141MB",
+      "net_io": "9.74MB / 3.25MB"
+    }
+  }
+}

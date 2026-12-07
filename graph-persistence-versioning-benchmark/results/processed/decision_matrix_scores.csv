@@ -1,0 +1,13 @@
+variant_id,label,qualified,baseline_score,pareto_4d,write_perf,reconstruct_perf,storage_efficiency,ram_efficiency,scalability,consistency_recovery,ops_simplicity,tco_economics,impl_simplicity,local_sync_capability
+P01,PG Full JSONB,True,3.381,False,3.4945,4.0802,1.2202,5.0,2.4,4.6,4.9,1.7703,5.0,2.2
+P02,PG Binary Compressed,True,3.8519,False,3.9181,5.0,1.9013,5.0,3.4,4.6,4.9,2.8309,4.7,2.6
+P03,PG Relational Temporal,True,3.4786,False,4.0632,3.237,1.6556,5.0,3.3,4.7,4.5,2.4659,3.2,2.8
+P04,PG Differential,True,3.86,False,3.5784,4.0461,2.6645,5.0,3.2,4.6,4.8,3.8047,4.1,3.2
+P05,PG Incremental,True,4.2495,True,4.5843,3.25,4.4015,5.0,3.0,4.5,4.8,5.0,4.2,4.2
+P06,PG Append-Only Events,True,3.3511,False,4.3062,1.0,1.7655,5.0,2.9,4.7,4.6,2.6319,3.4,4.4
+P07,PG Checkpoint + Delta,True,4.688,True,5.0,4.7359,4.1909,5.0,4.4,4.8,4.8,4.9209,4.3,4.8
+P08,PG Partitioned Ckpt+Delta,True,4.4751,True,4.6502,4.3518,3.5527,5.0,4.9,4.8,4.3,4.583,3.8,4.8
+P09,PG + Cold Object Storage,True,4.3896,False,4.4891,4.6542,5.0,3.9258,4.8,4.4,3.3,4.7852,3.2,4.5
+P10,PG + Neo4j Reference,True,2.1191,False,1.0,3.8445,1.0979,1.0,2.5,3.5,2.1,1.0,3.0,2.3
+P11,PG CAS Deduplicated,True,3.3053,False,3.9169,3.3045,1.0,5.0,3.7,4.5,4.2,1.3991,2.9,3.3
+P12,PG Adaptive Ckpt+Delta,True,4.5933,True,4.7827,4.4257,4.2789,5.0,4.7,4.8,4.5,4.8538,3.5,4.8

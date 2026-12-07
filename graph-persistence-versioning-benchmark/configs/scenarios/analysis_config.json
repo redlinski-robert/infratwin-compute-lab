@@ -1,0 +1,257 @@
+{
+  "config_version": "GRAPH-BENCH-02-v1.0",
+  "experiment_id": "EXP-05",
+  "study_id": "GRAPH-BENCH-02",
+  "seeds": {
+    "primary": 20261207,
+    "convergence_seeds": [20261207, 20261208, 20261209, 20261210, 20261211]
+  },
+  "precision": {
+    "tie_tolerance": 1e-9,
+    "practical_tie_tolerance_check": 0.02,
+    "display_decimals_scores": 4,
+    "display_decimals_pct": 2,
+    "display_decimals_ms": 3
+  },
+  "statistics": {
+    "confidence_level": 0.95,
+    "bootstrap_resamples": 2000,
+    "block_bootstrap_enabled": true,
+    "outlier_rule": "tukey_1.5_iqr_flag_only"
+  },
+  "missing_data": {
+    "decision_matrix_policy": "exclude_variant",
+    "pareto_policy": "exclude",
+    "chart_na_label": "N/A",
+    "never_coerce_missing_to_zero": true
+  },
+  "qualification_gates": {
+    "semantic_parity_required": true,
+    "durability_rpo_zero_required": true,
+    "snapshot_isolation_required": true
+  },
+  "criteria": [
+    {
+      "code": "write_perf",
+      "name": "Revision Write & Snapshot Latency",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "ms (p50 commit latency at 5% change rate)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "reconstruct_perf",
+      "name": "Historical Reconstruction Latency",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "ms (geomean latest, random, first reconstruction)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "storage_efficiency",
+      "name": "Disk & WAL Storage Efficiency",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "bytes/revision (table+index+TOAST+WAL/Neo4j/object footprint)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "ram_efficiency",
+      "name": "Total Service RAM Footprint",
+      "direction": "minimize",
+      "provenance": "measured",
+      "unit": "MiB (combined PG + Neo4j/Silo + backend cache RSS)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.0
+    },
+    {
+      "code": "scalability",
+      "name": "Multi-Graph & Large-Graph Scalability",
+      "direction": "maximize",
+      "provenance": "modeled",
+      "unit": "score 1..5 (Case A interference + Case B scaling + partition pruning)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.25
+    },
+    {
+      "code": "consistency_recovery",
+      "name": "Consistency, Concurrency & Recovery (RTO)",
+      "direction": "maximize",
+      "provenance": "estimated",
+      "unit": "score 1..5 (ACID CAS isolation, zero stale projection, restore RTO)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.25
+    },
+    {
+      "code": "ops_simplicity",
+      "name": "Operational Simplicity & Service Count",
+      "direction": "maximize",
+      "provenance": "expert",
+      "unit": "rubric 1..5 (higher = fewer services, simpler backup & maintenance)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.40
+    },
+    {
+      "code": "tco_economics",
+      "name": "3-Year Total Cost of Ownership (TCO)",
+      "direction": "minimize",
+      "provenance": "modeled",
+      "unit": "USD/3yr (standard cloud scenario at 10k graphs)",
+      "normalization": "log_minmax",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.20
+    },
+    {
+      "code": "impl_simplicity",
+      "name": "Implementation & Maintenance Simplicity",
+      "direction": "maximize",
+      "provenance": "expert",
+      "unit": "rubric 1..5 (higher = lower code complexity & schema maintenance)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.45
+    },
+    {
+      "code": "local_sync_capability",
+      "name": "Local Reconstruction & Incremental Sync Fit",
+      "direction": "maximize",
+      "provenance": "estimated",
+      "unit": "score 1..5 (native delta stream / offline local-first compatibility)",
+      "normalization": "score_direct",
+      "scale_min": 1.0,
+      "scale_max": 5.0,
+      "uncertainty_half_width": 0.30
+    }
+  ],
+  "alternative_normalizations": ["log_minmax", "linear_minmax", "rank"],
+  "baseline_weights": {
+    "write_perf": 11.0,
+    "reconstruct_perf": 12.0,
+    "storage_efficiency": 13.0,
+    "ram_efficiency": 10.0,
+    "scalability": 12.0,
+    "consistency_recovery": 11.0,
+    "ops_simplicity": 9.0,
+    "tco_economics": 9.0,
+    "impl_simplicity": 6.0,
+    "local_sync_capability": 7.0
+  },
+  "decision_profiles": {
+    "Balanced (Pre-Registered)": {
+      "write_perf": 11.0,
+      "reconstruct_perf": 12.0,
+      "storage_efficiency": 13.0,
+      "ram_efficiency": 10.0,
+      "scalability": 12.0,
+      "consistency_recovery": 11.0,
+      "ops_simplicity": 9.0,
+      "tco_economics": 9.0,
+      "impl_simplicity": 6.0,
+      "local_sync_capability": 7.0
+    },
+    "Desktop Local-First": {
+      "write_perf": 10.0,
+      "reconstruct_perf": 10.0,
+      "storage_efficiency": 12.0,
+      "ram_efficiency": 20.0,
+      "scalability": 5.0,
+      "consistency_recovery": 10.0,
+      "ops_simplicity": 14.0,
+      "tco_economics": 4.0,
+      "impl_simplicity": 7.0,
+      "local_sync_capability": 8.0
+    },
+    "Web / Small Server": {
+      "write_perf": 12.0,
+      "reconstruct_perf": 12.0,
+      "storage_efficiency": 12.0,
+      "ram_efficiency": 12.0,
+      "scalability": 10.0,
+      "consistency_recovery": 12.0,
+      "ops_simplicity": 12.0,
+      "tco_economics": 7.0,
+      "impl_simplicity": 6.0,
+      "local_sync_capability": 5.0
+    },
+    "Large Multi-Tenant Cloud": {
+      "write_perf": 10.0,
+      "reconstruct_perf": 11.0,
+      "storage_efficiency": 16.0,
+      "ram_efficiency": 8.0,
+      "scalability": 18.0,
+      "consistency_recovery": 12.0,
+      "ops_simplicity": 6.0,
+      "tco_economics": 12.0,
+      "impl_simplicity": 3.0,
+      "local_sync_capability": 4.0
+    },
+    "Audit & Deep History Heavy": {
+      "write_perf": 8.0,
+      "reconstruct_perf": 18.0,
+      "storage_efficiency": 18.0,
+      "ram_efficiency": 6.0,
+      "scalability": 12.0,
+      "consistency_recovery": 14.0,
+      "ops_simplicity": 7.0,
+      "tco_economics": 9.0,
+      "impl_simplicity": 4.0,
+      "local_sync_capability": 4.0
+    },
+    "Cost-Minimizing": {
+      "write_perf": 8.0,
+      "reconstruct_perf": 9.0,
+      "storage_efficiency": 18.0,
+      "ram_efficiency": 14.0,
+      "scalability": 10.0,
+      "consistency_recovery": 9.0,
+      "ops_simplicity": 9.0,
+      "tco_economics": 16.0,
+      "impl_simplicity": 4.0,
+      "local_sync_capability": 3.0
+    }
+  },
+  "monte_carlo": {
+    "convergence_iterations": [1000, 5000, 10000, 25000],
+    "primary_iterations": 10000,
+    "weight_perturbation_ranges": [0.10, 0.20, 0.25, 0.50],
+    "dirichlet_concentrations": [10.0, 25.0, 50.0, 100.0]
+  },
+  "oat": {
+    "perturbation_deltas": [-0.50, -0.25, -0.20, -0.10, 0.10, 0.20, 0.25, 0.50],
+    "grid_points": 101
+  },
+  "pareto": {
+    "macro_objectives": {
+      "performance": {"criteria": ["write_perf", "reconstruct_perf"], "direction": "maximize"},
+      "efficiency_cost": {"criteria": ["storage_efficiency", "ram_efficiency", "tco_economics"], "direction": "maximize"},
+      "scale_reliability": {"criteria": ["scalability", "consistency_recovery"], "direction": "maximize"},
+      "simplicity_sync": {"criteria": ["ops_simplicity", "impl_simplicity", "local_sync_capability"], "direction": "maximize"}
+    }
+  },
+  "export": {
+    "chart_formats": ["png", "svg"],
+    "dpi": 150
+  },
+  "charts": {
+    "style": "research.mplstyle"
+  }
+}

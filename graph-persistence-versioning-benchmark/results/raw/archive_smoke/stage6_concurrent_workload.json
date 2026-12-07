@@ -1,0 +1,126 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage6_concurrent_workload",
+  "timestamp_utc": "2026-12-07T11:04:52Z",
+  "n_graphs": 10,
+  "n_nodes": 100,
+  "scaling_matrix": {
+    "80/20": {
+      "1": {
+        "status": "MEASURED",
+        "clients": 1,
+        "total_ops": 10,
+        "wall_s": 0.07,
+        "rps": 143.13,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 10,
+          "min": 3.1914,
+          "max": 18.0206,
+          "mean": 6.4643,
+          "median": 3.6844,
+          "p50": 3.6844,
+          "p95": 15.4719,
+          "p99": 17.5109,
+          "std": 5.0601,
+          "ci_low": 3.3676,
+          "ci_high": 9.6645
+        },
+        "conflicts": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      },
+      "10": {
+        "status": "MEASURED",
+        "clients": 10,
+        "total_ops": 100,
+        "wall_s": 0.558,
+        "rps": 179.17,
+        "latency_ms": {
+          "status": "MEASURED",
+          "n": 100,
+          "min": 3.6291,
+          "max": 162.9454,
+          "mean": 47.7736,
+          "median": 36.53,
+          "p50": 36.53,
+          "p95": 124.9624,
+          "p99": 156.5202,
+          "std": 34.2651,
+          "ci_low": 32.0567,
+          "ci_high": 44.2934
+        },
+        "conflicts": 4,
+        "errors": 0,
+        "error_rate": 0.0,
+        "torn_reads": 0
+      }
+    }
+  },
+  "same_graph_contention": {
+    "optimistic_cas": {
+      "writers": 12,
+      "attempted_commits": 48,
+      "committed": 26,
+      "final_revision": 27,
+      "lost_updates": 0,
+      "conflicts_retried": 227,
+      "deadlocks": 0,
+      "wall_s": 2.633,
+      "tps": 9.87,
+      "commit_latency_ms": {
+        "status": "MEASURED",
+        "n": 26,
+        "min": 15.275,
+        "max": 999.0815,
+        "mean": 321.8377,
+        "median": 171.8933,
+        "p50": 171.8933,
+        "p95": 839.3809,
+        "p99": 960.4171,
+        "std": 287.2515,
+        "ci_low": 122.488,
+        "ci_high": 415.0099
+      }
+    },
+    "pessimistic_for_update": {
+      "writers": 12,
+      "attempted_commits": 48,
+      "committed": 28,
+      "final_revision": 29,
+      "lost_updates": 0,
+      "conflicts_retried": 216,
+      "deadlocks": 0,
+      "wall_s": 2.573,
+      "tps": 10.88,
+      "commit_latency_ms": {
+        "status": "MEASURED",
+        "n": 28,
+        "min": 33.2282,
+        "max": 788.0606,
+        "mean": 276.9411,
+        "median": 162.9028,
+        "p50": 162.9028,
+        "p95": 704.3949,
+        "p99": 768.8857,
+        "std": 230.1239,
+        "ci_low": 95.0773,
+        "ci_high": 333.0154
+      }
+    }
+  },
+  "pgbench": {
+    "tpcb_rw_c10": {
+      "status": "MEASURED",
+      "tps": 1455.26,
+      "latency_avg_ms": 6.872
+    },
+    "select_only_c25": {
+      "status": "MEASURED",
+      "tps": 9063.4,
+      "latency_avg_ms": 2.758
+    }
+  }
+}

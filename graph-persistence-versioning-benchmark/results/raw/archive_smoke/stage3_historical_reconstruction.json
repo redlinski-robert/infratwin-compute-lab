@@ -1,0 +1,1474 @@
+{
+  "study_id": "GRAPH-BENCH-02",
+  "profile": "smoke",
+  "stage": "stage3_historical_reconstruction",
+  "timestamp_utc": "2026-12-07T11:04:24Z",
+  "n_nodes": 100,
+  "revisions": 20,
+  "change_pct": 5.0,
+  "variants": {
+    "P01": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.8013,
+        "max": 5.2821,
+        "mean": 4.6787,
+        "median": 5.0233,
+        "p50": 5.0233,
+        "p95": 5.2344,
+        "p99": 5.2726,
+        "std": 0.6277,
+        "ci_low": 3.8013,
+        "ci_high": 5.2821
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.538,
+        "max": 5.9476,
+        "mean": 4.7136,
+        "median": 4.4228,
+        "p50": 4.4228,
+        "p95": 5.8403,
+        "p99": 5.9261,
+        "std": 0.9607,
+        "ci_low": 3.538,
+        "ci_high": 5.9476
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.4534,
+        "max": 8.5389,
+        "mean": 5.0194,
+        "median": 4.2256,
+        "p50": 4.2256,
+        "p95": 7.8739,
+        "p99": 8.4059,
+        "std": 2.0821,
+        "ci_low": 3.4534,
+        "ci_high": 8.5389
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 4.8858,
+        "max": 7.1269,
+        "mean": 5.8841,
+        "median": 5.6397,
+        "p50": 5.6397,
+        "p95": 6.9782,
+        "p99": 7.0972,
+        "std": 1.1404,
+        "ci_low": 4.8858,
+        "ci_high": 7.1269
+      },
+      "batch_reconstruct_ms": 21.2768,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.134,
+        "max": 7.8357,
+        "mean": 5.4549,
+        "median": 4.9328,
+        "p50": 4.9328,
+        "p95": 7.3721,
+        "p99": 7.743,
+        "std": 1.4186,
+        "ci_low": 4.134,
+        "ci_high": 7.8357
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.2498,
+        "max": 8.1588,
+        "mean": 6.6787,
+        "median": 6.7952,
+        "p50": 6.7952,
+        "p95": 7.9275,
+        "p99": 8.1125,
+        "std": 1.0715,
+        "ci_low": 5.2498,
+        "ci_high": 8.1588
+      },
+      "avg_chain_length": 1.0,
+      "depth_curve_ms": {
+        "1": 4.7393,
+        "10": 5.286,
+        "20": 4.8741
+      },
+      "footprint": {
+        "variant_id": "P01",
+        "pg_total_bytes": 450560,
+        "pg_table_bytes": 8192,
+        "pg_index_bytes": 32768,
+        "pg_toast_bytes": 409600,
+        "external_bytes": 0,
+        "combined_bytes": 450560,
+        "per_table": {
+          "p01_snapshots": {
+            "total_bytes": 450560,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 409600
+          }
+        }
+      }
+    },
+    "P02": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.4391,
+        "max": 9.0129,
+        "mean": 4.2934,
+        "median": 3.4767,
+        "p50": 3.4767,
+        "p95": 7.9678,
+        "p99": 8.8039,
+        "std": 2.6933,
+        "ci_low": 2.4391,
+        "ci_high": 9.0129
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.0533,
+        "max": 5.6141,
+        "mean": 3.561,
+        "median": 2.5001,
+        "p50": 2.5001,
+        "p95": 5.5263,
+        "p99": 5.5965,
+        "std": 1.6902,
+        "ci_low": 2.0533,
+        "ci_high": 5.6141
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.3584,
+        "max": 3.9396,
+        "mean": 3.1072,
+        "median": 3.3055,
+        "p50": 3.3055,
+        "p95": 3.8209,
+        "p99": 3.9159,
+        "std": 0.6367,
+        "ci_low": 2.3584,
+        "ci_high": 3.9396
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 3.0605,
+        "max": 3.2858,
+        "mean": 3.1383,
+        "median": 3.0685,
+        "p50": 3.0685,
+        "p95": 3.2641,
+        "p99": 3.2815,
+        "std": 0.1278,
+        "ci_low": 3.0605,
+        "ci_high": 3.2858
+      },
+      "batch_reconstruct_ms": 14.8929,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.2345,
+        "max": 5.4084,
+        "mean": 3.6025,
+        "median": 3.276,
+        "p50": 3.276,
+        "p95": 5.2047,
+        "p99": 5.3677,
+        "std": 1.291,
+        "ci_low": 2.2345,
+        "ci_high": 5.4084
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.5004,
+        "max": 9.4834,
+        "mean": 5.3688,
+        "median": 3.8373,
+        "p50": 3.8373,
+        "p95": 8.857,
+        "p99": 9.3581,
+        "std": 2.5794,
+        "ci_low": 3.5004,
+        "ci_high": 9.4834
+      },
+      "avg_chain_length": 1.0,
+      "depth_curve_ms": {
+        "1": 3.1444,
+        "10": 3.4079,
+        "20": 8.7076
+      },
+      "footprint": {
+        "variant_id": "P02",
+        "pg_total_bytes": 294912,
+        "pg_table_bytes": 8192,
+        "pg_index_bytes": 32768,
+        "pg_toast_bytes": 253952,
+        "external_bytes": 0,
+        "combined_bytes": 294912,
+        "per_table": {
+          "p02_snapshots": {
+            "total_bytes": 294912,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 253952
+          }
+        }
+      }
+    },
+    "P03": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 8.9309,
+        "max": 12.6173,
+        "mean": 10.451,
+        "median": 10.3029,
+        "p50": 10.3029,
+        "p95": 12.2034,
+        "p99": 12.5345,
+        "std": 1.3591,
+        "ci_low": 8.9309,
+        "ci_high": 12.6173
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 6.0272,
+        "max": 10.4179,
+        "mean": 8.2794,
+        "median": 8.2811,
+        "p50": 8.2811,
+        "p95": 10.0419,
+        "p99": 10.3427,
+        "std": 1.5599,
+        "ci_low": 6.0272,
+        "ci_high": 10.4179
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 7.8156,
+        "max": 11.5377,
+        "mean": 8.951,
+        "median": 8.3163,
+        "p50": 8.3163,
+        "p95": 10.9979,
+        "p99": 11.4297,
+        "std": 1.491,
+        "ci_low": 7.8156,
+        "ci_high": 11.5377
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 7.0875,
+        "max": 9.8956,
+        "mean": 8.1223,
+        "median": 7.3838,
+        "p50": 7.3838,
+        "p95": 9.6444,
+        "p99": 9.8454,
+        "std": 1.5429,
+        "ci_low": 7.0875,
+        "ci_high": 9.8956
+      },
+      "batch_reconstruct_ms": 40.5298,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 0.9667,
+        "max": 2.0032,
+        "mean": 1.4839,
+        "median": 1.622,
+        "p50": 1.622,
+        "p95": 1.9664,
+        "p99": 1.9958,
+        "std": 0.473,
+        "ci_low": 0.9667,
+        "ci_high": 2.0032
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 6.8042,
+        "max": 12.8016,
+        "mean": 8.9006,
+        "median": 8.5467,
+        "p50": 8.5467,
+        "p95": 12.1184,
+        "p99": 12.665,
+        "std": 2.4352,
+        "ci_low": 6.8042,
+        "ci_high": 12.8016
+      },
+      "avg_chain_length": 1.0,
+      "depth_curve_ms": {
+        "1": 5.9558,
+        "10": 7.198,
+        "20": 9.2719
+      },
+      "footprint": {
+        "variant_id": "P03",
+        "pg_total_bytes": 696320,
+        "pg_table_bytes": 352256,
+        "pg_index_bytes": 270336,
+        "pg_toast_bytes": 24576,
+        "external_bytes": 0,
+        "combined_bytes": 696320,
+        "per_table": {
+          "p03_revisions": {
+            "total_bytes": 49152,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 8192
+          },
+          "p03_nodes_hist": {
+            "total_bytes": 262144,
+            "table_bytes": 147456,
+            "index_bytes": 81920,
+            "toast_bytes": 8192
+          },
+          "p03_edges_hist": {
+            "total_bytes": 385024,
+            "table_bytes": 196608,
+            "index_bytes": 155648,
+            "toast_bytes": 8192
+          }
+        }
+      }
+    },
+    "P04": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.5072,
+        "max": 13.6832,
+        "mean": 7.3749,
+        "median": 5.5873,
+        "p50": 5.5873,
+        "p95": 12.2631,
+        "p99": 13.3992,
+        "std": 3.5556,
+        "ci_low": 5.5072,
+        "ci_high": 13.6832
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.5657,
+        "max": 4.8374,
+        "mean": 4.0547,
+        "median": 3.873,
+        "p50": 3.873,
+        "p95": 4.7043,
+        "p99": 4.8108,
+        "std": 0.4876,
+        "ci_low": 3.5657,
+        "ci_high": 4.8374
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.3477,
+        "max": 11.5562,
+        "mean": 5.7021,
+        "median": 4.5174,
+        "p50": 4.5174,
+        "p95": 10.2101,
+        "p99": 11.287,
+        "std": 3.3187,
+        "ci_low": 3.3477,
+        "ci_high": 11.5562
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 3.6586,
+        "max": 4.5748,
+        "mean": 4.1716,
+        "median": 4.2814,
+        "p50": 4.2814,
+        "p95": 4.5455,
+        "p99": 4.5689,
+        "std": 0.4679,
+        "ci_low": 3.6586,
+        "ci_high": 4.5748
+      },
+      "batch_reconstruct_ms": 28.2381,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.5911,
+        "max": 4.4632,
+        "mean": 4.0569,
+        "median": 4.1053,
+        "p50": 4.1053,
+        "p95": 4.4251,
+        "p99": 4.4556,
+        "std": 0.3438,
+        "ci_low": 3.5911,
+        "ci_high": 4.4632
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.3557,
+        "max": 6.574,
+        "mean": 5.6776,
+        "median": 5.9899,
+        "p50": 5.9899,
+        "p95": 6.5663,
+        "p99": 6.5725,
+        "std": 0.9923,
+        "ci_low": 4.3557,
+        "ci_high": 6.574
+      },
+      "avg_chain_length": 1.8,
+      "depth_curve_ms": {
+        "1": 3.5531,
+        "10": 3.9077,
+        "20": 5.4245
+      },
+      "footprint": {
+        "variant_id": "P04",
+        "pg_total_bytes": 229376,
+        "pg_table_bytes": 24576,
+        "pg_index_bytes": 49152,
+        "pg_toast_bytes": 131072,
+        "external_bytes": 0,
+        "combined_bytes": 229376,
+        "per_table": {
+          "p04_anchors": {
+            "total_bytes": 81920,
+            "table_bytes": 8192,
+            "index_bytes": 16384,
+            "toast_bytes": 57344
+          },
+          "p04_differentials": {
+            "total_bytes": 147456,
+            "table_bytes": 16384,
+            "index_bytes": 32768,
+            "toast_bytes": 73728
+          }
+        }
+      }
+    },
+    "P05": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.2218,
+        "max": 15.7699,
+        "mean": 7.8619,
+        "median": 6.1778,
+        "p50": 6.1778,
+        "p95": 14.0292,
+        "p99": 15.4218,
+        "std": 4.5402,
+        "ci_low": 4.2218,
+        "ci_high": 15.7699
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.5048,
+        "max": 39.3385,
+        "mean": 10.2784,
+        "median": 3.0761,
+        "p50": 3.0761,
+        "p95": 32.2264,
+        "p99": 37.9161,
+        "std": 16.2524,
+        "ci_low": 2.5048,
+        "ci_high": 39.3385
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.7703,
+        "max": 6.0084,
+        "mean": 3.9334,
+        "median": 3.5777,
+        "p50": 3.5777,
+        "p95": 5.6221,
+        "p99": 5.9311,
+        "std": 1.2545,
+        "ci_low": 2.7703,
+        "ci_high": 6.0084
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 4.3255,
+        "max": 8.7106,
+        "mean": 5.8219,
+        "median": 4.4296,
+        "p50": 4.4296,
+        "p95": 8.2825,
+        "p99": 8.625,
+        "std": 2.5022,
+        "ci_low": 4.3255,
+        "ci_high": 8.7106
+      },
+      "batch_reconstruct_ms": 20.2543,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.1194,
+        "max": 5.5014,
+        "mean": 4.2528,
+        "median": 3.8602,
+        "p50": 3.8602,
+        "p95": 5.4001,
+        "p99": 5.4811,
+        "std": 0.9701,
+        "ci_low": 3.1194,
+        "ci_high": 5.5014
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.3254,
+        "max": 6.6377,
+        "mean": 4.5429,
+        "median": 3.6521,
+        "p50": 3.6521,
+        "p95": 6.4065,
+        "p99": 6.5915,
+        "std": 1.4493,
+        "ci_low": 3.3254,
+        "ci_high": 6.6377
+      },
+      "avg_chain_length": 8.0,
+      "depth_curve_ms": {
+        "1": 3.4062,
+        "10": 5.5393,
+        "20": 6.3513
+      },
+      "footprint": {
+        "variant_id": "P05",
+        "pg_total_bytes": 163840,
+        "pg_table_bytes": 24576,
+        "pg_index_bytes": 49152,
+        "pg_toast_bytes": 65536,
+        "external_bytes": 0,
+        "combined_bytes": 163840,
+        "per_table": {
+          "p05_base_snapshots": {
+            "total_bytes": 81920,
+            "table_bytes": 8192,
+            "index_bytes": 16384,
+            "toast_bytes": 57344
+          },
+          "p05_deltas": {
+            "total_bytes": 81920,
+            "table_bytes": 16384,
+            "index_bytes": 32768,
+            "toast_bytes": 8192
+          }
+        }
+      }
+    },
+    "P06": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 13.9928,
+        "max": 20.6509,
+        "mean": 18.9762,
+        "median": 20.2298,
+        "p50": 20.2298,
+        "p95": 20.6174,
+        "p99": 20.6442,
+        "std": 2.8188,
+        "ci_low": 13.9928,
+        "ci_high": 20.6509
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 12.4336,
+        "max": 14.6072,
+        "mean": 13.6855,
+        "median": 14.1242,
+        "p50": 14.1242,
+        "p95": 14.5495,
+        "p99": 14.5957,
+        "std": 0.9434,
+        "ci_low": 12.4336,
+        "ci_high": 14.6072
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 15.3696,
+        "max": 22.037,
+        "mean": 17.9677,
+        "median": 17.7444,
+        "p50": 17.7444,
+        "p95": 21.2694,
+        "p99": 21.8835,
+        "std": 2.5299,
+        "ci_low": 15.3696,
+        "ci_high": 22.037
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 11.7029,
+        "max": 18.6791,
+        "mean": 15.7081,
+        "median": 16.7424,
+        "p50": 16.7424,
+        "p95": 18.4854,
+        "p99": 18.6404,
+        "std": 3.6013,
+        "ci_low": 11.7029,
+        "ci_high": 18.6791
+      },
+      "batch_reconstruct_ms": 75.8561,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 14.4305,
+        "max": 22.1293,
+        "mean": 18.6473,
+        "median": 18.4708,
+        "p50": 18.4708,
+        "p95": 21.8902,
+        "p99": 22.0815,
+        "std": 3.0436,
+        "ci_low": 14.4305,
+        "ci_high": 22.1293
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 15.4631,
+        "max": 49.6919,
+        "mean": 25.8185,
+        "median": 23.093,
+        "p50": 23.093,
+        "p95": 44.4675,
+        "p99": 48.647,
+        "std": 13.8081,
+        "ci_low": 15.4631,
+        "ci_high": 49.6919
+      },
+      "avg_chain_length": 685.0,
+      "depth_curve_ms": {
+        "1": 15.4456,
+        "10": 16.1845,
+        "20": 18.3005
+      },
+      "footprint": {
+        "variant_id": "P06",
+        "pg_total_bytes": 655360,
+        "pg_table_bytes": 368640,
+        "pg_index_bytes": 245760,
+        "pg_toast_bytes": 16384,
+        "external_bytes": 0,
+        "combined_bytes": 655360,
+        "per_table": {
+          "p06_revisions": {
+            "total_bytes": 49152,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 8192
+          },
+          "p06_events": {
+            "total_bytes": 606208,
+            "table_bytes": 360448,
+            "index_bytes": 212992,
+            "toast_bytes": 8192
+          }
+        }
+      }
+    },
+    "P07": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.1403,
+        "max": 7.0975,
+        "mean": 5.8561,
+        "median": 5.6085,
+        "p50": 5.6085,
+        "p95": 6.8443,
+        "p99": 7.0469,
+        "std": 0.7382,
+        "ci_low": 5.1403,
+        "ci_high": 7.0975
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.358,
+        "max": 4.1473,
+        "mean": 3.156,
+        "median": 2.9605,
+        "p50": 2.9605,
+        "p95": 4.0162,
+        "p99": 4.1211,
+        "std": 0.6858,
+        "ci_low": 2.358,
+        "ci_high": 4.1473
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.453,
+        "max": 5.286,
+        "mean": 4.3756,
+        "median": 4.5443,
+        "p50": 4.5443,
+        "p95": 5.1829,
+        "p99": 5.2654,
+        "std": 0.7363,
+        "ci_low": 3.453,
+        "ci_high": 5.286
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 3.6364,
+        "max": 4.8711,
+        "mean": 4.4315,
+        "median": 4.7871,
+        "p50": 4.7871,
+        "p95": 4.8627,
+        "p99": 4.8694,
+        "std": 0.6899,
+        "ci_low": 3.6364,
+        "ci_high": 4.8711
+      },
+      "batch_reconstruct_ms": 15.5967,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.0171,
+        "max": 5.8356,
+        "mean": 4.3434,
+        "median": 3.9459,
+        "p50": 3.9459,
+        "p95": 5.7116,
+        "p99": 5.8108,
+        "std": 1.1527,
+        "ci_low": 3.0171,
+        "ci_high": 5.8356
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.0285,
+        "max": 18.8956,
+        "mean": 7.9589,
+        "median": 5.6611,
+        "p50": 5.6611,
+        "p95": 16.3552,
+        "p99": 18.3875,
+        "std": 6.1668,
+        "ci_low": 4.0285,
+        "ci_high": 18.8956
+      },
+      "avg_chain_length": 10.8,
+      "depth_curve_ms": {
+        "1": 2.5736,
+        "10": 3.6805,
+        "20": 4.366
+      },
+      "footprint": {
+        "variant_id": "P07",
+        "pg_total_bytes": 147456,
+        "pg_table_bytes": 16384,
+        "pg_index_bytes": 49152,
+        "pg_toast_bytes": 57344,
+        "external_bytes": 0,
+        "combined_bytes": 147456,
+        "per_table": {
+          "p07_revisions": {
+            "total_bytes": 147456,
+            "table_bytes": 16384,
+            "index_bytes": 49152,
+            "toast_bytes": 57344
+          }
+        }
+      }
+    },
+    "P08": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.2402,
+        "max": 8.4059,
+        "mean": 5.4467,
+        "median": 4.7115,
+        "p50": 4.7115,
+        "p95": 7.8398,
+        "p99": 8.2927,
+        "std": 1.7381,
+        "ci_low": 4.2402,
+        "ci_high": 8.4059
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.6421,
+        "max": 4.0042,
+        "mean": 3.242,
+        "median": 3.2029,
+        "p50": 3.2029,
+        "p95": 3.9147,
+        "p99": 3.9863,
+        "std": 0.5551,
+        "ci_low": 2.6421,
+        "ci_high": 4.0042
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.0997,
+        "max": 5.8774,
+        "mean": 4.0027,
+        "median": 3.4208,
+        "p50": 3.4208,
+        "p95": 5.569,
+        "p99": 5.8157,
+        "std": 1.1512,
+        "ci_low": 3.0997,
+        "ci_high": 5.8774
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 3.3445,
+        "max": 5.2042,
+        "mean": 4.4737,
+        "median": 4.8724,
+        "p50": 4.8724,
+        "p95": 5.171,
+        "p99": 5.1976,
+        "std": 0.9919,
+        "ci_low": 3.3445,
+        "ci_high": 5.2042
+      },
+      "batch_reconstruct_ms": 24.5549,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.2476,
+        "max": 6.9741,
+        "mean": 5.3755,
+        "median": 5.2703,
+        "p50": 5.2703,
+        "p95": 6.6471,
+        "p99": 6.9087,
+        "std": 0.9935,
+        "ci_low": 4.2476,
+        "ci_high": 6.9741
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.6419,
+        "max": 7.3764,
+        "mean": 6.274,
+        "median": 6.6474,
+        "p50": 6.6474,
+        "p95": 7.3565,
+        "p99": 7.3724,
+        "std": 1.198,
+        "ci_low": 4.6419,
+        "ci_high": 7.3764
+      },
+      "avg_chain_length": 8.8,
+      "depth_curve_ms": {
+        "1": 4.0411,
+        "10": 5.271,
+        "20": 5.9118
+      },
+      "footprint": {
+        "variant_id": "P08",
+        "pg_total_bytes": 499712,
+        "pg_table_bytes": 16384,
+        "pg_index_bytes": 278528,
+        "pg_toast_bytes": 180224,
+        "external_bytes": 0,
+        "combined_bytes": 499712,
+        "per_table": {
+          "p08_revisions_hash": {
+            "total_bytes": 499712,
+            "table_bytes": 16384,
+            "index_bytes": 278528,
+            "toast_bytes": 180224
+          }
+        }
+      }
+    },
+    "P09": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 7.234,
+        "max": 15.1154,
+        "mean": 9.7993,
+        "median": 7.8953,
+        "p50": 7.8953,
+        "p95": 14.3672,
+        "p99": 14.9658,
+        "std": 3.421,
+        "ci_low": 7.234,
+        "ci_high": 15.1154
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.3912,
+        "max": 5.297,
+        "mean": 3.9597,
+        "median": 3.7967,
+        "p50": 3.7967,
+        "p95": 4.9973,
+        "p99": 5.2371,
+        "std": 0.7684,
+        "ci_low": 3.3912,
+        "ci_high": 5.297
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.485,
+        "max": 13.8912,
+        "mean": 9.0691,
+        "median": 6.9981,
+        "p50": 6.9981,
+        "p95": 13.7606,
+        "p99": 13.8651,
+        "std": 4.2248,
+        "ci_low": 4.485,
+        "ci_high": 13.8912
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 4.5371,
+        "max": 10.9088,
+        "mean": 8.2617,
+        "median": 9.3391,
+        "p50": 9.3391,
+        "p95": 10.7518,
+        "p99": 10.8774,
+        "std": 3.3197,
+        "ci_low": 4.5371,
+        "ci_high": 10.9088
+      },
+      "batch_reconstruct_ms": 45.3313,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.6363,
+        "max": 7.0715,
+        "mean": 6.5183,
+        "median": 6.9047,
+        "p50": 6.9047,
+        "p95": 7.0386,
+        "p99": 7.0649,
+        "std": 0.6292,
+        "ci_low": 5.6363,
+        "ci_high": 7.0715
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 8.3882,
+        "max": 12.9381,
+        "mean": 10.5155,
+        "median": 10.0929,
+        "p50": 10.0929,
+        "p95": 12.7585,
+        "p99": 12.9022,
+        "std": 1.9267,
+        "ci_low": 8.3882,
+        "ci_high": 12.9381
+      },
+      "avg_chain_length": 6.6,
+      "depth_curve_ms": {
+        "1": 3.9154,
+        "10": 5.1316,
+        "20": 11.7232
+      },
+      "footprint": {
+        "variant_id": "P09",
+        "pg_total_bytes": 131072,
+        "pg_table_bytes": 16384,
+        "pg_index_bytes": 32768,
+        "pg_toast_bytes": 57344,
+        "external_bytes": 12484,
+        "combined_bytes": 143556,
+        "per_table": {
+          "p09_revisions": {
+            "total_bytes": 131072,
+            "table_bytes": 16384,
+            "index_bytes": 32768,
+            "toast_bytes": 57344
+          }
+        }
+      }
+    },
+    "P10": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.1389,
+        "max": 5.5733,
+        "mean": 4.878,
+        "median": 4.911,
+        "p50": 4.911,
+        "p95": 5.5233,
+        "p99": 5.5633,
+        "std": 0.5953,
+        "ci_low": 4.1389,
+        "ci_high": 5.5733
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.1092,
+        "max": 6.3463,
+        "mean": 4.88,
+        "median": 4.6173,
+        "p50": 4.6173,
+        "p95": 6.0866,
+        "p99": 6.2944,
+        "std": 0.8948,
+        "ci_low": 4.1092,
+        "ci_high": 6.3463
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 3.7244,
+        "max": 5.8109,
+        "mean": 4.7514,
+        "median": 4.7152,
+        "p50": 4.7152,
+        "p95": 5.6447,
+        "p99": 5.7777,
+        "std": 0.7552,
+        "ci_low": 3.7244,
+        "ci_high": 5.8109
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 4.4045,
+        "max": 4.6755,
+        "mean": 4.5354,
+        "median": 4.5262,
+        "p50": 4.5262,
+        "p95": 4.6606,
+        "p99": 4.6725,
+        "std": 0.1357,
+        "ci_low": 4.4045,
+        "ci_high": 4.6755
+      },
+      "batch_reconstruct_ms": 19.8017,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.1174,
+        "max": 8.9579,
+        "mean": 6.5203,
+        "median": 6.2687,
+        "p50": 6.2687,
+        "p95": 8.6906,
+        "p99": 8.9044,
+        "std": 1.8557,
+        "ci_low": 4.1174,
+        "ci_high": 8.9579
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 4.6214,
+        "max": 10.0646,
+        "mean": 7.3604,
+        "median": 7.2067,
+        "p50": 7.2067,
+        "p95": 9.6333,
+        "p99": 9.9783,
+        "std": 1.9537,
+        "ci_low": 4.6214,
+        "ci_high": 10.0646
+      },
+      "avg_chain_length": 1.0,
+      "depth_curve_ms": {
+        "1": 5.5441,
+        "10": 6.1176,
+        "20": 5.9115
+      },
+      "footprint": {
+        "variant_id": "P10",
+        "pg_total_bytes": 3047424,
+        "pg_table_bytes": 2301952,
+        "pg_index_bytes": 229376,
+        "pg_toast_bytes": 450560,
+        "external_bytes": 0,
+        "combined_bytes": 3047424,
+        "per_table": {
+          "p10_components": {
+            "total_bytes": 1155072,
+            "table_bytes": 1064960,
+            "index_bytes": 49152,
+            "toast_bytes": 8192
+          },
+          "p10_relationships": {
+            "total_bytes": 1392640,
+            "table_bytes": 1220608,
+            "index_bytes": 131072,
+            "toast_bytes": 8192
+          },
+          "p10_snapshots": {
+            "total_bytes": 450560,
+            "table_bytes": 8192,
+            "index_bytes": 16384,
+            "toast_bytes": 425984
+          },
+          "p10_outbox": {
+            "total_bytes": 49152,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 8192
+          }
+        },
+        "neo4j": {
+          "neo4j_nodes": 105,
+          "neo4j_rels": 292,
+          "neo4j_store_bytes": 0,
+          "neo4j_heap_used_bytes": 0
+        }
+      }
+    },
+    "P11": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 7.2493,
+        "max": 9.8488,
+        "mean": 8.5566,
+        "median": 8.7833,
+        "p50": 8.7833,
+        "p95": 9.6389,
+        "p99": 9.8068,
+        "std": 0.9611,
+        "ci_low": 7.2493,
+        "ci_high": 9.8488
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.9166,
+        "max": 11.7459,
+        "mean": 8.3553,
+        "median": 7.0022,
+        "p50": 7.0022,
+        "p95": 11.5656,
+        "p99": 11.7098,
+        "std": 2.7309,
+        "ci_low": 5.9166,
+        "ci_high": 11.7459
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.0482,
+        "max": 7.6977,
+        "mean": 5.9994,
+        "median": 5.7858,
+        "p50": 5.7858,
+        "p95": 7.396,
+        "p99": 7.6374,
+        "std": 1.0481,
+        "ci_low": 5.0482,
+        "ci_high": 7.6977
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 6.2338,
+        "max": 9.8337,
+        "mean": 8.0237,
+        "median": 8.0036,
+        "p50": 8.0036,
+        "p95": 9.6507,
+        "p99": 9.7971,
+        "std": 1.8,
+        "ci_low": 6.2338,
+        "ci_high": 9.8337
+      },
+      "batch_reconstruct_ms": 37.2578,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 5.5447,
+        "max": 7.0181,
+        "mean": 6.0898,
+        "median": 5.6902,
+        "p50": 5.6902,
+        "p95": 6.9216,
+        "p99": 6.9988,
+        "std": 0.6523,
+        "ci_low": 5.5447,
+        "ci_high": 7.0181
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 6.0369,
+        "max": 9.5655,
+        "mean": 7.4916,
+        "median": 7.2959,
+        "p50": 7.2959,
+        "p95": 9.3366,
+        "p99": 9.5197,
+        "std": 1.5125,
+        "ci_low": 6.0369,
+        "ci_high": 9.5655
+      },
+      "avg_chain_length": 1.0,
+      "depth_curve_ms": {
+        "1": 5.8585,
+        "10": 5.1623,
+        "20": 5.6118
+      },
+      "footprint": {
+        "variant_id": "P11",
+        "pg_total_bytes": 753664,
+        "pg_table_bytes": 229376,
+        "pg_index_bytes": 122880,
+        "pg_toast_bytes": 376832,
+        "external_bytes": 0,
+        "combined_bytes": 753664,
+        "per_table": {
+          "p11_cas_blobs": {
+            "total_bytes": 344064,
+            "table_bytes": 221184,
+            "index_bytes": 90112,
+            "toast_bytes": 8192
+          },
+          "p11_manifests": {
+            "total_bytes": 409600,
+            "table_bytes": 8192,
+            "index_bytes": 32768,
+            "toast_bytes": 368640
+          }
+        }
+      }
+    },
+    "P12": {
+      "status": "MEASURED",
+      "revisions_loaded": 20,
+      "oracle_q01_pass": true,
+      "oracle_errors": [],
+      "latest_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 1.5627,
+        "max": 2.3802,
+        "mean": 1.849,
+        "median": 1.7927,
+        "p50": 1.7927,
+        "p95": 2.2812,
+        "p99": 2.3604,
+        "std": 0.3237,
+        "ci_low": 1.5627,
+        "ci_high": 2.3802
+      },
+      "first_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 1.4463,
+        "max": 1.7859,
+        "mean": 1.599,
+        "median": 1.5721,
+        "p50": 1.5721,
+        "p95": 1.7624,
+        "p99": 1.7812,
+        "std": 0.1319,
+        "ci_low": 1.4463,
+        "ci_high": 1.7859
+      },
+      "random_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 1.3454,
+        "max": 2.2314,
+        "mean": 1.8464,
+        "median": 1.8059,
+        "p50": 1.8059,
+        "p95": 2.215,
+        "p99": 2.2281,
+        "std": 0.3585,
+        "ci_low": 1.3454,
+        "ci_high": 2.2314
+      },
+      "point_in_time_ms": {
+        "status": "MEASURED",
+        "n": 3,
+        "min": 1.8839,
+        "max": 2.0921,
+        "mean": 1.958,
+        "median": 1.8981,
+        "p50": 1.8981,
+        "p95": 2.0727,
+        "p99": 2.0882,
+        "std": 0.1163,
+        "ci_low": 1.8839,
+        "ci_high": 2.0921
+      },
+      "batch_reconstruct_ms": 12.1023,
+      "batch_count": 4,
+      "direct_historical_component_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 1.8825,
+        "max": 3.2888,
+        "mean": 2.2831,
+        "median": 2.0569,
+        "p50": 2.0569,
+        "p95": 3.0594,
+        "p99": 3.2429,
+        "std": 0.57,
+        "ci_low": 1.8825,
+        "ci_high": 3.2888
+      },
+      "direct_historical_subgraph_ms": {
+        "status": "MEASURED",
+        "n": 5,
+        "min": 2.2685,
+        "max": 3.0711,
+        "mean": 2.6419,
+        "median": 2.4817,
+        "p50": 2.4817,
+        "p95": 3.0644,
+        "p99": 3.0698,
+        "std": 0.3844,
+        "ci_low": 2.2685,
+        "ci_high": 3.0711
+      },
+      "avg_chain_length": 9.8,
+      "depth_curve_ms": {
+        "1": 1.4218,
+        "10": 1.8736,
+        "20": 1.512
+      },
+      "footprint": {
+        "variant_id": "P12",
+        "pg_total_bytes": 155648,
+        "pg_table_bytes": 16384,
+        "pg_index_bytes": 49152,
+        "pg_toast_bytes": 65536,
+        "external_bytes": 0,
+        "combined_bytes": 155648,
+        "per_table": {
+          "p12_revisions": {
+            "total_bytes": 155648,
+            "table_bytes": 16384,
+            "index_bytes": 49152,
+            "toast_bytes": 65536
+          }
+        }
+      }
+    }
+  },
+  "docker_stats": {
+    "gb02-postgres": {
+      "mem_mib": 65.42,
+      "mem_raw": "65.42MiB",
+      "cpu_pct": 10.38,
+      "block_io": "51.6MB / 258MB",
+      "net_io": "85.1MB / 91.5MB"
+    },
+    "gb02-runner": {
+      "mem_mib": 39.05,
+      "mem_raw": "39.05MiB",
+      "cpu_pct": 0.0,
+      "block_io": "129MB / 242kB",
+      "net_io": "95MB / 101MB"
+    },
+    "gb02-neo4j": {
+      "mem_mib": 678.6,
+      "mem_raw": "678.6MiB",
+      "cpu_pct": 164.99,
+      "block_io": "240MB / 64.5MB",
+      "net_io": "2.41MB / 74.6kB"
+    }
+  }
+}

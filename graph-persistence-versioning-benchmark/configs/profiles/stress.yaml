@@ -1,0 +1,76 @@
+profile: stress
+description: "Scale-to-hardware-limit stress profile (terminates adaptively on RAM/disk/timeout guards)"
+seed: 20261207
+max_total_seconds: 21600
+max_ram_mib: 6144
+max_disk_mb: 32768
+warmup_runs: 3
+measured_repeats: 5
+variants: [P01, P02, P03, P07, P08, P09, P10, P12]
+stages:
+  stage1_storage_scalability:
+    case_a_graph_counts: [100, 1000, 10000, 100000, 1000000]
+    case_a_nodes_per_graph: 100
+    case_a_active_graphs: 10
+    case_b_node_counts: [100, 1000, 10000, 100000, 1000000]
+    case_b_edge_factors: [1, 3, 10]
+    variants: [P01, P02, P03, P07, P08, P10]
+  stage2_snapshot_strategy:
+    n_nodes: 1000
+    revisions: 10000
+    change_pcts: [0.1, 1.0, 5.0, 10.0, 25.0, 50.0]
+    property_profiles: [small, medium, large]
+    variants: [P01, P02, P03, P07, P08, P09, P10, P12]
+  stage3_historical_reconstruction:
+    n_nodes: 1000
+    revisions: 10000
+    change_pct: 5.0
+    random_reads: 50
+    batch_size: 25
+    variants: [P01, P02, P03, P07, P08, P09, P10, P12]
+  stage4_checkpoint_optimization:
+    n_nodes: 1000
+    revisions: 2000
+    intervals: [5, 10, 25, 50, 100, 250, 500]
+    change_pcts: [0.1, 1.0, 5.0, 10.0, 25.0]
+  stage5_cache_scalability:
+    n_graphs: 500
+    n_nodes: 1000
+    ops_per_strategy: 2000
+    distributions: [uniform, zipf, hotspot]
+    worker_counts: [1, 2, 4, 8]
+  stage6_concurrent_workload:
+    n_graphs: 200
+    n_nodes: 1000
+    client_counts: [1, 10, 25, 50, 100, 250]
+    rw_ratios: ["95/5", "80/20", "50/50"]
+    ops_per_client: 50
+    run_pgbench: true
+    pgbench_seconds: 30
+  stage7_database_maintenance:
+    n_graphs: 5000
+    revisions: 200
+    n_nodes: 500
+    churn_updates: 20000
+  stage8_durability_recovery:
+    n_nodes: 2000
+    revisions: 200
+    run_container_restarts: true
+    run_pg_dump_restore: true
+    run_neo4j_rebuild: true
+  stage9_cold_storage:
+    n_graphs: 200
+    revisions: 500
+    n_nodes: 1000
+    hot_keep_revisions: 50
+    use_live_s3: true
+  stage10_local_vs_remote:
+    n_nodes: 2000
+    revisions: 200
+    rtt_ms_list: [0, 10, 50, 100, 200]
+    bw_mbps_list: [10, 100, 1000]
+  stage11_integration_validation:
+    n_graphs: 100
+    n_nodes: 1000
+    ops_per_mode: 200
+    modes: [A_pg_neo4j, B_pg_ondemand, C_pg_rev_cache, D_best_snapshot_cache]

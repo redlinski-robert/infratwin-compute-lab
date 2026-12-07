@@ -1,0 +1,548 @@
+{
+  "experiment_id": "EXP-05",
+  "config_version": "GRAPH-BENCH-02-v1.0",
+  "config_sha256": "d98690f204cbdd499167e15f5ac7f1a04b3b78fbfa2c11da344f7093152d2dfb",
+  "chart_count": 27,
+  "charts": [
+    {
+      "chart_id": "C01",
+      "title": "Case A: Stored Graph Count vs Active Graph Read Latency (p50) [standard]",
+      "data_source": "stage1_storage_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "01_graphs_vs_read_latency.png",
+          "bytes": 81609,
+          "sha256": "cf0fbd342a75e43bfa14675eedf96519d93d59348ebcb1a84d88590cdc4df01f"
+        },
+        {
+          "format": "svg",
+          "filename": "01_graphs_vs_read_latency.svg",
+          "bytes": 69057,
+          "sha256": "dfa1afe03ad89bf84640cec862b667bde83248df818c531804cd30939aaada68"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C02",
+      "title": "Case A: Stored Graph Count vs Active Graph Update Latency (p50) [standard]",
+      "data_source": "stage1_storage_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "02_graphs_vs_write_latency.png",
+          "bytes": 81745,
+          "sha256": "468c70e1ba4958c2b0148d4eca5946137145527eea9bac8d812ebc1838a3a594"
+        },
+        {
+          "format": "svg",
+          "filename": "02_graphs_vs_write_latency.svg",
+          "bytes": 67808,
+          "sha256": "84b63a01beec6076e8e82e70e61cde8c366f65b9c1d5211e05d0f08401b181c2"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C03",
+      "title": "Case A: Stored Graph Count vs Combined Storage Size (PG + External) [standard]",
+      "data_source": "stage1_storage_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "03_graphs_vs_db_size.png",
+          "bytes": 120451,
+          "sha256": "27490adebee615b0ade5fd9e3f559aea686c300a83d38f07d7c15a496676de40"
+        },
+        {
+          "format": "svg",
+          "filename": "03_graphs_vs_db_size.svg",
+          "bytes": 68298,
+          "sha256": "63e5fb25a4009058e77c8590a6a832394a8058d2970e509270c9739dde94e18b"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C04",
+      "title": "Case B: Single Large Graph Scaling",
+      "data_source": "stage1_storage_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "04_case_b_single_graph_scaling.png",
+          "bytes": 186281,
+          "sha256": "3617955f77efbcc11c9b974e48a0ca35c235776c0a46934367a13f31f9169b02"
+        },
+        {
+          "format": "svg",
+          "filename": "04_case_b_single_graph_scaling.svg",
+          "bytes": 109171,
+          "sha256": "3901b5a09b900baf1934ac845ea29e93ab4c21b1faf7c11f9f9822e1c097a25e"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C05",
+      "title": "Revisions vs DB Size (Measured & Extrapolated)",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "05_revisions_vs_db_size.png",
+          "bytes": 238242,
+          "sha256": "53b18b9d2f09c85ce4d03ddc8d8f61fbd0dd107c4b4d3b78071a0fa49fdeff4f"
+        },
+        {
+          "format": "svg",
+          "filename": "05_revisions_vs_db_size.svg",
+          "bytes": 101659,
+          "sha256": "799c2f4876a555b733c1e9056c53f8e19e51bf4c852bdfeb4876b9ca77814a0a"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C06",
+      "title": "Revisions vs Reconstruction Latency",
+      "data_source": "stage3_historical_reconstruction.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "06_revisions_vs_reconstruction_time.png",
+          "bytes": 122298,
+          "sha256": "79b83e6cd87cf4cc26e422b14b31bd86676a346412a31656700071efc874d3a9"
+        },
+        {
+          "format": "svg",
+          "filename": "06_revisions_vs_reconstruction_time.svg",
+          "bytes": 84245,
+          "sha256": "0d2c8999f86edd8aa5906ec646949ede863981b68d725d1dc97e7baea2b32147"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C07",
+      "title": "Change % vs Storage per Revision",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "07_change_pct_vs_delta_size.png",
+          "bytes": 133216,
+          "sha256": "3e9c2a4827185bfffde95b622431a6ed4441a42b87eabcaa5abf5e63225f74a5"
+        },
+        {
+          "format": "svg",
+          "filename": "07_change_pct_vs_delta_size.svg",
+          "bytes": 74161,
+          "sha256": "aa570b0fdcfc4436a2df21a12976e0992895c73963ab9a1d11cf24ef334a3922"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C08",
+      "title": "Checkpoint Frequency vs Reconstruction Time",
+      "data_source": "stage4_checkpoint_optimization.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "08_checkpoint_freq_vs_reconstruct.png",
+          "bytes": 93618,
+          "sha256": "b3146f96d518bb51b79a302115bc1a320ca57f62df5b8e4fe45a6af465244d5f"
+        },
+        {
+          "format": "svg",
+          "filename": "08_checkpoint_freq_vs_reconstruct.svg",
+          "bytes": 65543,
+          "sha256": "0e3ab139a0c3a1051283a37204854ffcf0f3c88f42bf3c08b9e537146ee280ed"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C09",
+      "title": "Checkpoint Frequency vs Disk Usage",
+      "data_source": "stage4_checkpoint_optimization.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "09_checkpoint_freq_vs_disk.png",
+          "bytes": 78050,
+          "sha256": "47fdd59bc740176c34b9039008ef5be6a0fbc8369a079614a1a667d8284a61b6"
+        },
+        {
+          "format": "svg",
+          "filename": "09_checkpoint_freq_vs_disk.svg",
+          "bytes": 62153,
+          "sha256": "7057cc9b27e971b558cc461caa35c3e5bfed964ddcdb8cf9c3aa9403beb9e746"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C10",
+      "title": "Concurrent Clients vs p95 Latency",
+      "data_source": "stage6_concurrent_workload.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "10_clients_vs_p95.png",
+          "bytes": 103205,
+          "sha256": "16f46c709088de8b36928b3492847f75d67bb56fb1bc6e91491acd8c0062feb7"
+        },
+        {
+          "format": "svg",
+          "filename": "10_clients_vs_p95.svg",
+          "bytes": 56461,
+          "sha256": "cec56951741ba74b1e22f9676d92558afa1752b9fff94b52ee972dc42593db9b"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C11",
+      "title": "Concurrent Clients vs Throughput",
+      "data_source": "stage6_concurrent_workload.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "11_clients_vs_throughput.png",
+          "bytes": 92611,
+          "sha256": "5358246c6f079cab16e6d75741fa5568a0b502d04d424f59690516799c4a7aa5"
+        },
+        {
+          "format": "svg",
+          "filename": "11_clients_vs_throughput.svg",
+          "bytes": 52176,
+          "sha256": "358be7b35eef95bae1268043234b43c7b32f76b6ff4950728912ca44b003d89d"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C12",
+      "title": "Workers / Active Graphs vs RAM",
+      "data_source": "stage5_cache_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "12_active_graphs_workers_vs_ram.png",
+          "bytes": 64184,
+          "sha256": "c3d3e52d758ff2c92bb37b4c874bf3a7d95b1e8681974fb7ac7380567c59ee86"
+        },
+        {
+          "format": "svg",
+          "filename": "12_active_graphs_workers_vs_ram.svg",
+          "bytes": 56370,
+          "sha256": "62990c951361bb45944813d331d862a07be0a3bc10a0209ed6344aa66b1869ba"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C13",
+      "title": "Cache Hit Ratio across Strategies",
+      "data_source": "stage5_cache_scalability.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "13_cache_hit_ratio_by_strategy.png",
+          "bytes": 82107,
+          "sha256": "eb1e331be3a57b9c6e4e0c47b99cf5ad8b6becb86a442af405aa1c8e5dbf8743"
+        },
+        {
+          "format": "svg",
+          "filename": "13_cache_hit_ratio_by_strategy.svg",
+          "bytes": 65988,
+          "sha256": "67c6636899c68c149d9162ab3ef4f8fd7eac61cc06931f8bf4bb6740b942cc13"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C14",
+      "title": "Index vs Table/TOAST/External Size",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "14_index_vs_dataset_size.png",
+          "bytes": 75963,
+          "sha256": "113a215e27f2d7e1eddb35214abf811fb3868ea289bd53aa9346baf83616f785"
+        },
+        {
+          "format": "svg",
+          "filename": "14_index_vs_dataset_size.svg",
+          "bytes": 74397,
+          "sha256": "8f691c9fc2226f581f80f5f5a63a51594052aa0633d74de43257cc277a51add5"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C15",
+      "title": "Stage II: PostgreSQL WAL Generated per Revision (5.0% churn, standard)",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "15_wal_vs_snapshot_strategy.png",
+          "bytes": 55798,
+          "sha256": "ce20c0d4dab37ed68b7b4cee88226f43bebff4dba8a5a6c83a99308610c5009e"
+        },
+        {
+          "format": "svg",
+          "filename": "15_wal_vs_snapshot_strategy.svg",
+          "bytes": 51031,
+          "sha256": "23a6b683cea2567f5ed6e3af25c2b827d86fbee4f6cab8ba982145150d205a76"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C16",
+      "title": "Stage II: Storage Write Amplification Ratio (Disk/Logical Stored) (5.0% churn, standard)",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "16_write_amplification.png",
+          "bytes": 65809,
+          "sha256": "b43c88d240f70965d4933b8412a61097886bf9a8775b0a4ce3c4588943a9dfb5"
+        },
+        {
+          "format": "svg",
+          "filename": "16_write_amplification.svg",
+          "bytes": 55704,
+          "sha256": "ac8bcdc76e451a8a1483c95370a2b774ce63d9023f83a7602c665316249a22d9"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C17",
+      "title": "Stage II: Read Amplification Ratio (Read Bytes / Raw Graph) (5.0% churn, standard)",
+      "data_source": "stage2_snapshot_strategy.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "17_read_amplification.png",
+          "bytes": 58827,
+          "sha256": "5b818c4ddf7a6fc4cdbc636aaf2c5bd8bb0c718016f3d3af38d861fc8f814089"
+        },
+        {
+          "format": "svg",
+          "filename": "17_read_amplification.svg",
+          "bytes": 54588,
+          "sha256": "b0894907453672bbd202a8f1abc75b4fed12783a6881663e297acec0fe78feb5"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C18",
+      "title": "Impact of Declarative Partitioning",
+      "data_source": "stage7_database_maintenance.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "18_partitioning_impact.png",
+          "bytes": 85097,
+          "sha256": "02accf1970f6f1d6fd3009fd2782e2621f664d40232fb24ed8f647223cd8d127"
+        },
+        {
+          "format": "svg",
+          "filename": "18_partitioning_impact.svg",
+          "bytes": 74157,
+          "sha256": "520b32168e0dc4c7b693a8a23b6109d4f97cf6c8fbaef33ea4ad57aad9c19baf"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C19",
+      "title": "PostgreSQL vs PostgreSQL+Neo4j Integration",
+      "data_source": "stage11_integration_validation.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "19_postgres_vs_pg_neo4j_e2e.png",
+          "bytes": 129823,
+          "sha256": "2da6809dc1499f670a3d4bb3f37271a863ccb819a1305732af69b5c1b2ad8d8a"
+        },
+        {
+          "format": "svg",
+          "filename": "19_postgres_vs_pg_neo4j_e2e.svg",
+          "bytes": 91058,
+          "sha256": "b97e9bfe245d1964aac38fd197f9a5b9d77ea2612294917552b6e878ff2fa12a"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C20",
+      "title": "Local vs Remote Reconstruction across Network RTT",
+      "data_source": "stage10_local_vs_remote.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "20_local_vs_remote_rtt.png",
+          "bytes": 121824,
+          "sha256": "6d9ff9a0d07c29ee888b9c5cf654e2d74c39174cb5c0bf6a84e887688ca9fd3d"
+        },
+        {
+          "format": "svg",
+          "filename": "20_local_vs_remote_rtt.svg",
+          "bytes": 73041,
+          "sha256": "949f2673cc32904c3f299688f44cc8439be11e5a8b5b885eb64d6ed9fbc1fa6f"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C21",
+      "title": "Projected Data Growth Over Time (Extrapolated)",
+      "data_source": "cost_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "21_projected_data_growth.png",
+          "bytes": 183676,
+          "sha256": "1233455327835308733118c026f156ce62f55a8b7ae30054964ff6af80d485c0"
+        },
+        {
+          "format": "svg",
+          "filename": "21_projected_data_growth.svg",
+          "bytes": 97803,
+          "sha256": "3677e0f4e95fe69d1f1c6a461d122f22963679c77af6fd6f7fd254e159f1b732"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C22",
+      "title": "Projected 3-Year Infrastructure Costs",
+      "data_source": "cost_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "22_projected_infrastructure_costs.png",
+          "bytes": 102837,
+          "sha256": "824577ca11e898f090cb8aa85d2ede9bb77cc52c5ae81a2bdc3a12340d5a6157"
+        },
+        {
+          "format": "svg",
+          "filename": "22_projected_infrastructure_costs.svg",
+          "bytes": 76031,
+          "sha256": "abce13f179b70260f5531bfe3acf3d456f7c28142dcbbe0031786816cdcceb1d"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C23",
+      "title": "MCDA Normalized Scores Heatmap",
+      "data_source": "consolidated_decision_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "23_results_heatmap.png",
+          "bytes": 245449,
+          "sha256": "990dc19dc6150d0483552ec245515548708e128d20b1c50ad47a6210be71d363"
+        },
+        {
+          "format": "svg",
+          "filename": "23_results_heatmap.svg",
+          "bytes": 132072,
+          "sha256": "9da1dd40233d531634434f84b584abac1297d992ff26fef40ae287463808582c"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C24",
+      "title": "Multi-Objective Pareto Frontier",
+      "data_source": "consolidated_decision_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "24_pareto_frontier.png",
+          "bytes": 81643,
+          "sha256": "1f74c2f2763fa25bdcd9a22235a9feaae67c729eb9286679119b021991efa690"
+        },
+        {
+          "format": "svg",
+          "filename": "24_pareto_frontier.svg",
+          "bytes": 68739,
+          "sha256": "f4d051149038fdd47917c0717db66d043cfef9dbdfbbca7216432fd31da5ebbf"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C25",
+      "title": "OAT Sensitivity Tornado Chart",
+      "data_source": "consolidated_decision_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "25_oat_tornado_chart.png",
+          "bytes": 85984,
+          "sha256": "54b62b8d3f16e7f9f719a4d6f13eb10b582b87aeaa015b7389b18c1eb861862b"
+        },
+        {
+          "format": "svg",
+          "filename": "25_oat_tornado_chart.svg",
+          "bytes": 71039,
+          "sha256": "a22770faa42a0a534049a85e36926548aefe86924c8e03a71af5b1b507b0d008"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C26",
+      "title": "Monte Carlo Growth & Decision Distributions",
+      "data_source": "consolidated_decision_analysis.json + monte_carlo_growth.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "26_monte_carlo_distributions.png",
+          "bytes": 115968,
+          "sha256": "f7411ac9ef39099da44b07eedb20c94968a50ae95d91f6672b18c805d5319dab"
+        },
+        {
+          "format": "svg",
+          "filename": "26_monte_carlo_distributions.svg",
+          "bytes": 99312,
+          "sha256": "bf15c6adab0a0e5c3cbae9d7c7c2a8092b61bc1f41f1c662cb750898f2c87b74"
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "chart_id": "C27",
+      "title": "Overall Architecture Ranking",
+      "data_source": "consolidated_decision_analysis.json",
+      "files": [
+        {
+          "format": "png",
+          "filename": "27_architecture_ranking.png",
+          "bytes": 74943,
+          "sha256": "5a92f3967d062f6895bb606dbf7128caeb87d82f0c341599e4c7acc84db0e3f0"
+        },
+        {
+          "format": "svg",
+          "filename": "27_architecture_ranking.svg",
+          "bytes": 57990,
+          "sha256": "9cab3a1f452f24505c3fa48fb6384d8bece9de1cc3b8af07018a5c59452e96b5"
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}
